@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sapo Diva Platform</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:linear-gradient(#7dd3fc,#0e7490);color:#083344;text-align:center;min-height:100vh}
+main{max-width:980px;margin:auto;padding:12px}h1{margin:6px;color:#fff;text-shadow:2px 2px #166534}
+p{color:#ecfeff;margin:4px}canvas{width:100%;height:auto;background:linear-gradient(#bae6fd 0 58%,#22d3ee 58%,#0369a1);border:4px solid #14532d;border-radius:18px;touch-action:none;box-shadow:0 10px 30px #0005}
+#hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px;font-weight:700}.pill{background:#fff;border-radius:999px;padding:6px 14px}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 18px;background:#facc15;color:#713f12;cursor:pointer;box-shadow:0 4px #a16207}
+button:active{transform:translateY(3px);box-shadow:0 1px #a16207}
+#touch{display:flex;justify-content:space-between;max-width:680px;margin:12px auto;gap:10px}#touch button{width:76px;height:64px;font-size:28px;background:#fff}#msg{min-height:28px;font-weight:800;color:#fff;font-size:20px}
+@media(max-width:600px){h1{font-size:28px}#touch button{width:64px}}
+</style></head><body><main>
+<h1>🐸👑 Sapo Diva Platform</h1>
+<p>Atravesse o lago pulando nas vitórias-régias, pegue moedas e estrelas e chegue à flor. São 3 fases!</p>
+<div id="hud"><span class="pill" id="level"></span><span class="pill" id="coins"></span><span class="pill" id="stars"></span><span class="pill" id="lives"></span><span class="pill" id="score"></span></div>
+<canvas id="game" width="960" height="540" aria-label="Jogo Sapo Diva Platform"></canvas>
+<div id="msg">Use ← → e espaço, ou os botões no celular.</div>
+<button id="start">▶ Jogar / Reiniciar</button>
+<div id="touch"><button data-k="left" aria-label="Esquerda">◀</button><button data-k="jump" aria-label="Pular">⬆</button><button data-k="right" aria-label="Direita">▶</button></div>
+<p>Teclado: setas ou A/D para andar, espaço/W/↑ para pular.</p>
+</main><script>
+const c=document.getElementById('game'),x=c.getContext('2d');
+const $=id=>document.getElementById(id),keys={};let level=0,coins=0,stars=0,lives=3,score=0,playing=false,cam=0,t=0,plats=[],items=[],bugs=[],goal={},frog={};
+const LEVELS=[
+ {name:'Fase 1 — Lago Calmo',len:2200,sky:'#bae6fd'},
+ {name:'Fase 2 — Vitória-Régia',len:2600,sky:'#fde68a'},
+ {name:'Fase 3 — Pôr do Sol Diva',len:3000,sky:'#fbcfe8'}];
+function build(n){const L=LEVELS[n];plats=[{x:-40,y:470,w:360,h:24}];items=[];bugs=[];
+ for(let i=0;i<11+n*2;i++){let px=360+i*(150-n*8),py=430-((i*73+n*41)%210),w=118-(n*8)-(i%3)*8;plats.push({x:px,y:py,w,h:22});
+  items.push({x:px+w/2,y:py-42,r:13,type:i%4==3?'star':'coin',got:false});
+  if(i%3==1)items.push({x:px+24,y:py-78,r:11,type:'coin',got:false});
+  if(i>2&&i%3==0)bugs.push({x:px+30,y:py-58,base:px+30,range:55+n*12,s:1+n*.35,dir:1});}
+ goal={x:L.len-150,y:330};plats.push({x:L.len-220,y:410,w:240,h:26});
+ frog={x:60,y:400,w:46,h:42,vx:0,vy:0,ground:false,face:1,inv:0};cam=0;updateHud();}
+function updateHud(){$('level').textContent=LEVELS[level].name;$('coins').textContent='🪙 '+coins;$('stars').textContent='⭐ '+stars;$('lives').textContent='❤️ '+lives;$('score').textContent='Pontos: '+score;}
+function start(){level=0;coins=0;stars=0;lives=3;score=0;playing=true;build(0);$('msg').textContent='Boa sorte, diva! Chegue até a flor 🌸';}
+$('start').onclick=start;
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(!playing&&(e.key==' '||e.key=='Enter'))start();});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();keys[k]=true;if(!playing)start()};const off=e=>{e.preventDefault();keys[k]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);});
+function hurt(){if(frog.inv>0)return;lives--;updateHud();if(lives<=0){playing=false;$('msg').textContent='Fim de jogo! Toque em Jogar para tentar de novo.';}else{frog.x=Math.max(60,cam+60);frog.y=250;frog.vy=0;frog.inv=90;$('msg').textContent='Ai! Você perdeu uma vida.';}}
+function step(){t++;if(!playing)return;
+ const left=keys.left||keys.arrowleft||keys.a,right=keys.right||keys.arrowright||keys.d,jump=keys.jump||keys[' ']||keys.arrowup||keys.w;
+ frog.vx=(right?4.6:0)-(left?4.6:0);if(frog.vx)frog.face=Math.sign(frog.vx);
+ if(jump&&frog.ground){frog.vy=-14.5;frog.ground=false;}
+ frog.vy=Math.min(16,frog.vy+.65);frog.x+=frog.vx;frog.y+=frog.vy;frog.ground=false;
+ frog.x=Math.max(0,Math.min(LEVELS[level].len-50,frog.x));
+ for(const p of plats){if(frog.x+frog.w>p.x&&frog.x<p.x+p.w&&frog.y+frog.h>=p.y&&frog.y+frog.h<=p.y+28&&frog.vy>=0){frog.y=p.y-frog.h;frog.vy=0;frog.ground=true;}}
+ if(frog.y>520)hurt();
+ for(const it of items){if(!it.got&&Math.hypot(frog.x+23-it.x,frog.y+21-it.y)<42){it.got=true;if(it.type=='coin'){coins++;score+=10}else{stars++;score+=50}updateHud();}}
+ for(const b of bugs){b.x+=b.s*b.dir;if(Math.abs(b.x-b.base)>b.range)b.dir*=-1;
+  if(Math.hypot(frog.x+23-b.x,frog.y+21-b.y)<40){if(frog.vy>2&&frog.y+30<b.y){b.y=-999;score+=30;frog.vy=-10;updateHud();}else hurt();}}
+ if(frog.inv>0)frog.inv--;
+ cam=Math.max(0,Math.min(LEVELS[level].len-960,frog.x-320));
+ if(Math.hypot(frog.x+23-goal.x,frog.y+21-goal.y)<62){score+=200;level++;
+  if(level>=3){playing=false;level=2;updateHud();$('msg').textContent='🏆 Você venceu as 3 fases! Pontos: '+score+' 🪙 '+coins+' ⭐ '+stars;}
+  else{build(level);$('msg').textContent='Fase concluída! Agora: '+LEVELS[level].name;}}
+}
+function leaf(p){x.save();x.translate(p.x-cam,p.y);x.fillStyle='#16a34a';x.beginPath();x.ellipse(p.w/2,10,p.w/2,18,0,0,7);x.fill();x.strokeStyle='#14532d';x.lineWidth=3;x.stroke();x.fillStyle='#22c55e';x.beginPath();x.ellipse(p.w/2,5,p.w/2-8,12,0,0,7);x.fill();x.strokeStyle='#166534';x.beginPath();x.moveTo(8,8);x.lineTo(p.w-8,8);x.stroke();x.restore();}
+function draw(){const L=LEVELS[level];x.fillStyle=L.sky;x.fillRect(0,0,960,540);
+ x.fillStyle='#fef08a';x.beginPath();x.arc(850,80,42,0,7);x.fill();
+ x.fillStyle='#ffffffcc';for(let i=0;i<5;i++){let cx=((i*260-cam*.25)%1150+1150)%1150-80;x.beginPath();x.ellipse(cx,70+i*22,58,20,0,0,7);x.fill();}
+ x.fillStyle='#0ea5e9';x.fillRect(0,462,960,78);x.strokeStyle='#bae6fd';x.lineWidth=3;
+ for(let i=0;i<12;i++){x.beginPath();x.arc(((i*130-t*1.2)%1100+1100)%1100-60,492+(i%3)*14,34,0,Math.PI);x.stroke();}
+ plats.forEach(leaf);
+ for(const it of items){if(it.got)continue;let sx=it.x-cam,sy=it.y+Math.sin(t/12+it.x)*4;if(sx<-40||sx>1000)continue;
+  x.font='30px serif';x.textAlign='center';x.fillText(it.type=='coin'?'🪙':'⭐',sx,sy+10);}
+ x.font='52px serif';x.textAlign='center';x.fillText('🌸',goal.x-cam,goal.y+18+Math.sin(t/15)*4);
+ x.fillStyle='#166534';x.fillRect(goal.x-cam-3,goal.y+18,6,62);
+ for(const b of bugs){let sx=b.x-cam;if(sx>-40&&sx<1000&&b.y>0){x.font='34px serif';x.fillText('🪰',sx,b.y+Math.sin(t/6+b.base)*5);}}
+ if(!(frog.inv>0&&t%8<4)){x.save();x.translate(frog.x-cam+23,frog.y+21);x.scale(frog.face,1);
+  x.font='50px serif';x.textAlign='center';x.fillText('🐸',0,18);x.font='26px serif';x.fillText('👑',8,-24);x.font='20px serif';x.fillText('🎀',22,-8);x.restore();}
+ if(!playing){x.fillStyle='#0007';x.fillRect(0,0,960,540);x.fillStyle='#fff';x.font='bold 44px system-ui';x.textAlign='center';
+  x.fillText(score&&level==2&&lives>0?'🏆 Sapo Diva venceu!':'🐸 Sapo Diva Platform',480,240);x.font='24px system-ui';x.fillText('Toque em Jogar / Reiniciar',480,290);}
+}
+function loop(){step();draw();requestAnimationFrame(loop)}build(0);loop();
+</script></body></html>
