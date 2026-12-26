@@ -52,6 +52,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 .chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:7px 13px;cursor:pointer}
 .chip.sel{background:linear-gradient(180deg,#fff3a6,#ffc93d);color:#173d12;border-color:#ffd94d}
 #skinCount{text-align:center;font-size:12.5px;font-weight:800;opacity:.9}
+.card .desc{font-size:11px;font-weight:700;line-height:1.25;opacity:.92;margin:3px 4px 1px;min-height:28px}
 .card .tema{font-size:10.5px;font-weight:800;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
 #levelsScreen{justify-content:flex-start;background:linear-gradient(180deg,rgba(3,26,22,.86),rgba(3,26,22,.95));padding-top:calc(18px + env(safe-area-inset-top))}
 #levelsScreen h2{font-size:26px;font-weight:900;text-align:center}
@@ -272,6 +273,130 @@ const MORE_FLAG_SKINS=[
 {'id':'bandeira-muxhe','nome':'Sapo Muxhe','custo':800,'corpo':'#d6336c','barriga':'#ffffff','mancha':'#f7e733','acessorio':null,'tema':'Bandeiras','busca':'orgulho lgbt bandeira representatividade muxe zapoteca oaxaca mexico cultura genero','padrao':'bandeira','bandeira':['#d6336c','#f2a9c4','#ffffff','#7ac74f','#f7e733']},
 {'id':'bandeira-travesti-brasil','nome':'Sapo Travesti Brasil','custo':810,'corpo':'#5bcefa','barriga':'#ffffff','mancha':'#ffdf00','acessorio':null,'tema':'Bandeiras','busca':'orgulho lgbt bandeira representatividade travesti brasileira brasil america latina cultura genero','padrao':'bandeira','bandeira':['#5bcefa','#f5a9b8','#ffffff','#009739','#ffdf00'],'simbolo':'estrela'}];
 CHARS.push(...MORE_FLAG_SKINS);
+/* Seção Países: bandeiras dos principais países, Brasil primeiro. Sem descrição (descrição é só identidade/bandeiras). */
+const COUNTRY_SKINS=[
+{"id": "pais-brasil", "nome": "Sapo Brasil", "custo": 100, "corpo": "#009739", "barriga": "#ffffff", "mancha": "#002776", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira brasil", "padrao": "bandeira", "bandeira": ["#009739", "#009739", "#ffdf00", "#002776"], "simbolo": "brasil"},
+{"id": "pais-portugal", "nome": "Sapo Portugal", "custo": 820, "corpo": "#046a38", "barriga": "#ffffff", "mancha": "#da291c", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira portugal", "padrao": "bandeira", "bandeira": ["#046a38", "#046a38", "#da291c", "#da291c"]},
+{"id": "pais-argentina", "nome": "Sapo Argentina", "custo": 830, "corpo": "#74acdf", "barriga": "#ffffff", "mancha": "#74acdf", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira argentina", "padrao": "bandeira", "bandeira": ["#74acdf", "#ffffff", "#74acdf"], "simbolo": "circulo:#f6b40e"},
+{"id": "pais-uruguai", "nome": "Sapo Uruguai", "custo": 840, "corpo": "#ffffff", "barriga": "#ffffff", "mancha": "#ffffff", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira uruguai", "padrao": "bandeira", "bandeira": ["#ffffff", "#0038a8", "#ffffff", "#0038a8", "#ffffff"]},
+{"id": "pais-paraguai", "nome": "Sapo Paraguai", "custo": 850, "corpo": "#d52b1e", "barriga": "#ffffff", "mancha": "#0038a8", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira paraguai", "padrao": "bandeira", "bandeira": ["#d52b1e", "#ffffff", "#0038a8"]},
+{"id": "pais-chile", "nome": "Sapo Chile", "custo": 860, "corpo": "#ffffff", "barriga": "#ffffff", "mancha": "#d52b1e", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira chile", "padrao": "bandeira", "bandeira": ["#ffffff", "#d52b1e"], "simbolo": "cantao:#0039a6"},
+{"id": "pais-peru", "nome": "Sapo Peru", "custo": 870, "corpo": "#d91023", "barriga": "#ffffff", "mancha": "#d91023", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira peru", "padrao": "bandeira", "bandeira": ["#d91023", "#ffffff", "#d91023"]},
+{"id": "pais-colombia", "nome": "Sapo Colômbia", "custo": 880, "corpo": "#fcd116", "barriga": "#ffffff", "mancha": "#ce1126", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira colômbia", "padrao": "bandeira", "bandeira": ["#fcd116", "#fcd116", "#003893", "#ce1126"]},
+{"id": "pais-mexico", "nome": "Sapo México", "custo": 890, "corpo": "#006847", "barriga": "#ffffff", "mancha": "#ce1126", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira méxico", "padrao": "bandeira", "bandeira": ["#006847", "#ffffff", "#ce1126"]},
+{"id": "pais-eua", "nome": "Sapo Estados Unidos", "custo": 900, "corpo": "#b22234", "barriga": "#ffffff", "mancha": "#b22234", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira estados unidos", "padrao": "bandeira", "bandeira": ["#b22234", "#ffffff", "#b22234", "#ffffff", "#b22234", "#ffffff", "#b22234"], "simbolo": "cantao:#3c3b6e"},
+{"id": "pais-canada", "nome": "Sapo Canadá", "custo": 910, "corpo": "#d80621", "barriga": "#ffffff", "mancha": "#d80621", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira canadá", "padrao": "bandeira", "bandeira": ["#d80621", "#ffffff", "#ffffff", "#d80621"], "simbolo": "folha-canada"},
+{"id": "pais-reino-unido", "nome": "Sapo Reino Unido", "custo": 920, "corpo": "#012169", "barriga": "#ffffff", "mancha": "#012169", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira reino unido", "padrao": "bandeira", "bandeira": ["#012169", "#ffffff", "#c8102e", "#ffffff", "#012169"]},
+{"id": "pais-irlanda", "nome": "Sapo Irlanda", "custo": 930, "corpo": "#169b62", "barriga": "#ffffff", "mancha": "#ff883e", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira irlanda", "padrao": "bandeira", "bandeira": ["#169b62", "#ffffff", "#ff883e"]},
+{"id": "pais-franca", "nome": "Sapo França", "custo": 940, "corpo": "#0055a4", "barriga": "#ffffff", "mancha": "#ef4135", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira frança", "padrao": "bandeira", "bandeira": ["#0055a4", "#ffffff", "#ef4135"]},
+{"id": "pais-espanha", "nome": "Sapo Espanha", "custo": 950, "corpo": "#aa151b", "barriga": "#ffffff", "mancha": "#aa151b", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira espanha", "padrao": "bandeira", "bandeira": ["#aa151b", "#f1bf00", "#f1bf00", "#aa151b"]},
+{"id": "pais-italia", "nome": "Sapo Itália", "custo": 960, "corpo": "#009246", "barriga": "#ffffff", "mancha": "#ce2b37", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira itália", "padrao": "bandeira", "bandeira": ["#009246", "#ffffff", "#ce2b37"]},
+{"id": "pais-alemanha", "nome": "Sapo Alemanha", "custo": 970, "corpo": "#000000", "barriga": "#ffffff", "mancha": "#ffce00", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira alemanha", "padrao": "bandeira", "bandeira": ["#000000", "#dd0000", "#ffce00"]},
+{"id": "pais-holanda", "nome": "Sapo Holanda", "custo": 980, "corpo": "#ae1c28", "barriga": "#ffffff", "mancha": "#21468b", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira holanda", "padrao": "bandeira", "bandeira": ["#ae1c28", "#ffffff", "#21468b"]},
+{"id": "pais-belgica", "nome": "Sapo Bélgica", "custo": 990, "corpo": "#000000", "barriga": "#ffffff", "mancha": "#ef3340", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira bélgica", "padrao": "bandeira", "bandeira": ["#000000", "#fdda24", "#ef3340"]},
+{"id": "pais-suica", "nome": "Sapo Suíça", "custo": 1000, "corpo": "#da291c", "barriga": "#ffffff", "mancha": "#da291c", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira suíça", "padrao": "bandeira", "bandeira": ["#da291c", "#da291c", "#ffffff", "#da291c"]},
+{"id": "pais-austria", "nome": "Sapo Áustria", "custo": 1010, "corpo": "#ed2939", "barriga": "#ffffff", "mancha": "#ed2939", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira áustria", "padrao": "bandeira", "bandeira": ["#ed2939", "#ffffff", "#ed2939"]},
+{"id": "pais-suecia", "nome": "Sapo Suécia", "custo": 1020, "corpo": "#006aa7", "barriga": "#ffffff", "mancha": "#006aa7", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira suécia", "padrao": "bandeira", "bandeira": ["#006aa7", "#006aa7", "#fecc00", "#006aa7"]},
+{"id": "pais-noruega", "nome": "Sapo Noruega", "custo": 1030, "corpo": "#ba0c2f", "barriga": "#ffffff", "mancha": "#ba0c2f", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira noruega", "padrao": "bandeira", "bandeira": ["#ba0c2f", "#ffffff", "#00205b", "#ffffff", "#ba0c2f"]},
+{"id": "pais-dinamarca", "nome": "Sapo Dinamarca", "custo": 1040, "corpo": "#c8102e", "barriga": "#ffffff", "mancha": "#c8102e", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira dinamarca", "padrao": "bandeira", "bandeira": ["#c8102e", "#c8102e", "#ffffff", "#c8102e"]},
+{"id": "pais-finlandia", "nome": "Sapo Finlândia", "custo": 1050, "corpo": "#ffffff", "barriga": "#ffffff", "mancha": "#ffffff", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira finlândia", "padrao": "bandeira", "bandeira": ["#ffffff", "#002f6c", "#ffffff"]},
+{"id": "pais-grecia", "nome": "Sapo Grécia", "custo": 1060, "corpo": "#0d5eaf", "barriga": "#ffffff", "mancha": "#0d5eaf", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira grécia", "padrao": "bandeira", "bandeira": ["#0d5eaf", "#ffffff", "#0d5eaf", "#ffffff", "#0d5eaf"]},
+{"id": "pais-turquia", "nome": "Sapo Turquia", "custo": 1070, "corpo": "#e30a17", "barriga": "#ffffff", "mancha": "#e30a17", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira turquia", "padrao": "bandeira", "bandeira": ["#e30a17", "#e30a17", "#ffffff", "#e30a17"], "simbolo": "circulo:#ffffff"},
+{"id": "pais-japao", "nome": "Sapo Japão", "custo": 1080, "corpo": "#ffffff", "barriga": "#ffffff", "mancha": "#ffffff", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira japão", "padrao": "bandeira", "bandeira": ["#ffffff", "#ffffff", "#ffffff"], "simbolo": "circulo:#bc002d"},
+{"id": "pais-coreia-do-sul", "nome": "Sapo Coreia do Sul", "custo": 1090, "corpo": "#ffffff", "barriga": "#ffffff", "mancha": "#ffffff", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira coreia do sul", "padrao": "bandeira", "bandeira": ["#ffffff", "#ffffff", "#ffffff"], "simbolo": "coreia"},
+{"id": "pais-china", "nome": "Sapo China", "custo": 1100, "corpo": "#de2910", "barriga": "#ffffff", "mancha": "#de2910", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira china", "padrao": "bandeira", "bandeira": ["#de2910", "#de2910", "#ffde00", "#de2910"], "simbolo": "estrela"},
+{"id": "pais-india", "nome": "Sapo Índia", "custo": 1110, "corpo": "#ff9933", "barriga": "#ffffff", "mancha": "#138808", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira índia", "padrao": "bandeira", "bandeira": ["#ff9933", "#ffffff", "#138808"], "simbolo": "circulo:#000080"},
+{"id": "pais-australia", "nome": "Sapo Austrália", "custo": 1120, "corpo": "#00247d", "barriga": "#ffffff", "mancha": "#00247d", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira austrália", "padrao": "bandeira", "bandeira": ["#00247d", "#00247d", "#ffffff", "#00247d"], "simbolo": "cantao:#012169"},
+{"id": "pais-nova-zelandia", "nome": "Sapo Nova Zelândia", "custo": 1130, "corpo": "#00247d", "barriga": "#ffffff", "mancha": "#00247d", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira nova zelândia", "padrao": "bandeira", "bandeira": ["#00247d", "#00247d", "#cc142b", "#00247d"], "simbolo": "cantao:#012169"},
+{"id": "pais-africa-do-sul", "nome": "Sapo África do Sul", "custo": 1140, "corpo": "#e03c31", "barriga": "#ffffff", "mancha": "#001489", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira áfrica do sul", "padrao": "bandeira", "bandeira": ["#e03c31", "#ffffff", "#007749", "#ffffff", "#001489"]},
+{"id": "pais-nigeria", "nome": "Sapo Nigéria", "custo": 1150, "corpo": "#008751", "barriga": "#ffffff", "mancha": "#008751", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira nigéria", "padrao": "bandeira", "bandeira": ["#008751", "#ffffff", "#008751"]},
+{"id": "pais-egito", "nome": "Sapo Egito", "custo": 1160, "corpo": "#ce1126", "barriga": "#ffffff", "mancha": "#000000", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira egito", "padrao": "bandeira", "bandeira": ["#ce1126", "#ffffff", "#000000"]},
+{"id": "pais-marrocos", "nome": "Sapo Marrocos", "custo": 1170, "corpo": "#c1272d", "barriga": "#ffffff", "mancha": "#c1272d", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira marrocos", "padrao": "bandeira", "bandeira": ["#c1272d", "#c1272d", "#006233", "#c1272d"], "simbolo": "estrela"},
+{"id": "pais-angola", "nome": "Sapo Angola", "custo": 1180, "corpo": "#cc092f", "barriga": "#ffffff", "mancha": "#000000", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira angola", "padrao": "bandeira", "bandeira": ["#cc092f", "#000000"]},
+{"id": "pais-mocambique", "nome": "Sapo Moçambique", "custo": 1190, "corpo": "#009739", "barriga": "#ffffff", "mancha": "#d21034", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira moçambique", "padrao": "bandeira", "bandeira": ["#009739", "#000000", "#fcd116", "#d21034"]},
+{"id": "pais-cabo-verde", "nome": "Sapo Cabo Verde", "custo": 1200, "corpo": "#003893", "barriga": "#ffffff", "mancha": "#003893", "acessorio": null, "tema": "Países", "busca": "pais paises bandeira cabo verde", "padrao": "bandeira", "bandeira": ["#003893", "#ffffff", "#cf2027", "#ffffff", "#003893"], "simbolo": "circulo:#f7d116"},
+];
+CHARS.push(...COUNTRY_SKINS);
+/* Descrição breve só nas skins de bandeiras/identidade: contexto em poucas palavras. */
+const SKIN_DESC={
+'orgulho-progresso':'Orgulho para todas as pessoas, com inclusão.',
+'orgulho-trans':'Identidade diferente do sexo ao nascer.',
+'orgulho-bi':'Atração por mais de um gênero.',
+'orgulho-pan':'Atração independente do gênero.',
+'orgulho-lesbica':'Mulheres que amam mulheres.',
+'orgulho-gay':'Homens que amam homens.',
+'orgulho-nao-binario':'Fora do binário homem/mulher.',
+'orgulho-assexual':'Pouca ou nenhuma atração sexual.',
+'orgulho-arromantico':'Pouca ou nenhuma atração romântica.',
+'orgulho-intersexo':'Variações naturais das características sexuais.',
+'orgulho-agenero':'Sem se identificar com gênero.',
+'orgulho-genero-fluido':'Gênero que muda com o tempo.',
+'orgulho-queer':'Termo guarda-chuva, fora das normas.',
+'orgulho-demissexual':'Atração após vínculo emocional.',
+'orgulho-polissexual':'Atração por vários gêneros, não todos.',
+'orgulho-omnissexual':'Atração por todos os gêneros.',
+'causa-antirracista-blm':'Vidas negras importam. Contra o racismo.',
+'causa-orgulho-negro-pan-africano':'Orgulho e unidade dos povos africanos.',
+'causa-feminista':'Igualdade e direitos das mulheres.',
+'causa-orgulho-deficiente':'Orgulho, acessibilidade e direitos PcD.',
+'causa-autismo-neurodiversidade':'Mentes diversas, mesmo valor.',
+'causa-povos-indigenas-wiphala':'Povos andinos, cores e resistência.',
+'causa-palestina':'Povo palestino, terra e liberdade.',
+'causa-ucrania':'Céu azul sobre campos dourados.',
+'causa-paz':'Paz, respeito e convivência.',
+'causa-meio-ambiente':'Cuidar da natureza e do lago.',
+'bandeira-abrosexual':'Atração sexual que muda.',
+'bandeira-androgino':'Mistura de feminino e masculino.',
+'bandeira-bigenero':'Dois gêneros, juntos ou alternando.',
+'bandeira-trigenero':'Três gêneros, juntos ou alternando.',
+'bandeira-pangenero':'Muitos ou todos os gêneros.',
+'bandeira-demigenero':'Conexão parcial com um gênero.',
+'bandeira-genderqueer':'Gênero fora das caixinhas.',
+'bandeira-neutrois':'Gênero neutro, nem um nem outro.',
+'bandeira-maverique':'Gênero próprio, fora do binário.',
+'bandeira-aporagenero':'Gênero distinto, nem neutro nem binário.',
+'bandeira-intergenero':'Entre gêneros, identidade própria.',
+'bandeira-x-genero':'Termo japonês para gênero não binário.',
+'bandeira-genero-neutro':'Identidade de gênero neutra.',
+'bandeira-abimegender':'Gênero profundo e múltiplo.',
+'bandeira-aliagenero':'Gênero além das categorias conhecidas.',
+'bandeira-autorromantico':'Romance voltado a si.',
+'bandeira-cupiossexual':'Sem atração, mas deseja relação sexual.',
+'bandeira-fraysexual':'Atração que diminui com intimidade.',
+'bandeira-reciprossexual':'Atração ao saber do interesse alheio.',
+'bandeira-aegossexual':'Fantasia sem desejo de participar.',
+'bandeira-quoisexual':'Atração difícil de definir.',
+'bandeira-graysexual':'Atração rara ou fraca: zona cinzenta.',
+'bandeira-demirromantico':'Romance após vínculo emocional.',
+'bandeira-grayromantico':'Romance raro ou fraco: zona cinzenta.',
+'bandeira-lithromantico':'Romance sem precisar de reciprocidade.',
+'bandeira-frayromantico':'Romance que diminui com intimidade.',
+'bandeira-quoiromantico':'Romance difícil de definir.',
+'bandeira-abrorromantico':'Atração romântica que muda.',
+'bandeira-panromantico':'Romance independente do gênero.',
+'bandeira-birromantico':'Romance por mais de um gênero.',
+'bandeira-homorromantico':'Romance pelo mesmo gênero.',
+'bandeira-heterorromantico':'Romance por gênero diferente.',
+'bandeira-androrromantico':'Romance por masculinidade/homens.',
+'bandeira-gyneromantico':'Romance por feminilidade/mulheres.',
+'bandeira-skoliossexual':'Atração por pessoas não binárias.',
+'bandeira-ceterossexual':'Atração não binária por não binários.',
+'bandeira-pomossexual':'Sem rótulos para a atração.',
+'bandeira-sapiossexual':'Atração pela inteligência.',
+'bandeira-demiboy':'Parcialmente menino/homem.',
+'bandeira-demigirl':'Parcialmente menina/mulher.',
+'bandeira-genderfae':'Fluido, sem gêneros masculinos.',
+'bandeira-genderfaun':'Fluido, sem gêneros femininos.',
+'bandeira-genderflor':'Fluido entre muitos gêneros.',
+'bandeira-multigenero':'Mais de um gênero.',
+'bandeira-transmasculino':'Trans em direção ao masculino.',
+'bandeira-transfeminino':'Trans em direção ao feminino.',
+'bandeira-two-spirit':'Identidade indígena norte-americana específica.',
+'bandeira-hijra':'Identidade tradicional do sul da Ásia.',
+'bandeira-faafafine':'Identidade tradicional de Samoa.',
+'bandeira-muxhe':'Identidade zapoteca de Oaxaca, México.',
+'bandeira-travesti-brasil':'Identidade travesti brasileira e latina.'};
+for(const ch of CHARS)if(ch.tema==='Bandeiras'&&SKIN_DESC[ch.id])ch.desc=SKIN_DESC[ch.id];
 
 const LEVELS=[
 {id:'lago-calmo',nome:'1 · Lago Calmo',ico:'🌿',bpm:112,cenario:'Dia verde e dourado',musica:'Valsa do lago (3/4)',estilo:'valsa',meta:35,cycle:0.02,root:1,mel:0},
@@ -913,6 +1038,15 @@ else if(ch.simbolo==='wiphala'){const cols=['#ffffff','#f2c94c','#f28c28','#d210
 for(let y=0;y<7;y++)for(let x=0;x<7;x++){c2.fillStyle=cols[(x+y)%7];
 c2.fillRect(-w*0.56+x*w*1.12/7,top+y*h*1.03/7,w*1.12/7+1,h*1.03/7+1);}}
 else if(ch.simbolo==='triangulo-invertido'){c2.fillStyle='#000000';c2.beginPath();c2.moveTo(-w*0.30,top);c2.lineTo(w*0.30,top);c2.lineTo(0,-h*0.34);c2.closePath();c2.fill();}
+else if(ch.simbolo==='brasil'){c2.fillStyle='#ffdf00';c2.beginPath();c2.moveTo(0,top+h*0.08);c2.lineTo(w*0.42,-h*0.46);c2.lineTo(0,-h*0.04);c2.lineTo(-w*0.42,-h*0.46);c2.closePath();c2.fill();
+c2.fillStyle='#002776';c2.beginPath();c2.arc(0,-h*0.46,w*0.17,0,7);c2.fill();
+c2.fillStyle='#ffffff';c2.font=`900 ${Math.round(w*0.16)}px system-ui`;c2.textAlign='center';c2.fillText('★',0,-h*0.40);}
+else if(ch.simbolo&&ch.simbolo.startsWith('circulo:')){c2.fillStyle=ch.simbolo.slice(8);c2.beginPath();c2.arc(0,-h*0.46,w*0.20,0,7);c2.fill();}
+else if(ch.simbolo&&ch.simbolo.startsWith('cantao:')){c2.fillStyle=ch.simbolo.slice(7);c2.fillRect(-w*0.56,top,w*0.52,h*0.48);
+c2.fillStyle='#ffffff';c2.font=`900 ${Math.round(w*0.20)}px system-ui`;c2.textAlign='center';c2.fillText('★',-w*0.30,-h*0.62);}
+else if(ch.simbolo==='coreia'){c2.fillStyle='#cd2e3a';c2.beginPath();c2.arc(0,-h*0.46,w*0.20,Math.PI,0);c2.fill();
+c2.fillStyle='#0047a0';c2.beginPath();c2.arc(0,-h*0.46,w*0.20,0,Math.PI);c2.fill();}
+else if(ch.simbolo==='folha-canada'){c2.font=`${Math.round(w*0.52)}px system-ui`;c2.textAlign='center';c2.fillText('🍁',0,-h*0.30);}
 else if(['punho','feminista','infinito','paz','folha','penas','estrela'].includes(ch.simbolo)){
 const glyph={punho:'✊',feminista:'♀',infinito:'∞',paz:'☮',folha:'🌿',penas:'🪶🪶',estrela:'★'}[ch.simbolo];
 c2.font=`900 ${Math.round(w*(ch.simbolo==='infinito'?0.62:0.44))}px system-ui`;c2.textAlign='center';c2.textBaseline='middle';
@@ -1113,7 +1247,7 @@ ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
 ctx.restore();}
 
 let skinFilter='Todos',skinQuery='';
-const SKIN_FILTERS=['Todos','Bandeiras','Clássicos','Cores','Acessórios','Temas','Desbloqueadas','Bloqueadas'];
+const SKIN_FILTERS=['Todos','Bandeiras','Países','Clássicos','Cores','Acessórios','Temas','Desbloqueadas','Bloqueadas'];
 function renderSkinFilters(){const box=document.getElementById('skinFilters');box.innerHTML='';
 for(const f of SKIN_FILTERS){const b=document.createElement('button');
 b.className='chip'+(skinFilter===f?' sel':'');b.textContent=f;
@@ -1128,7 +1262,7 @@ const list=CHARS.filter(ch=>{const has=owned.includes(ch.id);
 if(skinFilter==='Desbloqueadas'&&!has)return false;
 if(skinFilter==='Bloqueadas'&&has)return false;
 if(!['Todos','Desbloqueadas','Bloqueadas'].includes(skinFilter)&&ch.tema!==skinFilter)return false;
-return !q||(ch.nome+' '+ch.tema+' '+(ch.busca||'')).toLowerCase().includes(q);});
+return !q||(ch.nome+' '+ch.tema+' '+(ch.busca||'')+' '+(ch.desc||'')).toLowerCase().includes(q);});
 document.getElementById('skinCount').textContent=
 list.length===CHARS.length?`${CHARS.length} skins`:`${list.length} de ${CHARS.length} skins`;
 if(!list.length){grid.innerHTML='<div class="rankEmpty" style="grid-column:1/-1">Nenhuma skin encontrada.<br>Tente outro nome ou filtro.</div>';return;}
@@ -1139,9 +1273,10 @@ const c=document.createElement('canvas');c.width=312;c.height=312;
 drawFrog(c.getContext('2d'),156,284,192,ch,0.1,0);
 const nm=document.createElement('div');nm.className='nm';nm.textContent=ch.nome;
 const tema=document.createElement('div');tema.className='tema';tema.textContent=ch.tema||'';
+const descEl=ch.desc?Object.assign(document.createElement('div'),{className:'desc',textContent:ch.desc}):null;
 const cost=document.createElement('div');cost.className='cost'+(has?' owned':'');
 cost.textContent=has?(store.sel===ch.id?'Selecionado':'Desbloqueado'):`🔒 ${ch.custo} penilongos`;
-card.append(c,nm,tema,cost);
+card.append(c,nm,tema,...(descEl?[descEl]:[]),cost);
 card.onclick=()=>{
 if(has){store.sel=ch.id;saveProgress();audio.blip(880);renderChars();}
 else if(store.bank>=ch.custo){store.bank=store.bank-ch.custo;
