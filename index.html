@@ -1,79 +1,157 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Sapo Diva Platform</title>
+<title>Sapo Diva — Corrida no Lago</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:linear-gradient(#7dd3fc,#0e7490);color:#083344;text-align:center;min-height:100vh}
-main{max-width:980px;margin:auto;padding:12px}h1{margin:6px;color:#fff;text-shadow:2px 2px #166534}
-p{color:#ecfeff;margin:4px}canvas{width:100%;height:auto;background:linear-gradient(#bae6fd 0 58%,#22d3ee 58%,#0369a1);border:4px solid #14532d;border-radius:18px;touch-action:none;box-shadow:0 10px 30px #0005}
-#hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px;font-weight:700}.pill{background:#fff;border-radius:999px;padding:6px 14px}
-button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 18px;background:#facc15;color:#713f12;cursor:pointer;box-shadow:0 4px #a16207}
-button:active{transform:translateY(3px);box-shadow:0 1px #a16207}
-#touch{display:flex;justify-content:space-between;max-width:680px;margin:12px auto;gap:10px}#touch button{width:76px;height:64px;font-size:28px;background:#fff}#msg{min-height:28px;font-weight:800;color:#fff;font-size:20px}
-@media(max-width:600px){h1{font-size:28px}#touch button{width:64px}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:linear-gradient(160deg,#052e16,#14532d 45%,#713f12);color:#fefce8;text-align:center;min-height:100vh}
+main{max-width:1000px;margin:auto;padding:12px}h1{margin:6px;color:#fde68a;text-shadow:2px 2px #14532d;font-size:clamp(28px,5vw,44px)}
+p{margin:4px;color:#dcfce7}canvas{width:100%;height:auto;border:4px solid #facc15;border-radius:20px;touch-action:none;box-shadow:0 14px 40px #0009;background:#7dd3fc}
+#hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px;font-weight:800}.pill{background:#fef9c3;color:#14532d;border-radius:999px;padding:6px 14px}
+button{font:inherit;font-weight:900;border:0;border-radius:16px;padding:13px 20px;background:linear-gradient(#fde047,#f59e0b);color:#422006;cursor:pointer;box-shadow:0 5px #92400e;margin:4px}
+button:active{transform:translateY(3px);box-shadow:0 2px #92400e}#msg{min-height:28px;font-weight:800;color:#fef08a;margin:8px}
+#touch{display:flex;justify-content:space-between;max-width:720px;margin:10px auto;gap:12px}#touch button{flex:1;font-size:22px;padding:18px;background:#ecfccb}
 </style></head><body><main>
-<h1>🐸👑 Sapo Diva Platform</h1>
-<p>Atravesse o lago pulando nas vitórias-régias, pegue moedas e estrelas e chegue à flor. São 3 fases!</p>
-<div id="hud"><span class="pill" id="level"></span><span class="pill" id="coins"></span><span class="pill" id="stars"></span><span class="pill" id="lives"></span><span class="pill" id="score"></span></div>
-<canvas id="game" width="960" height="540" aria-label="Jogo Sapo Diva Platform"></canvas>
-<div id="msg">Use ← → e espaço, ou os botões no celular.</div>
-<button id="start">▶ Jogar / Reiniciar</button>
-<div id="touch"><button data-k="left" aria-label="Esquerda">◀</button><button data-k="jump" aria-label="Pular">⬆</button><button data-k="right" aria-label="Direita">▶</button></div>
-<p>Teclado: setas ou A/D para andar, espaço/W/↑ para pular.</p>
+<h1>🐸👑 Sapo Diva — Corrida no Lago</h1>
+<p>Corrida automática no lago verde e dourado: a velocidade aumenta sem parar! Pule as cobras 🐍, coma moscas com a língua 👅, suba nos blocos de musgo de dois andares e use a vitória-régia como trampolim 🌸.</p>
+<div id="hud"><span class="pill" id="dist"></span><span class="pill" id="speed"></span><span class="pill" id="flies"></span><span class="pill" id="lives"></span><span class="pill" id="score"></span><span class="pill" id="phase"></span></div>
+<canvas id="game" width="960" height="540" aria-label="Jogo Sapo Diva Corrida no Lago"></canvas>
+<div id="msg">Espaço / ↑ / W: pular (2x = pulo duplo) · X / F: língua para comer a mosca · P: pausar</div>
+<button id="start">▶ Correr / Reiniciar</button>
+<div id="touch"><button id="bJump">⬆️ PULAR</button><button id="bTongue">👅 LÍNGUA</button></div>
+<p>O dia vira noite e a noite vira dia enquanto você corre. Boa sorte, diva! ✨</p>
 </main><script>
-const c=document.getElementById('game'),x=c.getContext('2d');
-const $=id=>document.getElementById(id),keys={};let level=0,coins=0,stars=0,lives=3,score=0,playing=false,cam=0,t=0,plats=[],items=[],bugs=[],goal={},frog={};
-const LEVELS=[
- {name:'Fase 1 — Lago Calmo',len:2200,sky:'#bae6fd'},
- {name:'Fase 2 — Vitória-Régia',len:2600,sky:'#fde68a'},
- {name:'Fase 3 — Pôr do Sol Diva',len:3000,sky:'#fbcfe8'}];
-function build(n){const L=LEVELS[n];plats=[{x:-40,y:470,w:360,h:24}];items=[];bugs=[];
- for(let i=0;i<11+n*2;i++){let px=360+i*(150-n*8),py=430-((i*73+n*41)%210),w=118-(n*8)-(i%3)*8;plats.push({x:px,y:py,w,h:22});
-  items.push({x:px+w/2,y:py-42,r:13,type:i%4==3?'star':'coin',got:false});
-  if(i%3==1)items.push({x:px+24,y:py-78,r:11,type:'coin',got:false});
-  if(i>2&&i%3==0)bugs.push({x:px+30,y:py-58,base:px+30,range:55+n*12,s:1+n*.35,dir:1});}
- goal={x:L.len-150,y:330};plats.push({x:L.len-220,y:410,w:240,h:26});
- frog={x:60,y:400,w:46,h:42,vx:0,vy:0,ground:false,face:1,inv:0};cam=0;updateHud();}
-function updateHud(){$('level').textContent=LEVELS[level].name;$('coins').textContent='🪙 '+coins;$('stars').textContent='⭐ '+stars;$('lives').textContent='❤️ '+lives;$('score').textContent='Pontos: '+score;}
-function start(){level=0;coins=0;stars=0;lives=3;score=0;playing=true;build(0);$('msg').textContent='Boa sorte, diva! Chegue até a flor 🌸';}
+const c=document.getElementById('game'),x=c.getContext('2d'),$=id=>document.getElementById(id);
+const W=960,H=540,GROUND=462;
+let playing=false,paused=false,t=0,dist=0,speed=4.2,score=0,fliesEaten=0,lives=3,best=+(localStorage.sapoDivaBest||0);
+let frog,plats=[],snakes=[],flies=[],pads=[],parts=[],spawnT=0,tongue=null;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function reset(){t=0;dist=0;speed=4.2;score=0;fliesEaten=0;lives=3;spawnT=70;tongue=null;
+ frog={x:165,y:GROUND-46,w:52,h:46,vy:0,ground:true,jumps:0,inv:0,spin:0};
+ plats=[{x:520,y:382,w:210},{x:520,y:292,w:210},{x:900,y:382,w:180}];
+ snakes=[{x:760,y:GROUND}];flies=[{x:620,y:330,ph:0},{x:980,y:250,ph:2}];pads=[{x:1120,y:GROUND,sq:0}];parts=[];hud();}
+function hud(){$('dist').textContent='🏃 '+Math.floor(dist/12)+' m';$('speed').textContent='⚡ '+(speed*3.2).toFixed(0)+' km/h';
+ $('flies').textContent='🪰 '+fliesEaten;$('lives').textContent='💚'.repeat(Math.max(0,lives))||'💔';
+ $('score').textContent='⭐ '+score+' · Recorde '+best;$('phase').textContent=phase().label;}
+function phase(){const p=(t%3600)/3600; // ciclo dia/noite de 60s
+ const day=Math.max(0,Math.sin(p*Math.PI*2));
+ return{day:day,label:day>.55?'☀️ Dia dourado':day>.18?(p<.5?'🌅 Amanhecer':'🌇 Entardecer'):'🌙 Noite no lago'};}
+function start(){reset();playing=true;paused=false;$('msg').textContent='Correndo! Pule a cobra 🐍 e lance a língua na mosca 👅🪰';}
 $('start').onclick=start;
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(!playing&&(e.key==' '||e.key=='Enter'))start();});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();keys[k]=true;if(!playing)start()};const off=e=>{e.preventDefault();keys[k]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);});
-function hurt(){if(frog.inv>0)return;lives--;updateHud();if(lives<=0){playing=false;$('msg').textContent='Fim de jogo! Toque em Jogar para tentar de novo.';}else{frog.x=Math.max(60,cam+60);frog.y=250;frog.vy=0;frog.inv=90;$('msg').textContent='Ai! Você perdeu uma vida.';}}
-function step(){t++;if(!playing)return;
- const left=keys.left||keys.arrowleft||keys.a,right=keys.right||keys.arrowright||keys.d,jump=keys.jump||keys[' ']||keys.arrowup||keys.w;
- frog.vx=(right?4.6:0)-(left?4.6:0);if(frog.vx)frog.face=Math.sign(frog.vx);
- if(jump&&frog.ground){frog.vy=-14.5;frog.ground=false;}
- frog.vy=Math.min(16,frog.vy+.65);frog.x+=frog.vx;frog.y+=frog.vy;frog.ground=false;
- frog.x=Math.max(0,Math.min(LEVELS[level].len-50,frog.x));
- for(const p of plats){if(frog.x+frog.w>p.x&&frog.x<p.x+p.w&&frog.y+frog.h>=p.y&&frog.y+frog.h<=p.y+28&&frog.vy>=0){frog.y=p.y-frog.h;frog.vy=0;frog.ground=true;}}
- if(frog.y>520)hurt();
- for(const it of items){if(!it.got&&Math.hypot(frog.x+23-it.x,frog.y+21-it.y)<42){it.got=true;if(it.type=='coin'){coins++;score+=10}else{stars++;score+=50}updateHud();}}
- for(const b of bugs){b.x+=b.s*b.dir;if(Math.abs(b.x-b.base)>b.range)b.dir*=-1;
-  if(Math.hypot(frog.x+23-b.x,frog.y+21-b.y)<40){if(frog.vy>2&&frog.y+30<b.y){b.y=-999;score+=30;frog.vy=-10;updateHud();}else hurt();}}
+function jump(){if(!playing){start();return;}if(paused)return;
+ if(frog.ground||frog.jumps<2){frog.vy=frog.ground?-13.8:-12;frog.ground=false;frog.jumps++;if(frog.jumps===2)frog.spin=1;burst(frog.x+20,frog.y+46,'#fde68a',6);}}
+function lick(){if(!playing||paused||tongue)return;
+ let bestFly=null,bd=260;for(const f of flies){const d=Math.hypot(f.x-(frog.x+48),f.y-(frog.y+18));if(f.x>frog.x&&d<bd){bd=d;bestFly=f;}}
+ tongue={t:14,tx:bestFly?bestFly.x:frog.x+190,ty:bestFly?bestFly.y:frog.y+8,fly:bestFly};
+ if(bestFly){flies=flies.filter(f=>f!==bestFly);fliesEaten++;score+=50;burst(bestFly.x,bestFly.y,'#f9a8d4',14);$('msg').textContent='👅 Nhac! Mosca comida +50';hud();}}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+ if([' ','arrowup','w'].includes(k)){e.preventDefault();if(!e.repeat)jump();}
+ if(['x','f','arrowright'].includes(k)&&!e.repeat)lick();
+ if(k==='p'&&playing){paused=!paused;$('msg').textContent=paused?'⏸️ Pausado — P para continuar':'▶️ Correndo!';}});
+$('bJump').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+$('bTongue').addEventListener('pointerdown',e=>{e.preventDefault();lick();});
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();(e.clientX-r.left>r.width/2)?lick():jump();});
+function burst(px,py,col,n){for(let i=0;i<n;i++)parts.push({x:px,y:py,vx:rnd(-3,3),vy:rnd(-4,1),life:28,col:col});}
+function spawn(){const kind=Math.random();
+ if(kind<.34){ // blocos de musgo: dois andares
+   const w=rnd(170,260);plats.push({x:W+40,y:382,w:w});if(Math.random()<.8)plats.push({x:W+40+rnd(-20,40),y:292,w:w*rnd(.7,1)});
+   if(Math.random()<.6)flies.push({x:W+40+w/2,y:240,ph:rnd(0,6)});
+ }else if(kind<.62){snakes.push({x:W+40,y:GROUND});if(Math.random()<.45)flies.push({x:W+rnd(120,260),y:rnd(250,360),ph:rnd(0,6)});
+ }else if(kind<.82){pads.push({x:W+40,y:GROUND,sq:0});flies.push({x:W+150,y:210,ph:rnd(0,6)});
+ }else{for(let i=0;i<3;i++)flies.push({x:W+60+i*90,y:300-Math.sin(i)*70,ph:i});}}
+function hurt(){if(frog.inv>0)return;lives--;frog.inv=110;burst(frog.x+26,frog.y+20,'#f87171',16);hud();
+ if(lives<=0){playing=false;best=Math.max(best,score);localStorage.sapoDivaBest=best;hud();
+  $('msg').textContent='💔 A cobra pegou a diva! '+Math.floor(dist/12)+' m · ⭐ '+score+' — toque em Correr para tentar de novo.';}
+ else $('msg').textContent='🐍 Ai! A cobra mordeu. Restam '+lives+' corações.';}
+function step(){t++;if(!playing||paused)return;
+ speed=Math.min(12.5,4.2+dist/2600);dist+=speed;score=Math.floor(dist/14)+fliesEaten*50;
+ if(--spawnT<=0){spawn();spawnT=Math.max(52,105-speed*4)+rnd(0,35);}
+ const prevBottom=frog.y+frog.h;
+ frog.vy=Math.min(17,frog.vy+.68);frog.y+=frog.vy;frog.ground=false;
+ if(frog.y+frog.h>=GROUND){frog.y=GROUND-frog.h;frog.vy=0;frog.ground=true;frog.jumps=0;frog.spin=0;}
+ for(const p of plats){p.x-=speed;
+  if(frog.vy>=0&&frog.x+frog.w>p.x+6&&frog.x<p.x+p.w-6&&prevBottom<=p.y+10&&frog.y+frog.h>=p.y&&frog.y+frog.h<=p.y+30){
+   frog.y=p.y-frog.h;frog.vy=0;frog.ground=true;frog.jumps=0;frog.spin=0;}}
+ plats=plats.filter(p=>p.x+p.w>-30);
+ for(const pad of pads){pad.x-=speed;if(pad.sq>0)pad.sq--;
+  if(frog.vy>=0&&Math.abs(frog.x+26-pad.x)<52&&frog.y+frog.h>=pad.y-16&&frog.y+frog.h<=pad.y+16){
+   frog.vy=-19.5;frog.ground=false;frog.jumps=1;pad.sq=14;score+=10;burst(pad.x,pad.y-10,'#fbcfe8',18);
+   $('msg').textContent='🌸 Vitória-régia trampolim! Voa, diva!';}}
+ pads=pads.filter(p=>p.x>-90);
+ for(const s of snakes){s.x-=speed+Math.sin(t/9+s.x)*.4;
+  if(Math.abs(frog.x+26-s.x)<44&&frog.y+frog.h>s.y-30)hurt();}
+ snakes=snakes.filter(s=>s.x>-90);
+ for(const f of flies){f.x-=speed;f.ph+=.15;f.y+=Math.sin(f.ph)*1.4;
+  if(Math.hypot(frog.x+26-f.x,frog.y+20-f.y)<38){f.x=-999;fliesEaten++;score+=50;burst(f.x,f.y,'#f9a8d4',10);hud();}}
+ flies=flies.filter(f=>f.x>-40);
+ if(tongue&&--tongue.t<=0)tongue=null;
  if(frog.inv>0)frog.inv--;
- cam=Math.max(0,Math.min(LEVELS[level].len-960,frog.x-320));
- if(Math.hypot(frog.x+23-goal.x,frog.y+21-goal.y)<62){score+=200;level++;
-  if(level>=3){playing=false;level=2;updateHud();$('msg').textContent='🏆 Você venceu as 3 fases! Pontos: '+score+' 🪙 '+coins+' ⭐ '+stars;}
-  else{build(level);$('msg').textContent='Fase concluída! Agora: '+LEVELS[level].name;}}
-}
-function leaf(p){x.save();x.translate(p.x-cam,p.y);x.fillStyle='#16a34a';x.beginPath();x.ellipse(p.w/2,10,p.w/2,18,0,0,7);x.fill();x.strokeStyle='#14532d';x.lineWidth=3;x.stroke();x.fillStyle='#22c55e';x.beginPath();x.ellipse(p.w/2,5,p.w/2-8,12,0,0,7);x.fill();x.strokeStyle='#166534';x.beginPath();x.moveTo(8,8);x.lineTo(p.w-8,8);x.stroke();x.restore();}
-function draw(){const L=LEVELS[level];x.fillStyle=L.sky;x.fillRect(0,0,960,540);
- x.fillStyle='#fef08a';x.beginPath();x.arc(850,80,42,0,7);x.fill();
- x.fillStyle='#ffffffcc';for(let i=0;i<5;i++){let cx=((i*260-cam*.25)%1150+1150)%1150-80;x.beginPath();x.ellipse(cx,70+i*22,58,20,0,0,7);x.fill();}
- x.fillStyle='#0ea5e9';x.fillRect(0,462,960,78);x.strokeStyle='#bae6fd';x.lineWidth=3;
- for(let i=0;i<12;i++){x.beginPath();x.arc(((i*130-t*1.2)%1100+1100)%1100-60,492+(i%3)*14,34,0,Math.PI);x.stroke();}
- plats.forEach(leaf);
- for(const it of items){if(it.got)continue;let sx=it.x-cam,sy=it.y+Math.sin(t/12+it.x)*4;if(sx<-40||sx>1000)continue;
-  x.font='30px serif';x.textAlign='center';x.fillText(it.type=='coin'?'🪙':'⭐',sx,sy+10);}
- x.font='52px serif';x.textAlign='center';x.fillText('🌸',goal.x-cam,goal.y+18+Math.sin(t/15)*4);
- x.fillStyle='#166534';x.fillRect(goal.x-cam-3,goal.y+18,6,62);
- for(const b of bugs){let sx=b.x-cam;if(sx>-40&&sx<1000&&b.y>0){x.font='34px serif';x.fillText('🪰',sx,b.y+Math.sin(t/6+b.base)*5);}}
- if(!(frog.inv>0&&t%8<4)){x.save();x.translate(frog.x-cam+23,frog.y+21);x.scale(frog.face,1);
-  x.font='50px serif';x.textAlign='center';x.fillText('🐸',0,18);x.font='26px serif';x.fillText('👑',8,-24);x.font='20px serif';x.fillText('🎀',22,-8);x.restore();}
- if(!playing){x.fillStyle='#0007';x.fillRect(0,0,960,540);x.fillStyle='#fff';x.font='bold 44px system-ui';x.textAlign='center';
-  x.fillText(score&&level==2&&lives>0?'🏆 Sapo Diva venceu!':'🐸 Sapo Diva Platform',480,240);x.font='24px system-ui';x.fillText('Toque em Jogar / Reiniciar',480,290);}
-}
-function loop(){step();draw();requestAnimationFrame(loop)}build(0);loop();
+ for(const p of parts){p.x+=p.vx-speed*.4;p.y+=p.vy;p.vy+=.18;p.life--;}
+ parts=parts.filter(p=>p.life>0);
+ if(t%6===0)hud();}
+function mix(a,b,k){return a.map((v,i)=>Math.round(v+(b[i]-v)*k));}
+const rgb=a=>'rgb('+a.join(',')+')';
+function draw(){const ph=phase(),d=ph.day,p=(t%3600)/3600;
+ const skyTop=mix([15,23,60],[56,160,220],d),skyBot=mix([45,70,90],[254,215,120],d);
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(skyTop));g.addColorStop(.62,rgb(skyBot));
+ g.addColorStop(.63,rgb(mix([8,60,55],[22,150,105],d)));g.addColorStop(1,rgb(mix([4,40,45],[10,95,70],d)));
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(d<.5){x.fillStyle='rgba(255,255,220,'+(0.9-d)+')';for(let i=0;i<70;i++){const sx=(i*137)%W,sy=(i*61)%250;x.fillRect(sx,sy,2.4,2.4);}}
+ // sol / lua em arco
+ const ang=p*Math.PI*2,ax=W/2+Math.cos(ang-Math.PI/2)*380,ay=300+Math.sin(ang-Math.PI/2)*235;
+ x.font='54px serif';x.textAlign='center';x.fillText(d>.18?'☀️':'🌙',ax,Math.max(64,ay));
+ // colinas e juncos em parallax
+ x.fillStyle=rgb(mix([10,55,40],[34,120,70],d));
+ for(let i=0;i<6;i++){const hx=((i*260-dist*.25)%(W+320)+W+320)%(W+320)-160;x.beginPath();x.ellipse(hx,478,190,86,0,Math.PI,0);x.fill();}
+ x.strokeStyle=rgb(mix([8,70,45],[22,140,75],d));x.lineWidth=5;
+ for(let i=0;i<26;i++){const rx=((i*83-dist*.7)%(W+60)+W+60)%(W+60)-30;x.beginPath();x.moveTo(rx,GROUND+16);x.quadraticCurveTo(rx+8,GROUND-42,rx+Math.sin(t/18+i)*10,GROUND-66-(i%4)*12);x.stroke();}
+ // brilho dourado no lago verde
+ x.fillStyle='rgba(253,224,71,'+(0.18+d*.4)+')';
+ for(let i=0;i<34;i++){const gx=((i*97-dist*1.15)%(W+80)+W+80)%(W+80)-40,gy=GROUND+18+(i*29)%58;x.beginPath();x.ellipse(gx,gy,16+(i%3)*9,2.6,0,0,7);x.fill();}
+ x.fillStyle='rgba(20,83,45,.85)';x.fillRect(0,GROUND,W,7);
+ // blocos de musgo (dois andares)
+ for(const b of plats){x.fillStyle='#3f6212';x.beginPath();x.roundRect(b.x,b.y,b.w,34,12);x.fill();
+  x.fillStyle='#65a30d';x.beginPath();x.roundRect(b.x,b.y,b.w,15,9);x.fill();
+  x.fillStyle='#a3e635';for(let i=0;i<b.w;i+=26){x.beginPath();x.arc(b.x+12+i,b.y+5,7,0,7);x.fill();}
+  x.fillStyle='#fef08a';x.font='13px serif';x.fillText('🌼',b.x+22,b.y+4);x.fillText('🌼',b.x+b.w-22,b.y+4);}
+ // vitória-régia trampolim
+ for(const pad of pads){const sq=pad.sq?Math.sin(pad.sq/14*Math.PI)*10:0;
+  x.fillStyle='#15803d';x.beginPath();x.ellipse(pad.x,pad.y+4+sq*.4,58,15-sq*.5,.15,0,7);x.fill();
+  x.fillStyle='#22c55e';x.beginPath();x.ellipse(pad.x,pad.y+sq*.4,50,12-sq*.5,.15,0,7);x.fill();
+  x.font='30px serif';x.fillText('🌸',pad.x,pad.y-8+sq);}
+ // cobras
+ for(const s of snakes){x.save();x.translate(s.x,s.y);x.lineWidth=13;x.lineCap='round';
+  x.strokeStyle='#7c2d12';x.beginPath();for(let i=0;i<=40;i+=8)x.lineTo(-44+i,-8+Math.sin(t/6+i/7)*7);x.stroke();
+  x.strokeStyle='#ea580c';x.lineWidth=6;x.beginPath();for(let i=0;i<=40;i+=8)x.lineTo(-44+i,-11+Math.sin(t/6+i/7)*7);x.stroke();
+  x.font='30px serif';x.fillText('🐍',2,-14);x.restore();}
+ // moscas
+ for(const f of flies){x.font='28px serif';x.fillText('🪰',f.x,f.y+Math.sin(f.ph)*3);
+  x.fillStyle='rgba(254,240,138,.8)';x.beginPath();x.arc(f.x,f.y-4,15+Math.sin(t/5)*3,0,7);x.globalAlpha=.25;x.fill();x.globalAlpha=1;}
+ // língua
+ if(tongue){const mx=frog.x+48,my=frog.y+20,k=Math.sin((14-tongue.t)/14*Math.PI);
+  x.strokeStyle='#ec4899';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(mx,my);
+  x.quadraticCurveTo((mx+tongue.tx)/2,my-26,mx+(tongue.tx-mx)*k,my+(tongue.ty-my)*k);x.stroke();}
+ drawFrog();
+ for(const p of parts){x.fillStyle=p.col;x.globalAlpha=Math.min(1,p.life/18);x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();x.globalAlpha=1;}
+ if(d<.35){x.fillStyle='#fef08a';for(let i=0;i<18;i++){const fx=(i*173+Math.sin(t/24+i)*30)%W,fy=210+(i*47)%220+Math.cos(t/20+i)*14;x.globalAlpha=.35+.55*Math.abs(Math.sin(t/16+i));x.beginPath();x.arc(fx,fy,3,0,7);x.fill();x.globalAlpha=1;}}
+ if(!playing){x.fillStyle='rgba(5,46,22,.45)';x.fillRect(0,0,W,H);x.fillStyle='#fef9c3';x.font='900 44px system-ui';
+  x.fillText('🐸👑 Sapo Diva',W/2,225);x.font='800 25px system-ui';x.fillText('Toque em ▶ Correr para começar a corrida no lago!',W/2,272);}
+ if(paused){x.fillStyle='#fff';x.font='900 46px system-ui';x.fillText('⏸️ Pausado',W/2,270);}}
+function drawFrog(){if(frog.inv>0&&Math.floor(t/4)%2)return;
+ x.save();x.translate(frog.x+26,frog.y+24);
+ if(frog.spin&&!frog.ground)x.rotate(Math.sin(t/7)*.35);
+ const run=frog.ground?Math.sin(t/3.2)*9:6;
+ x.strokeStyle='#15803d';x.lineWidth=9;x.lineCap='round';
+ x.beginPath();x.moveTo(-8,14);x.lineTo(-18-run,25);x.moveTo(10,14);x.lineTo(20+run,25);x.stroke();
+ x.fillStyle='#22c55e';x.beginPath();x.ellipse(0,2,29,24,0,0,7);x.fill();
+ x.fillStyle='#bbf7d0';x.beginPath();x.ellipse(5,11,17,13,0,0,7);x.fill();
+ x.fillStyle='#16a34a';x.beginPath();x.arc(-4,-20,12,0,7);x.arc(17,-20,12,0,7);x.fill();
+ x.fillStyle='#fff';x.beginPath();x.arc(-4,-20,8,0,7);x.arc(17,-20,8,0,7);x.fill();
+ x.fillStyle='#111827';x.beginPath();x.arc(-1,-20,4,0,7);x.arc(20,-20,4,0,7);x.fill();
+ x.strokeStyle='#111827';x.lineWidth=2;for(const ex of[-4,17])for(let i=-1;i<2;i++){x.beginPath();x.moveTo(ex+i*5,-27);x.lineTo(ex+i*7,-33);x.stroke();}
+ x.fillStyle='rgba(244,114,182,.75)';x.beginPath();x.arc(24,-4,7,0,7);x.fill();
+ x.strokeStyle='#be185d';x.lineWidth=3;x.beginPath();x.arc(14,-7,9,.15,2.4);x.stroke();
+ x.font='30px serif';x.textAlign='center';x.fillText('👑',2,-30);x.font='20px serif';x.fillText('🎀',-22,-22);
+ x.restore();}
+reset();
+(function loop(){step();draw();requestAnimationFrame(loop);})();
 </script></body></html>
