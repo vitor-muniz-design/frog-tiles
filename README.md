@@ -13,7 +13,7 @@ Layout próprio, diferente do jogo: exatamente a imagem do lago verde e dourado 
 - O sapo quica sozinho no ritmo da música; a batida é sincronizada com o quique.
 - Blocos: vitória-régia vibrante, bloco de musgo e vitória-régia rosa trampolim (quique mais alto, +15).
 - **Penilongo** sobre o bloco: encoste para coletar (+30). Sem tiro de língua.
-- **Cobra** em bloco vizinho: se cair nela, perde um coração. Cair na água encerra a partida.
+- **Cobra** em bloco vizinho: se cair nela, perde um coração. Cair na água encerra a partida. Bater na borda da vitória-régia não mata — o sapo só perde na cobra ou caindo claramente na água.
 - Acerto no centro do bloco é "Perfeito" (+25).
 - Botão **❚❚ Pausar** no canto da tela (ou tecla P/Esc): congela o jogo e a música e abre a tela de pausa com pontos, penilongos comidos, recorde, nível e sapo. **Continuar** retoma de onde parou; também dá para reiniciar ou voltar ao início.
 - **Salvamento automático**: placar, penilongos comidos, pontos, recorde, banco, nível, sapo (skin), skins desbloqueadas, níveis abertos, bloco atual e corações são gravados no banco local do navegador (**IndexedDB**, com espelho em `localStorage` como fallback) a cada bloco, ao pausar, ao trocar de nível/skin e ao sair ou esconder a aba. O HUD mostra pontos, penilongos, recorde e ritmo, com o selo "Salvo automaticamente ✓". Se fechar no meio da partida, a tela inicial oferece **Continuar partida** restaurando pontos, penilongos, bloco, corações, nível e skin; ao terminar, o placar final fica salvo e os penilongos entram no banco uma única vez.

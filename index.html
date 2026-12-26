@@ -711,7 +711,10 @@ S.ripples.push({x:S.playerX,t:0});
 if(dDecoy<0.55&&dDecoy<dMain){S.hearts--;S.shake=0.45;S.combo=0;audio.blip(160);
 flashMsg(S.hearts>0?'Cobra! -1 coração':'Cobra!');burst(S.playerX,'#e84a4a',16);
 if(S.hearts<=0)return gameOver('cobra');S.targetX=t.x;updateHUD();return;}
-if(dMain>0.62){burst(S.playerX,'#bfefff',26);audio.blip(220);return gameOver('agua');}
+/* Bater na borda da vitória-régia não mata: só cai na água quem pousa
+   claramente fora dela. A tolerância cobre o raio visual do bloco mais
+   metade do corpo do sapo, para o visual e a regra combinarem. */
+if(dMain>0.85){burst(S.playerX,'#bfefff',26);audio.blip(220);return gameOver('agua');}
 t.landed=true;S.combo++;const perfect=dMain<0.22;
 if(perfect){S.perfect++;S.score+=25;flashMsg('Perfeito! +25');}
 S.score+=10+Math.min(20,S.combo);S.bounceAmp=t.type==='tramp'?1.9:1;
