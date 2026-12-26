@@ -72,6 +72,27 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 @container (min-width:336px) and (max-width:479px){#charGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (min-width:480px){#charGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container (max-width:479px){#selectScreen h2{font-size:24px}#bankLine{margin:4px 0 8px}.skinTools{gap:6px;margin-bottom:7px}#skinSearch{padding:8px 14px}.skinFilters{gap:5px}.chip{font-size:12px;padding:6px 10px}}
+
+#detailScreen{z-index:12;justify-content:flex-start;align-items:stretch;background:linear-gradient(180deg,#0a3a30,#06231d);padding:calc(14px + env(safe-area-inset-top)) clamp(14px,5vw,24px) calc(18px + env(safe-area-inset-bottom));overflow:hidden;touch-action:pan-y}
+.detailTop{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+#detailHomeBtn{border:1px solid rgba(255,235,170,.55);background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.10));color:#fff;font:inherit;font-size:15px;font-weight:900;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,20,16,.30)}
+#detailCounter{font-size:13px;font-weight:900;color:#ffe873;background:rgba(6,52,42,.55);border:1px solid rgba(255,235,170,.4);border-radius:999px;padding:7px 12px;white-space:nowrap}
+#detailStage{position:relative;flex:0 0 auto;margin-top:auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#detailCanvas{width:min(64vw,262px);max-width:100%;height:auto;aspect-ratio:1/1;display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.35))}
+#detailStage.slideLeft{animation:detailSlideLeft .28s ease}
+#detailStage.slideRight{animation:detailSlideRight .28s ease}
+@keyframes detailSlideLeft{from{transform:translateX(46px);opacity:.25}to{transform:translateX(0);opacity:1}}
+@keyframes detailSlideRight{from{transform:translateX(-46px);opacity:.25}to{transform:translateX(0);opacity:1}}
+.detailNav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,235,170,.55);background:rgba(6,52,42,.62);color:#fff;font:inherit;font-size:24px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#detailPrevBtn{left:0}#detailNextBtn{right:0}
+#detailName{font-size:clamp(26px,7vw,34px);line-height:1.08;font-weight:900;text-align:center;overflow-wrap:anywhere;text-shadow:0 2px 0 rgba(20,70,50,.55),0 6px 22px rgba(0,0,0,.55)}
+#detailTema{text-align:center;margin-top:6px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#ffe873}
+#detailAbout{margin:14px auto 0;max-width:420px;text-align:center;font-size:16px;line-height:1.5;color:#eafff3}
+#detailPrice{text-align:center;margin-top:12px;font-size:15px;font-weight:900;color:#ffe873;overflow-wrap:anywhere}
+#detailUseBtn{align-self:center;margin-top:16px;min-width:min(78vw,320px)}
+#detailUseBtn:disabled{opacity:.72;cursor:default}
+#detailHint{text-align:center;margin-top:12px;margin-bottom:auto;font-size:12.5px;font-weight:800;opacity:.82}
+@media (max-height:700px){#detailCanvas{width:min(52vw,210px)}#detailAbout{font-size:15px;margin-top:10px}#detailUseBtn{margin-top:12px;padding:13px 28px}}
 </style></head><body>
 <div id="wrap"><div id="stage">
 <canvas id="game"></canvas>
@@ -105,6 +126,20 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div id="charGrid"></div>
 <div class="row" style="margin-top:12px"><button class="btn" id="selectPlayBtn">▶ Jogar</button>
 <button class="btn ghost" id="backBtn">Voltar</button></div>
+</div>
+
+<div id="detailScreen" class="screen hidden" aria-label="Detalhe da skin">
+<div class="detailTop"><button id="detailHomeBtn" aria-label="Voltar para a tela inicial">← Início</button><div id="detailCounter"></div></div>
+<div id="detailStage">
+<button class="detailNav" id="detailPrevBtn" aria-label="Skin anterior">‹</button>
+<canvas id="detailCanvas" width="720" height="720" aria-label="Foto da skin"></canvas>
+<button class="detailNav" id="detailNextBtn" aria-label="Próxima skin">›</button>
+</div>
+<h2 id="detailName"></h2><div id="detailTema"></div>
+<p id="detailAbout"></p>
+<div id="detailPrice"></div>
+<button class="btn" id="detailUseBtn">Usar essa</button>
+<div id="detailHint">Arraste para os lados para ver a anterior e a próxima</div>
 </div>
 <div id="levelsScreen" class="screen hidden">
 <h2>Escolha o nível</h2><p class="sub" style="margin:6px 0 14px">Cada nível tem música, velocidade e cenário próprios.<br>Avance os blocos para desbloquear o próximo.</p>
@@ -573,7 +608,7 @@ document.getElementById('overText').innerHTML=
 `Pontos: <b>${S.score}</b> · Penilongos: <b>${S.flies}</b> · Recorde: <b>${store.best}</b><br>Banco: <b>${store.bank}</b> penilongos — desbloqueie novos sapos em Personagem.<br><small>Placar salvo automaticamente ✓</small>`;
 show('overScreen');}
 let currentScreen='menuScreen';
-function show(id){currentScreen=id;['menuScreen','selectScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
+function show(id){currentScreen=id;['menuScreen','selectScreen','detailScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
 document.getElementById(s).classList.toggle('hidden',s!==id));
 if(id==='menuScreen')refreshMenu();
 if(id==='selectScreen')renderChars();if(id==='levelsScreen')renderLevels();}
@@ -1250,7 +1285,7 @@ vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,20,16,0.34)');
 ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
 ctx.restore();}
 
-let skinFilter='Todos',skinQuery='';
+let skinFilter='Todos',skinQuery='',currentSkinList=[];
 const SKIN_FILTERS=['Todos','Bandeiras','Países','Clássicos','Cores','Acessórios','Temas','Desbloqueadas','Bloqueadas'];
 function renderSkinFilters(){const box=document.getElementById('skinFilters');box.innerHTML='';
 for(const f of SKIN_FILTERS){const b=document.createElement('button');
@@ -1267,6 +1302,7 @@ if(skinFilter==='Desbloqueadas'&&!has)return false;
 if(skinFilter==='Bloqueadas'&&has)return false;
 if(!['Todos','Desbloqueadas','Bloqueadas'].includes(skinFilter)&&ch.tema!==skinFilter)return false;
 return !q||(ch.nome+' '+ch.tema+' '+(ch.busca||'')+' '+(ch.desc||'')).toLowerCase().includes(q);});
+currentSkinList=list;
 document.getElementById('skinCount').textContent=
 list.length===CHARS.length?`${CHARS.length} skins`:`${list.length} de ${CHARS.length} skins`;
 if(!list.length){grid.innerHTML='<div class="rankEmpty" style="grid-column:1/-1">Nenhuma skin encontrada.<br>Tente outro nome ou filtro.</div>';return;}
@@ -1281,15 +1317,95 @@ const descEl=ch.desc?Object.assign(document.createElement('div'),{className:'des
 const cost=document.createElement('div');cost.className='cost'+(has?' owned':'');
 cost.textContent=has?(store.sel===ch.id?'Selecionado':'Desbloqueado'):`🔒 ${ch.custo} penilongos`;
 card.append(c,nm,tema,...(descEl?[descEl]:[]),cost);
-card.onclick=()=>{
-if(has){store.sel=ch.id;saveProgress();audio.blip(880);renderChars();}
-else if(store.bank>=ch.custo){store.bank=store.bank-ch.custo;
-store.owned=[...owned,ch.id];store.sel=ch.id;saveProgress();audio.blip(1174);
-flashMsg(ch.nome+' desbloqueado!');renderChars();}
-else{flashMsg(`Faltam ${ch.custo-store.bank} penilongos`);audio.blip(220);}};
+card.onclick=()=>openSkinDetail(ch.id);
 grid.appendChild(card);}}
 document.getElementById('skinSearch').addEventListener('input',e=>{
 skinQuery=e.target.value;renderChars();});
+
+/* Página de detalhe da skin: foto protagonista em tamanho moderado,
+   sobre ela embaixo, arrastar troca anterior/próxima da lista filtrada. */
+let detailList=[],detailIndex=0;
+function skinAbout(ch){
+if(ch.desc)return ch.desc;
+const nome=ch.nome.replace(/^Sapo\s+/,'');
+if(ch.tema==='Países')return `Sapo com as cores da bandeira de ${nome}, para quicar no lago representando esse país.`;
+if(ch.tema==='Cores')return `Skin ${ch.nome}, com as cores do lago em destaque para brilhar em cada quique.`;
+if(ch.tema==='Acessórios')return `Skin ${ch.nome}: um acessório caprichado para deixar o sapo pronto para o lago.`;
+if(ch.tema==='Temas')return `Skin temática ${ch.nome}, feita para entrar no clima da aventura a cada bloco.`;
+const classicos={'Sapo Clássico':'O sapo original do lago, verde e pronto para quicar no ritmo.',
+'Mago':'Chapéu, capa e cajado: o sapo mago conjura quiques perfeitos no lago.',
+'Viajante':'Mochila e lanterna a postos para explorar cada vitória-régia do caminho.',
+'Moletom Sapo':'Capuz verde e conforto total para quicar sem passar frio no lago.',
+'Cogumelo':'Chapéu de cogumelo para um visual de floresta encantada.',
+'Abelha':'Listras amarelas e pretas com anteninhas, zumbindo de bloco em bloco.',
+'Abóbora':'Laranja de abóbora para um clima de festa no lago.',
+'Diabinho':'Chifrinhos e rabo para quicar com uma travessura a mais.',
+'Fantasma':'Branquinho e leve, flutuando sobre as vitórias-régias.',
+'Múmia':'Enfaixado da cabeça aos pés, direto de um túmulo antigo para o lago.',
+'Berinjela':'Roxo berinjela, elegante e impossível de passar despercebido.',
+'Torrada com Ovo':'Café da manhã completo: torrada crocante com ovo por cima.',
+'Pijama Verde':'Pijama verdinho para quicar no ritmo até a hora de dormir.',
+'Jardineira':'Chapéu de palha e bule na mão, cuidando das flores do lago.',
+'Bruxa':'Chapéu roxo, capa e vassoura para voar de bloco em bloco.'};
+return classicos[ch.nome]||`Skin ${ch.nome} da coleção ${ch.tema}, pronta para quicar no lago.`;}
+function openSkinDetail(id){
+detailList=(currentSkinList&&currentSkinList.length?currentSkinList:CHARS).slice();
+detailIndex=Math.max(0,detailList.findIndex(c=>c.id===id));
+audio.blip(660);show('detailScreen');renderSkinDetail();}
+function renderSkinDetail(dir){
+const ch=detailList[detailIndex];if(!ch)return;
+const stage=document.getElementById('detailStage');
+stage.classList.remove('slideLeft','slideRight');void stage.offsetWidth;
+if(dir)stage.classList.add(dir>0?'slideLeft':'slideRight');
+const c=document.getElementById('detailCanvas');
+c.getContext('2d').clearRect(0,0,c.width,c.height);
+drawFrog(c.getContext('2d'),360,640,520,ch,0.08,0);
+document.getElementById('detailName').textContent=ch.nome;
+document.getElementById('detailTema').textContent=ch.tema||'';
+document.getElementById('detailAbout').textContent=skinAbout(ch);
+document.getElementById('detailCounter').textContent=`${detailIndex+1} / ${detailList.length}`;
+const has=store.owned.includes(ch.id),sel=store.sel===ch.id;
+document.getElementById('detailPrice').textContent=has
+?`Banco: ${store.bank} penilongos · ${sel?'skin em uso':'já é sua'}`
+:`Preço: ${ch.custo} penilongos · Banco: ${store.bank} penilongos`;
+const btn=document.getElementById('detailUseBtn');
+if(sel){btn.textContent='✓ Selecionada';btn.disabled=true;}
+else if(has){btn.textContent='Usar essa';btn.disabled=false;}
+else if(store.bank>=ch.custo){btn.textContent=`Desbloquear por ${ch.custo} e usar`;btn.disabled=false;}
+else{btn.textContent=`Faltam ${ch.custo-store.bank} penilongos`;btn.disabled=false;}}
+function stepSkinDetail(dir){
+if(!detailList.length)return;
+detailIndex=(detailIndex+dir+detailList.length)%detailList.length;
+audio.blip(dir>0?740:620);renderSkinDetail(dir);}
+function useSkinDetail(){
+const ch=detailList[detailIndex];if(!ch)return;
+const has=store.owned.includes(ch.id);
+if(store.sel===ch.id)return;
+if(has){store.sel=ch.id;saveProgress();audio.blip(880);
+flashMsg(ch.nome+' selecionado!');renderSkinDetail();return;}
+if(store.bank>=ch.custo){store.bank=store.bank-ch.custo;
+store.owned=[...store.owned,ch.id];store.sel=ch.id;saveProgress();audio.blip(1174);
+flashMsg(ch.nome+' desbloqueado!');renderSkinDetail();return;}
+audio.blip(220);flashMsg(`Faltam ${ch.custo-store.bank} penilongos`);renderSkinDetail();}
+document.getElementById('detailHomeBtn').onclick=()=>show('menuScreen');
+document.getElementById('detailPrevBtn').onclick=()=>stepSkinDetail(-1);
+document.getElementById('detailNextBtn').onclick=()=>stepSkinDetail(1);
+document.getElementById('detailUseBtn').onclick=useSkinDetail;
+let detailSwipe=null;
+const detailEl=document.getElementById('detailScreen');
+detailEl.addEventListener('pointerdown',e=>{
+if(e.target.closest('button'))return;
+detailSwipe={x:e.clientX,y:e.clientY,id:e.pointerId};});
+detailEl.addEventListener('pointerup',e=>{
+if(!detailSwipe||e.pointerId!==detailSwipe.id)return;
+const dx=e.clientX-detailSwipe.x,dy=e.clientY-detailSwipe.y;detailSwipe=null;
+if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4)stepSkinDetail(dx<0?1:-1);});
+detailEl.addEventListener('pointercancel',()=>{detailSwipe=null;});
+addEventListener('keydown',e=>{
+if(currentScreen!=='detailScreen')return;
+if(e.key==='ArrowRight')stepSkinDetail(1);
+else if(e.key==='ArrowLeft')stepSkinDetail(-1);});
+
 
 /* Pontuações e penilongos continuam salvos no banco (IndexedDB/localStorage), sem tela de ranking. */
 
@@ -1355,5 +1471,5 @@ let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
 step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
+window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,openSkinDetail,stepSkinDetail,useSkinDetail,skinAbout,get detailIndex(){return detailIndex},get detailList(){return detailList},renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
 </script></body></html>
