@@ -52,18 +52,6 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 .chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:7px 13px;cursor:pointer}
 .chip.sel{background:linear-gradient(180deg,#fff3a6,#ffc93d);color:#173d12;border-color:#ffd94d}
 #skinCount{text-align:center;font-size:12.5px;font-weight:800;opacity:.9}
-#customScreen{justify-content:flex-start;background:linear-gradient(180deg,rgba(3,26,22,.86),rgba(3,26,22,.96));padding-top:calc(16px + env(safe-area-inset-top));overflow-y:auto;touch-action:pan-y}
-#customScreen h2{font-size:26px;font-weight:900;text-align:center}
-.customPreview{width:min(62vw,230px);aspect-ratio:1;margin:8px auto 2px;background:radial-gradient(circle at 50% 38%,rgba(255,243,166,.34),rgba(255,255,255,.10) 58%,rgba(255,255,255,.05));border:2px solid rgba(255,217,77,.55);border-radius:28px;box-shadow:0 16px 34px rgba(0,16,12,.38),inset 0 1px 0 rgba(255,255,255,.45)}
-.customPreview canvas{width:100%;height:100%;display:block}
-#customSummary{text-align:center;font-weight:900;color:#ffe873;min-height:22px;margin:4px 0 8px}
-.customGroup{width:100%;margin:8px 0}.customGroup h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.92;margin:0 2px 7px}
-.customOptions{display:flex;gap:7px;flex-wrap:wrap}
-.customOption{border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;font-weight:850;border-radius:999px;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.customOption.sel{background:linear-gradient(180deg,#fff3a6,#ffc93d);color:#173d12;border-color:#ffd94d;box-shadow:0 0 0 3px rgba(255,217,77,.22)}
-.swatch{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:0 0 auto}
-.flagSwatch{width:30px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.85);flex:0 0 auto}
-.customActions{position:sticky;bottom:0;width:100%;padding:12px 0 2px;background:linear-gradient(180deg,rgba(3,26,22,0),rgba(3,26,22,.96) 34%)}
 .card .tema{font-size:10.5px;font-weight:800;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
 #levelsScreen{justify-content:flex-start;background:linear-gradient(180deg,rgba(3,26,22,.86),rgba(3,26,22,.95));padding-top:calc(18px + env(safe-area-inset-top))}
 #levelsScreen h2{font-size:26px;font-weight:900;text-align:center}
@@ -108,20 +96,8 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div class="skinTools"><input id="skinSearch" type="search" placeholder="Buscar skin pelo nome ou tema…" autocomplete="off">
 <div class="skinFilters" id="skinFilters"></div><div id="skinCount"></div></div>
 <div id="charGrid"></div>
-<div class="row" style="margin-top:12px"><button class="btn ghost" id="customizeBtn">✨ Personalizar</button><button class="btn" id="selectPlayBtn">▶ Jogar</button>
+<div class="row" style="margin-top:12px"><button class="btn" id="selectPlayBtn">▶ Jogar</button>
 <button class="btn ghost" id="backBtn">Voltar</button></div>
-</div>
-<div id="customScreen" class="screen hidden">
-<h2>Personalizar sapo</h2>
-<div class="customPreview"><canvas id="customCanvas" width="460" height="460" aria-label="Prévia do sapo personalizado"></canvas></div>
-<div id="customSummary"></div>
-<div class="customGroup"><h3>1 · Tema / base</h3><div class="customOptions" id="customThemes"></div></div>
-<div class="customGroup"><h3>2 · Cor</h3><div class="customOptions" id="customColors"></div></div>
-<div class="customGroup"><h3>3 · Bandeira / causa</h3><div class="customOptions" id="customFlags"></div></div>
-<p class="sub" style="font-size:13px;margin:8px 4px 0">A combinação salva automaticamente. A bandeira entra no corpo e o tema fica por cima.</p>
-<div class="customActions"><div class="row"><button class="btn" id="customUseBtn">Usar este sapo</button>
-<button class="btn ghost" id="customPlayBtn">▶ Jogar</button>
-<button class="btn ghost" id="customBackBtn">Voltar</button></div></div>
 </div>
 <div id="levelsScreen" class="screen hidden">
 <h2>Escolha o nível</h2><p class="sub" style="margin:6px 0 14px">Cada nível tem música, velocidade e cenário próprios.<br>Avance os blocos para desbloquear o próximo.</p>
@@ -168,7 +144,8 @@ const CHARS=[
 {id:'berinjela',nome:'Berinjela',custo:200,corpo:'#7d3fc4',barriga:'#c99bf2',mancha:'#55257f',acessorio:'berinjela',tema:'Clássicos'},
 {id:'torrada',nome:'Torrada com Ovo',custo:230,corpo:'#d99a4e',barriga:'#fff6e0',mancha:'#a86a28',acessorio:'torrada',tema:'Clássicos'},
 {id:'pijama',nome:'Pijama Verde',custo:260,corpo:'#a9e35f',barriga:'#bfe8c9',mancha:'#6fbf3f',acessorio:'pijama',tema:'Clássicos'},
-{id:'jardineira',nome:'Jardineira',custo:300,corpo:'#a9e35f',barriga:'#7ec8e3',mancha:'#6fbf3f',acessorio:'jardineira',tema:'Clássicos'}];
+{id:'jardineira',nome:'Jardineira',custo:300,corpo:'#a9e35f',barriga:'#7ec8e3',mancha:'#6fbf3f',acessorio:'jardineira',tema:'Clássicos'},
+{id:'bruxa',nome:'Bruxa',custo:320,corpo:'#b7d98a',barriga:'#eef3c8',mancha:'#5b2a86',acessorio:'bruxa',tema:'Clássicos'}];
 /* 86 skins geradas por combinação de cor + padrão + acessório/tema (total: 100).
    IDs estáveis (skin-15..skin-100) para o progresso salvo nunca quebrar. */
 const SKIN_PALETTES=[
@@ -207,49 +184,38 @@ for(let i=0;i<30;i++){const p=SKIN_PALETTES[(i*7+4)%12],t=SKIN_THEMES[i];
 GENERATED_SKINS.push({id:'skin-'+(71+i),nome:t[0],custo:skinPrice(56+i),
 corpo:p[1],barriga:p[2],mancha:p[3],acessorio:t[1],padrao:t[2],detalhe:p[3],tema:'Temas'});}
 CHARS.push(...GENERATED_SKINS);
-/* Coleção Orgulho: um sapo para cada bandeira LGBTQIAPN+ (cores oficiais das bandeiras). */
+/* Seção Bandeiras: personagens prontos, um sapo para cada bandeira LGBTQIAPN+ (cores das bandeiras). */
 const PRIDE_SKINS=[
-{id:'orgulho-progresso',nome:'Sapo Arco-Íris Progresso',custo:50,corpo:'#e40303',barriga:'#ffffff',mancha:'#732982',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#e40303','#ff8c00','#ffed00','#008026','#244ee0','#732982'],simbolo:'progresso'},
-{id:'orgulho-trans',nome:'Sapo Trans',custo:60,corpo:'#5bcefa',barriga:'#ffffff',mancha:'#f5a9b8',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#5bcefa','#f5a9b8','#ffffff','#f5a9b8','#5bcefa']},
-{id:'orgulho-bi',nome:'Sapo Bi',custo:70,corpo:'#d60270',barriga:'#ffffff',mancha:'#0038a8',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#d60270','#d60270','#9b4f96','#0038a8','#0038a8']},
-{id:'orgulho-pan',nome:'Sapo Pan',custo:80,corpo:'#ff218c',barriga:'#ffffff',mancha:'#21b1ff',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ff218c','#ffd800','#21b1ff']},
-{id:'orgulho-lesbica',nome:'Sapo Lésbica',custo:90,corpo:'#d52d00',barriga:'#ffffff',mancha:'#a30262',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#d52d00','#ef7627','#ff9a56','#ffffff','#d162a4','#b55690','#a30262']},
-{id:'orgulho-gay',nome:'Sapo Gay',custo:100,corpo:'#078d70',barriga:'#ffffff',mancha:'#3d1a78',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#078d70','#26ceaa','#98e8c1','#ffffff','#7bade2','#5049cc','#3d1a78']},
-{id:'orgulho-nao-binario',nome:'Sapo Não Binário',custo:110,corpo:'#fcf434',barriga:'#ffffff',mancha:'#2c2c2c',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#fcf434','#ffffff','#9c59d1','#2c2c2c']},
-{id:'orgulho-assexual',nome:'Sapo Assexual',custo:120,corpo:'#000000',barriga:'#ffffff',mancha:'#800080',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#000000','#a3a3a3','#ffffff','#800080']},
-{id:'orgulho-arromantico',nome:'Sapo Arromântico',custo:130,corpo:'#3da542',barriga:'#ffffff',mancha:'#000000',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#3da542','#a7d379','#ffffff','#a9a9a9','#000000']},
-{id:'orgulho-intersexo',nome:'Sapo Intersexo',custo:140,corpo:'#ffd800',barriga:'#ffd800',mancha:'#7902aa',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ffd800'],simbolo:'intersexo'},
-{id:'orgulho-agenero',nome:'Sapo Agênero',custo:150,corpo:'#000000',barriga:'#ffffff',mancha:'#b9b9b9',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#000000','#b9b9b9','#ffffff','#b8f483','#ffffff','#b9b9b9','#000000']},
-{id:'orgulho-genero-fluido',nome:'Sapo Gênero Fluido',custo:160,corpo:'#ff76a4',barriga:'#ffffff',mancha:'#303cbe',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ff76a4','#ffffff','#c011d7','#000000','#303cbe']},
-{id:'orgulho-queer',nome:'Sapo Queer',custo:170,corpo:'#b57edc',barriga:'#ffffff',mancha:'#4a8123',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#b57edc','#ffffff','#4a8123']},
-{id:'orgulho-demissexual',nome:'Sapo Demissexual',custo:180,corpo:'#ffffff',barriga:'#ffffff',mancha:'#000000',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ffffff','#6e0070','#d2d2d2','#000000'],simbolo:'triangulo'},
-{id:'orgulho-polissexual',nome:'Sapo Polissexual',custo:190,corpo:'#f61cb9',barriga:'#ffffff',mancha:'#1c92f6',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#f61cb9','#07d569','#1c92f6']},
-{id:'orgulho-omnissexual',nome:'Sapo Omnissexual',custo:200,corpo:'#fe9ace',barriga:'#ffffff',mancha:'#200044',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#fe9ace','#ff53bf','#200044','#675fff','#8ea6ff']}];
+{id:'orgulho-progresso',nome:'Sapo Arco-Íris Progresso',custo:50,corpo:'#e40303',barriga:'#ffffff',mancha:'#732982',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#e40303','#ff8c00','#ffed00','#008026','#244ee0','#732982'],simbolo:'progresso'},
+{id:'orgulho-trans',nome:'Sapo Trans',custo:60,corpo:'#5bcefa',barriga:'#ffffff',mancha:'#f5a9b8',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#5bcefa','#f5a9b8','#ffffff','#f5a9b8','#5bcefa']},
+{id:'orgulho-bi',nome:'Sapo Bi',custo:70,corpo:'#d60270',barriga:'#ffffff',mancha:'#0038a8',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#d60270','#d60270','#9b4f96','#0038a8','#0038a8']},
+{id:'orgulho-pan',nome:'Sapo Pan',custo:80,corpo:'#ff218c',barriga:'#ffffff',mancha:'#21b1ff',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#ff218c','#ffd800','#21b1ff']},
+{id:'orgulho-lesbica',nome:'Sapo Lésbica',custo:90,corpo:'#d52d00',barriga:'#ffffff',mancha:'#a30262',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#d52d00','#ef7627','#ff9a56','#ffffff','#d162a4','#b55690','#a30262']},
+{id:'orgulho-gay',nome:'Sapo Gay',custo:100,corpo:'#078d70',barriga:'#ffffff',mancha:'#3d1a78',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#078d70','#26ceaa','#98e8c1','#ffffff','#7bade2','#5049cc','#3d1a78']},
+{id:'orgulho-nao-binario',nome:'Sapo Não Binário',custo:110,corpo:'#fcf434',barriga:'#ffffff',mancha:'#2c2c2c',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#fcf434','#ffffff','#9c59d1','#2c2c2c']},
+{id:'orgulho-assexual',nome:'Sapo Assexual',custo:120,corpo:'#000000',barriga:'#ffffff',mancha:'#800080',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#000000','#a3a3a3','#ffffff','#800080']},
+{id:'orgulho-arromantico',nome:'Sapo Arromântico',custo:130,corpo:'#3da542',barriga:'#ffffff',mancha:'#000000',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#3da542','#a7d379','#ffffff','#a9a9a9','#000000']},
+{id:'orgulho-intersexo',nome:'Sapo Intersexo',custo:140,corpo:'#ffd800',barriga:'#ffd800',mancha:'#7902aa',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#ffd800'],simbolo:'intersexo'},
+{id:'orgulho-agenero',nome:'Sapo Agênero',custo:150,corpo:'#000000',barriga:'#ffffff',mancha:'#b9b9b9',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#000000','#b9b9b9','#ffffff','#b8f483','#ffffff','#b9b9b9','#000000']},
+{id:'orgulho-genero-fluido',nome:'Sapo Gênero Fluido',custo:160,corpo:'#ff76a4',barriga:'#ffffff',mancha:'#303cbe',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#ff76a4','#ffffff','#c011d7','#000000','#303cbe']},
+{id:'orgulho-queer',nome:'Sapo Queer',custo:170,corpo:'#b57edc',barriga:'#ffffff',mancha:'#4a8123',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#b57edc','#ffffff','#4a8123']},
+{id:'orgulho-demissexual',nome:'Sapo Demissexual',custo:180,corpo:'#ffffff',barriga:'#ffffff',mancha:'#000000',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#ffffff','#6e0070','#d2d2d2','#000000'],simbolo:'triangulo'},
+{id:'orgulho-polissexual',nome:'Sapo Polissexual',custo:190,corpo:'#f61cb9',barriga:'#ffffff',mancha:'#1c92f6',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#f61cb9','#07d569','#1c92f6']},
+{id:'orgulho-omnissexual',nome:'Sapo Omnissexual',custo:200,corpo:'#fe9ace',barriga:'#ffffff',mancha:'#200044',acessorio:null,tema:'Bandeiras',busca:'orgulho lgbt bandeira',padrao:'bandeira',bandeira:['#fe9ace','#ff53bf','#200044','#675fff','#8ea6ff']}];
 CHARS.push(...PRIDE_SKINS);
-/* Personalização: tema/base, cor e bandeira são escolhas separadas. */
-const CUSTOM_THEMES=[['','Sem tema'],['bruxa','Bruxa'],['mago','Mago'],['viajante','Viajante'],['moletom','Moletom'],['cogumelo','Cogumelo'],['abelha','Abelha'],['abobora','Abóbora'],['diabinho','Diabinho'],['fantasma','Fantasma'],['mumia','Múmia'],['berinjela','Berinjela'],['torrada','Torrada'],['pijama','Pijama'],['jardineira','Jardineira'],['laco','Laço'],['coroa','Coroa'],['oculos','Óculos'],['bone','Boné'],['flor','Flor'],['estrela','Estrela'],['cachecol','Cachecol'],['gravata','Gravata'],['fones','Fones'],['mascara','Máscara']];
-const CUSTOM_COLORS=[['Verde Clássico','#a9e35f','#d8f07e','#6fbf3f'],...SKIN_PALETTES];
-const CUSTOM_FLAGS=[['','Sem bandeira',null,null],...PRIDE_SKINS.map(ch=>[ch.id.replace('orgulho-',''),ch.nome.replace('Sapo ',''),ch.bandeira,ch.simbolo||null]),
-/* Bandeiras de causas e orgulhos além LGBT, com cores reconhecíveis e nomes respeitosos. */
-['antirracista-blm','Antirracista · Black Lives Matter',['#111111'],'punho'],
-['orgulho-negro-pan-africano','Orgulho Negro Pan-Africano',['#d21034','#111111','#007a3d'],null],
-['feminista','Feminista',['#6a2a91','#ffffff','#1f9d55'],'feminista'],
-['orgulho-deficiente','Orgulho Deficiente',['#3b3b3b'],'deficiente'],
-['autismo-neurodiversidade','Autismo e Neurodiversidade',['#ffffff'],'infinito'],
-['povos-indigenas-wiphala','Povos Indígenas · Wiphala',['#ffffff'],'wiphala'],
-['palestina','Palestina',['#111111','#ffffff','#007a3d'],'palestina'],
-['ucrania','Ucrânia',['#005bbb','#ffd500'],null],
-['paz','Paz',['#e40303','#ff8c00','#ffed00','#008026','#244ee0','#732982'],'paz'],
-['meio-ambiente','Meio Ambiente',['#1f9d55','#57b8e8','#0b6e4f'],'folha']];
-const DEFAULT_CUSTOM={tema:'bruxa',cor:0,bandeira:''};
-function sanitizeCustom(v){const c={...DEFAULT_CUSTOM,...(v||{})};
-if(!CUSTOM_THEMES.some(t=>t[0]===c.tema))c.tema=DEFAULT_CUSTOM.tema;
-c.cor=Math.max(0,Math.min(CUSTOM_COLORS.length-1,Math.round(+c.cor||0)));
-if(!CUSTOM_FLAGS.some(f=>f[0]===c.bandeira))c.bandeira='';
-return c;}
-function buildCustomChar(v){const c=sanitizeCustom(v),pal=CUSTOM_COLORS[c.cor],flag=CUSTOM_FLAGS.find(f=>f[0]===c.bandeira);
-const tema=CUSTOM_THEMES.find(t=>t[0]===c.tema);
-return{id:'custom',nome:'Meu Sapo Personalizado',custo:0,corpo:pal[1],barriga:pal[2],mancha:pal[3],detalhe:pal[3],acessorio:c.tema||null,tema:'Personalizado',padrao:flag&&flag[2]?'bandeira':null,bandeira:flag?flag[2]:null,simbolo:flag?flag[3]:null,custom:{...c},resumo:[tema?tema[1]:'Sem tema',pal[0],flag&&flag[2]?flag[1]:'Sem bandeira'].join(' · ')};}
+/* Bandeiras e causas além LGBT, também como personagens prontos na seção Bandeiras. */
+const CAUSE_SKINS=[
+{id:'causa-antirracista-blm',nome:'Sapo Antirracista · Black Lives Matter',custo:210,corpo:'#111111',barriga:'#ffffff',mancha:'#ffd94d',acessorio:null,tema:'Bandeiras',busca:'causa antirracista black lives matter representatividade',padrao:'bandeira',bandeira:['#111111'],simbolo:'punho'},
+{id:'causa-orgulho-negro-pan-africano',nome:'Sapo Orgulho Negro Pan-Africano',custo:220,corpo:'#d21034',barriga:'#ffffff',mancha:'#007a3d',acessorio:null,tema:'Bandeiras',busca:'causa orgulho negro pan africano representatividade',padrao:'bandeira',bandeira:['#d21034','#111111','#007a3d']},
+{id:'causa-feminista',nome:'Sapo Feminista',custo:230,corpo:'#6a2a91',barriga:'#ffffff',mancha:'#1f9d55',acessorio:null,tema:'Bandeiras',busca:'causa feminista representatividade',padrao:'bandeira',bandeira:['#6a2a91','#ffffff','#1f9d55'],simbolo:'feminista'},
+{id:'causa-orgulho-deficiente',nome:'Sapo Orgulho Deficiente',custo:240,corpo:'#3b3b3b',barriga:'#ffffff',mancha:'#57b8e8',acessorio:null,tema:'Bandeiras',busca:'causa orgulho deficiente acessibilidade representatividade',padrao:'bandeira',bandeira:['#3b3b3b'],simbolo:'deficiente'},
+{id:'causa-autismo-neurodiversidade',nome:'Sapo Autismo e Neurodiversidade',custo:250,corpo:'#ffffff',barriga:'#ffffff',mancha:'#d6336c',acessorio:null,tema:'Bandeiras',busca:'causa autismo neurodiversidade representatividade',padrao:'bandeira',bandeira:['#ffffff'],simbolo:'infinito'},
+{id:'causa-povos-indigenas-wiphala',nome:'Sapo Povos Indígenas · Wiphala',custo:260,corpo:'#ffffff',barriga:'#ffffff',mancha:'#d21034',acessorio:null,tema:'Bandeiras',busca:'causa povos indigenas wiphala representatividade',padrao:'bandeira',bandeira:['#ffffff'],simbolo:'wiphala'},
+{id:'causa-palestina',nome:'Sapo Palestina',custo:270,corpo:'#111111',barriga:'#ffffff',mancha:'#007a3d',acessorio:null,tema:'Bandeiras',busca:'causa palestina representatividade',padrao:'bandeira',bandeira:['#111111','#ffffff','#007a3d'],simbolo:'palestina'},
+{id:'causa-ucrania',nome:'Sapo Ucrânia',custo:280,corpo:'#005bbb',barriga:'#ffffff',mancha:'#ffd500',acessorio:null,tema:'Bandeiras',busca:'causa ucrania representatividade',padrao:'bandeira',bandeira:['#005bbb','#ffd500']},
+{id:'causa-paz',nome:'Sapo Paz',custo:290,corpo:'#e40303',barriga:'#ffffff',mancha:'#732982',acessorio:null,tema:'Bandeiras',busca:'causa paz representatividade',padrao:'bandeira',bandeira:['#e40303','#ff8c00','#ffed00','#008026','#244ee0','#732982'],simbolo:'paz'},
+{id:'causa-meio-ambiente',nome:'Sapo Meio Ambiente',custo:300,corpo:'#1f9d55',barriga:'#ffffff',mancha:'#0b6e4f',acessorio:null,tema:'Bandeiras',busca:'causa meio ambiente natureza representatividade',padrao:'bandeira',bandeira:['#1f9d55','#57b8e8','#0b6e4f'],simbolo:'folha'}];
+CHARS.push(...CAUSE_SKINS);
 
 const LEVELS=[
 {id:'lago-calmo',nome:'1 · Lago Calmo',ico:'🌿',bpm:112,cenario:'Dia verde e dourado',musica:'Valsa do lago (3/4)',estilo:'valsa',meta:35,cycle:0.02,root:1,mel:0},
@@ -271,8 +237,10 @@ const profile={bank:+localStorage.getItem('sapo_bank')||0,
 owned:lsGet('sapo_owned',['classico']),sel:localStorage.getItem('sapo_sel')||'classico',
 best:+localStorage.getItem('sapo_best')||0,level:localStorage.getItem('sapo_level')||'lago-calmo',
 unlocked:Math.max(1,+localStorage.getItem('sapo_levels_unlocked')||1),
-snapshot:lsGet('sapo_save_v1',null),player:localStorage.getItem('frog_player')||'Jogador',custom:sanitizeCustom(lsGet('frog_custom_v1',DEFAULT_CUSTOM)),
+snapshot:lsGet('sapo_save_v1',null),player:localStorage.getItem('frog_player')||'Jogador',
 updatedAt:0};
+profile.owned=[...new Set([...(Array.isArray(profile.owned)?profile.owned:[]),'classico'])].filter(id=>CHARS.some(c=>c.id===id));
+if(!profile.owned.includes(profile.sel))profile.sel='classico';
 let matchesCache=lsGet('frog_matches_v1',[]);
 if(!Array.isArray(matchesCache))matchesCache=[];
 const dbState={ready:false,available:false,error:null};
@@ -282,7 +250,7 @@ localStorage.setItem('sapo_bank',profile.bank);lsSet('sapo_owned',profile.owned)
 localStorage.setItem('sapo_sel',profile.sel);localStorage.setItem('sapo_best',profile.best);
 localStorage.setItem('sapo_level',profile.level);
 localStorage.setItem('sapo_levels_unlocked',profile.unlocked);
-lsSet('sapo_save_v1',profile.snapshot);localStorage.setItem('frog_player',profile.player);lsSet('frog_custom_v1',sanitizeCustom(profile.custom));
+lsSet('sapo_save_v1',profile.snapshot);localStorage.setItem('frog_player',profile.player);
 lsSet('frog_matches_v1',matchesCache.slice(-100));}catch(e){}}
 function idbOpen(){return new Promise((resolve,reject)=>{
 if(typeof indexedDB==='undefined')return reject(new Error('IndexedDB indisponível'));
@@ -318,7 +286,8 @@ profile.best=Math.max(profile.best,saved.best||0);
 profile.unlocked=Math.max(profile.unlocked,saved.unlocked||1);
 profile.owned=[...new Set([...(profile.owned||[]),...(saved.owned||[]),'classico'])];
 profile.sel=newer.sel||profile.sel;profile.level=newer.level||profile.level;
-profile.snapshot=newer.snapshot||profile.snapshot;profile.player=saved.player||profile.player;profile.custom=sanitizeCustom(newer.custom||saved.custom||profile.custom);}
+profile.snapshot=newer.snapshot||profile.snapshot;profile.player=saved.player||profile.player;
+profile.owned=profile.owned.filter(id=>CHARS.some(c=>c.id===id));if(!profile.owned.includes(profile.sel))profile.sel='classico';}
 const dbMatches=await idbAll('matches');
 const byId=new Map(matchesCache.map(m=>[m.clientId,m]));
 for(const m of dbMatches||[])byId.set(m.clientId,m);
@@ -354,8 +323,8 @@ get level(){return profile.level},set level(v){profile.level=v;persistProfile()}
 get unlocked(){return profile.unlocked},set unlocked(v){profile.unlocked=Math.max(1,Math.round(v));persistProfile()},
 get player(){return profile.player},set player(v){profile.player=(v||'Jogador').slice(0,24);persistProfile()},
 get snapshot(){return profile.snapshot},set snapshot(v){profile.snapshot=v;persistProfile()},
-get custom(){return sanitizeCustom(profile.custom)},set custom(v){profile.custom=sanitizeCustom(v);persistProfile()}};
-const curChar=()=>store.sel==='custom'?buildCustomChar(store.custom):(CHARS.find(c=>c.id===store.sel)||CHARS[0]);
+};
+const curChar=()=>CHARS.find(c=>c.id===store.sel)||CHARS[0];
 
 const S={mode:'menu',paused:false,score:0,flies:0,hearts:3,bpm:112,tiles:[],row:0,phase:0,playerX:0,targetX:0,
 bounce:0,bounceAmp:1,time:0,shake:0,combo:0,perfect:0,sound:true,particles:[],ripples:[]};
@@ -371,7 +340,7 @@ return s&&!s.finished&&(s.score>0||s.flies>0||s.row>0)?s:null;}
 function saveProgress(final){const prev=store.snapshot||{},inRun=S.mode==='playing'||final;
 if(inRun&&S.score>store.best)store.best=S.score;
 store.snapshot={score:inRun?S.score:(prev.score||0),flies:inRun?S.flies:(prev.flies||0),
-best:store.best,bank:store.bank,level:store.level,skin:store.sel,custom:store.custom,owned:store.owned,
+best:store.best,bank:store.bank,level:store.level,skin:store.sel,owned:store.owned,
 unlocked:store.unlocked,row:inRun?S.row:(prev.row||0),hearts:inRun?S.hearts:(prev.hearts||3),
 bpm:inRun?S.bpm:(prev.bpm||curLevel().bpm),combo:inRun?S.combo:(prev.combo||0),
 perfect:inRun?S.perfect:(prev.perfect||0),finished:final?true:(S.mode==='playing'?false:(prev.finished??true)),
@@ -389,8 +358,7 @@ set('bestLine',run?`Partida salva: ${run.score} pontos · ${run.flies} penilongo
 :(snap?`Último placar: ${snap.score||0} pontos · ${snap.flies||0} penilongos · Recorde ${store.best}`
 :`Recorde: ${store.best} · Banco: ${store.bank} penilongos`));}
 function startGame(restore){if(restore){if(restore.level)store.level=restore.level;
-if(restore.custom)store.custom=restore.custom;
-if(restore.skin&&(restore.skin==='custom'||store.owned.includes(restore.skin)))store.sel=restore.skin;}
+if(restore.skin&&store.owned.includes(restore.skin))store.sel=restore.skin;}
 makeTiles();Object.assign(S,{mode:'playing',paused:false,
 score:restore?restore.score||0:0,flies:restore?restore.flies||0:0,
 hearts:restore?Math.max(1,restore.hearts||3):3,
@@ -420,10 +388,10 @@ document.getElementById('overText').innerHTML=
 `Pontos: <b>${S.score}</b> · Penilongos: <b>${S.flies}</b> · Recorde: <b>${store.best}</b><br>Banco: <b>${store.bank}</b> penilongos — desbloqueie novos sapos em Personagem.<br><small>Placar salvo automaticamente ✓</small>`;
 show('overScreen');}
 let currentScreen='menuScreen';
-function show(id){currentScreen=id;['menuScreen','selectScreen','customScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
+function show(id){currentScreen=id;['menuScreen','selectScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
 document.getElementById(s).classList.toggle('hidden',s!==id));
 if(id==='menuScreen')refreshMenu();
-if(id==='selectScreen')renderChars();if(id==='customScreen')renderCustom();if(id==='levelsScreen')renderLevels();}
+if(id==='selectScreen')renderChars();if(id==='levelsScreen')renderLevels();}
 function updateHUD(){score.textContent=S.score;flies.textContent=S.flies;
 document.getElementById('best').textContent=store.best;bpm.textContent=Math.round(S.bpm);
 if(S.mode==='playing')saveProgress();}
@@ -1088,7 +1056,7 @@ ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
 ctx.restore();}
 
 let skinFilter='Todos',skinQuery='';
-const SKIN_FILTERS=['Todos','Orgulho','Clássicos','Cores','Acessórios','Temas','Desbloqueadas','Bloqueadas'];
+const SKIN_FILTERS=['Todos','Bandeiras','Clássicos','Cores','Acessórios','Temas','Desbloqueadas','Bloqueadas'];
 function renderSkinFilters(){const box=document.getElementById('skinFilters');box.innerHTML='';
 for(const f of SKIN_FILTERS){const b=document.createElement('button');
 b.className='chip'+(skinFilter===f?' sel':'');b.textContent=f;
@@ -1103,7 +1071,7 @@ const list=CHARS.filter(ch=>{const has=owned.includes(ch.id);
 if(skinFilter==='Desbloqueadas'&&!has)return false;
 if(skinFilter==='Bloqueadas'&&has)return false;
 if(!['Todos','Desbloqueadas','Bloqueadas'].includes(skinFilter)&&ch.tema!==skinFilter)return false;
-return !q||(ch.nome+' '+ch.tema).toLowerCase().includes(q);});
+return !q||(ch.nome+' '+ch.tema+' '+(ch.busca||'')).toLowerCase().includes(q);});
 document.getElementById('skinCount').textContent=
 list.length===CHARS.length?`${CHARS.length} skins`:`${list.length} de ${CHARS.length} skins`;
 if(!list.length){grid.innerHTML='<div class="rankEmpty" style="grid-column:1/-1">Nenhuma skin encontrada.<br>Tente outro nome ou filtro.</div>';return;}
@@ -1129,27 +1097,6 @@ skinQuery=e.target.value;renderChars();});
 
 /* Pontuações e penilongos continuam salvos no banco (IndexedDB/localStorage), sem tela de ranking. */
 
-function drawCustomPreview(){const c=document.getElementById('customCanvas');if(!c)return;
-const g=c.getContext('2d'),ch=buildCustomChar(store.custom);g.clearRect(0,0,c.width,c.height);
-const squash=0.12+Math.sin(S.time*4)*0.08;drawFrog(g,c.width/2,c.height*0.88,c.width*0.58,ch,squash,Math.sin(S.time*2)*0.025);
-document.getElementById('customSummary').textContent=ch.resumo;}
-function customButton(label,selected,swatch,onClick){const b=document.createElement('button');b.type='button';
-b.className='customOption'+(selected?' sel':'');b.setAttribute('aria-pressed',selected?'true':'false');
-if(swatch)b.appendChild(swatch);b.appendChild(document.createTextNode(label));b.onclick=onClick;return b;}
-function renderCustom(){const cur=store.custom;
-const themes=document.getElementById('customThemes');themes.innerHTML='';
-for(const[id,label]of CUSTOM_THEMES)themes.appendChild(customButton(label,cur.tema===id,null,()=>{store.custom={...store.custom,tema:id};saveProgress();audio.blip(760);renderCustom();}));
-const colors=document.getElementById('customColors');colors.innerHTML='';
-CUSTOM_COLORS.forEach((pal,i)=>{const sw=document.createElement('span');sw.className='swatch';sw.style.background=`linear-gradient(135deg,${pal[1]} 0 58%,${pal[2]} 58% 100%)`;
-colors.appendChild(customButton(pal[0],cur.cor===i,sw,()=>{store.custom={...store.custom,cor:i};saveProgress();audio.blip(820);renderCustom();}));});
-const flags=document.getElementById('customFlags');flags.innerHTML='';
-for(const[id,label,cols]of CUSTOM_FLAGS){let sw=null;
-if(cols){sw=document.createElement('span');sw.className='flagSwatch';
-sw.style.background=cols.length===1?cols[0]:`linear-gradient(180deg,${cols.map((col,i)=>`${col} ${i/cols.length*100}% ${(i+1)/cols.length*100}%`).join(',')})`;}
-flags.appendChild(customButton(label,cur.bandeira===id,sw,()=>{store.custom={...store.custom,bandeira:id};saveProgress();audio.blip(880);renderCustom();}));}
-drawCustomPreview();}
-function useCustom(play){store.sel='custom';saveProgress();audio.blip(1046);flashMsg('Sapo personalizado salvo!');
-if(play)startGame();else renderCustom();}
 function renderLevels(){const grid=document.getElementById('levelGrid');grid.innerHTML='';
 LEVELS.forEach((lv,i)=>{const open=i<store.unlocked;
 const b=document.createElement('button');
@@ -1161,10 +1108,6 @@ grid.appendChild(b);});}
 playBtn.onclick=()=>startGame();againBtn.onclick=()=>startGame();selectPlayBtn.onclick=()=>startGame();
 continueBtn.onclick=resumeSaved;
 menuCharBtn.onclick=()=>show('selectScreen');
-customizeBtn.onclick=()=>show('customScreen');
-customBackBtn.onclick=()=>show('selectScreen');
-customUseBtn.onclick=()=>useCustom(false);
-customPlayBtn.onclick=()=>useCustom(true);
 overCharsBtn.onclick=()=>show('selectScreen');
 backBtn.onclick=()=>show('menuScreen');
 menuLevelBtn.onclick=()=>show('levelsScreen');
@@ -1214,7 +1157,7 @@ if(currentScreen!==null&&currentScreen!=='menuScreen')return;
 for(const lf of leaves)drawLeaf(lf);lctx.globalAlpha=1;}
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
-step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();if(currentScreen==='customScreen')drawCustomPreview();requestAnimationFrame(loop);}
+step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,renderLevels,renderCustom,drawCustomPreview,useCustom,buildCustomChar,sanitizeCustom,CUSTOM_THEMES,CUSTOM_COLORS,CUSTOM_FLAGS,show,refreshMenu};
+window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,renderLevels,PRIDE_SKINS,CAUSE_SKINS,show,refreshMenu};
 </script></body></html>
