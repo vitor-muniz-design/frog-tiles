@@ -441,7 +441,13 @@ const LEVELS=[
 {id:'musgo-verde',nome:'3 · Musgo Verde',ico:'🍃',bpm:136,cenario:'Floresta e musgo',musica:'Samba do musgo',estilo:'samba',meta:55,cycle:0.28,root:0.891,mel:2},
 {id:'entardecer',nome:'4 · Entardecer Rosa',ico:'🌅',bpm:148,cenario:'Pôr do sol rosa',musica:'Forró do entardecer',estilo:'forro',meta:65,cycle:0.45,root:1.26,mel:3},
 {id:'noite-vagalume',nome:'5 · Noite Vaga-lume',ico:'✨',bpm:160,cenario:'Noite com vaga-lumes',musica:'Funk leve dos vaga-lumes',estilo:'funk',meta:75,cycle:0.66,root:0.794,mel:4},
-{id:'lua-cheia',nome:'6 · Lua Cheia',ico:'🌕',bpm:176,cenario:'Lua cheia e estrelas',musica:'Eletrônica da lua cheia',estilo:'eletronica',meta:90,cycle:0.78,root:1.335,mel:5}];
+{id:'lua-cheia',nome:'6 · Lua Cheia',ico:'🌕',bpm:176,cenario:'Lua cheia e estrelas',musica:'Eletrônica da lua cheia',estilo:'eletronica',meta:90,cycle:0.78,root:1.335,mel:5},
+{id:'chuva-mansa',nome:'7 · Chuva Mansa',ico:'🌧️',bpm:182,cenario:'Chuva leve no lago',musica:'Valsa da chuva',estilo:'valsa',meta:100,cycle:0.35,root:0.944,mel:3},
+{id:'rio-sereno',nome:'8 · Rio Sereno',ico:'🏞️',bpm:188,cenario:'Rio calmo entre árvores',musica:'Pagode do rio',estilo:'pagode',meta:110,cycle:0.22,root:1.059,mel:4},
+{id:'jardim-secreto',nome:'9 · Jardim Secreto',ico:'🌺',bpm:194,cenario:'Jardim florido escondido',musica:'Samba do jardim',estilo:'samba',meta:120,cycle:0.5,root:1.189,mel:5},
+{id:'ceu-lilas',nome:'10 · Céu Lilás',ico:'💜',bpm:200,cenario:'Céu lilás do fim da tarde',musica:'Forró lilás',estilo:'forro',meta:130,cycle:0.58,root:0.841,mel:0},
+{id:'lago-espelhado',nome:'11 · Lago Espelhado',ico:'🪞',bpm:206,cenario:'Água espelhando as estrelas',musica:'Funk leve espelhado',estilo:'funk',meta:140,cycle:0.72,root:1.414,mel:1},
+{id:'amanhecer-dourado',nome:'12 · Amanhecer Dourado',ico:'🌄',bpm:212,cenario:'Amanhecer dourado no lago',musica:'Eletrônica do amanhecer',estilo:'eletronica',meta:150,cycle:0.08,root:0.749,mel:2}];
 const curLevel=()=>LEVELS.find(l=>l.id===store.level)||LEVELS[0];
 /* ===== Banco de dados do Frog Tiles =====
    Principal: IndexedDB 'frog-tiles-db' (profile + matches + outbox).
@@ -653,40 +659,25 @@ MELS=[
 [0,4,5,4,2,4,5,5,4,2,1,2,4,5,4,-1,5,5,4,2,4,1,2,4,5,4,2,1,0,-1,4,-1]],
 mel=MELS[lv.mel%MELS.length],n=mel[step%32];
 if(estilo==='valsa'){ // 3/4: baixo forte no 1, acordes leves no 2 e 3
- if(s===0){this.kick(t,0.34,120);this.tone(bass,t,0.34,'triangle',0.22);}
+ if(s===0){this.tone(bass,t,0.34,'triangle',0.22);}
  if(s===2||s===4)this.chord([scale[0]/2,scale[2]/2,scale[4]/2],t,0.24,'triangle',0.075);
- if(s===1||s===3||s===5)this.noise(t,0.035,0.035,7000);
-}else if(estilo==='pagode'){ // surdo, tamborim sincopado e cavaquinho
- if(s===0||s===3||s===6)this.kick(t,0.46,135);
- if([1,2,4,5,7].includes(s))this.noise(t,0.04,0.09,8000);
- if(s===4)this.noise(t,0.09,0.13,2200);
- if([0,2,3,5,6].includes(s))this.chord([scale[2],scale[4]],t,0.09,'square',0.035);
+ }else if(estilo==='pagode'){ // surdo, tamborim sincopado e cavaquinho
+  if([0,2,3,5,6].includes(s))this.chord([scale[2],scale[4]],t,0.09,'square',0.035);
  if(s===0||s===6)this.tone(bass,t,0.2,'triangle',0.18);
 }else if(estilo==='samba'){ // surdo de marcação, caixa e agogô
- if(s===0)this.kick(t,0.5,125); if(s===4)this.kick(t,0.38,105);
- if(s%2===1)this.noise(t,0.07,0.11,3200);
  if([2,5,7].includes(s))this.tone(s===5?1568:1318,t,0.09,'square',0.045);
  if(s===0||s===3||s===6)this.tone(bass*(s===3?1.5:1),t,0.18,'triangle',0.17);
 }else if(estilo==='forro'){ // zabumba, triângulo e sanfona
- if(s===0||s===3||s===6)this.kick(t,0.5,140);
- if(s===4)this.noise(t,0.08,0.14,1600);
- this.noise(t,0.03,s%2?0.11:0.06,9500);
- if(s===0||s===4)this.tone(bass,t,0.22,'triangle',0.19);
+   if(s===0||s===4)this.tone(bass,t,0.22,'triangle',0.19);
 }else if(estilo==='funk'){ // funk leve: bumbo sincopado, palma e baixo
- if([0,3,6].includes(s))this.kick(t,0.52,160);
- if(s===4){this.noise(t,0.12,0.18,1800);this.noise(t+0.02,0.1,0.1,2400);}
- if(s%2===1)this.noise(t,0.04,0.07,7500);
- if([0,2,3,6].includes(s))this.tone(bass/2*(s===3?1.5:1),t,0.2,'sine',0.28);
+    if([0,2,3,6].includes(s))this.tone(bass/2*(s===3?1.5:1),t,0.2,'sine',0.28);
 }else{ // eletrônica: four-on-the-floor, chimbal aberto e arpejo
- if(s%2===0)this.kick(t,0.55,165);
- if(s%2===1)this.noise(t,0.09,0.11,8500);
- if(s===4)this.noise(t,0.12,0.15,2000);
- if(s===0)this.tone(bass/2,t,0.3,'sawtooth',0.12);
+    if(s===0)this.tone(bass/2,t,0.3,'sawtooth',0.12);
 }
 if(n>=0)this.tone(scale[n],t,estilo==='forro'?0.24:0.19,
  estilo==='eletronica'?'sawtooth':estilo==='forro'?'square':lv.mel%2?'triangle':'sine',
  estilo==='eletronica'?0.07:estilo==='forro'?0.055:0.12);},
-blip(f){if(!S.sound)return;this.ensure();if(this.ctx)this.tone(f,this.ctx.currentTime,0.16,'sine',0.16);}};
+blip(f){/* só música: sem efeitos sonoros */}};
 
 let dragging=false,lastPX=0;const stage=document.getElementById('stage');
 stage.addEventListener('pointerdown',e=>{if(S.mode==='playing'&&!S.paused){dragging=true;lastPX=e.clientX;}});
