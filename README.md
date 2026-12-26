@@ -2,6 +2,10 @@
 
 **Frog Tiles** é um jogo de ritmo em HTML, CSS e JavaScript, no modelo Tiles Hop: visão pseudo-3D de trás, o sapo quica para frente de bloco em bloco no lago e o jogador arrasta para os lados para alinhar o próximo bloco. Canvas em alta resolução com supersampling (até 4x o tamanho da tela, suavização em alta qualidade; cards de personagem também em resolução maior), câmera bem mais longe (sapo menor e mais alto na tela, 17 blocos de caminho visível), vitórias-régias jogáveis bem separadas, com mais água entre uma e outra, e menores ao fundo sem invadir o HUD, gradientes, sombras, reflexo das vitórias na água (sem sombra nem reflexo embaixo do sapo), flores, juncos, brilho e ondulação da água, partículas, textura nas vitórias-régias e no sapo e **folhas caindo com movimento suave** (balanço lateral, rotação e virada, em verdes e dourados) sobre a tela inicial e durante a partida — camada própria que não bloqueia toques, congela junto com a pausa e respeita `prefers-reduced-motion`. HUD, botões e cards em vidro fosco com sombra e brilho.
 
+## Por que eu criei
+
+Eu criei o Frog Tiles pensando em quem ainda conhece pouco a comunidade LGBT, as causas antirracistas e outras questões culturais. A ideia é brincar e, no caminho, conhecer as bandeiras e o que cada uma significa, incluindo diferenças que muita gente confunde, como pansexual, bissexual e polissexual. Também quis um jogo simples e relaxante, com visual leve e músicas sem letra, para descontrair em um momento ansioso. São 218 skins, com bandeiras de causas, de países e representatividade latino-americana.
+
 ## Tela de abertura
 
 Layout próprio, diferente do jogo: exatamente a imagem do lago verde e dourado com vitórias-régias amarelas enviada como referência, embutida otimizada em base64 no próprio HTML (sem arquivo externo), cobrindo a tela inicial. Sem as três colunas/cards: ficam só título, chamada curta e botões por cima da imagem — **Jogar**, **Personagem**, **Níveis** e, quando há partida salva, **Continuar partida** com os pontos guardados — mais a linha de recorde/banco. Os blocos jogáveis de vitória-régia continuam normalmente dentro da partida.
