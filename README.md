@@ -106,3 +106,4 @@ Alterações anotadas em 26/12/2026:
 
 - **Banco online no ar**: contas por Gmail e senha, recuperação de senha pelo email e ranking compartilhado foram ligados a um banco online (Lovable Cloud/Supabase), testado com leitura e escrita no ranking. A v2 entra com Gmail e senha em qualquer aparelho e envia a pontuação das partidas para o ranking de todos os jogadores.
 - **Música reforçada**: o áudio é destravado em qualquer toque na tela e ao voltar para o jogo, para a música dos níveis não sumir no celular.
+- **Mesmo banco da v1 na v2**: a v2 usa o mesmo banco de dados da versão principal no aparelho (mesmo IndexedDB e mesmas chaves de progresso), então recorde, banco de penilongos, skins desbloqueadas, nível e partidas da v1 aparecem na v2, e o que a pessoa joga na v2 volta para a v1.
