@@ -1495,7 +1495,7 @@ let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
 step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,openSkinDetail,stepSkinDetail,useSkinDetail,skinAbout,get detailIndex(){return detailIndex},get detailList(){return detailList},renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
+window.FrogTiles={audio,S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,openSkinDetail,stepSkinDetail,useSkinDetail,skinAbout,get detailIndex(){return detailIndex},get detailList(){return detailList},renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
 </script><div id="rankScreen" class="screen hidden"><h2>Ranking</h2><p class="rankSub" id="rankSub">Melhores jogadores do Frog Tiles.</p><div id="rankList"></div><div class="row"><button class="btn" id="rankPlayBtn">▶ Jogar</button><button class="btn ghost" id="rankAccountBtn">Minha conta</button><button class="btn ghost" id="rankBackBtn">Voltar</button></div></div>
 <div id="loginScreen" class="screen hidden"><h2 id="loginTitle">Entrar</h2><p class="rankSub" id="loginSub">Entre com seu Gmail e sua senha para aparecer no ranking.</p><div class="row" style="margin-bottom:16px"><button class="btn" id="tabLogin">Entrar</button><button class="btn ghost" id="tabRegister">Criar conta</button></div><div class="loginBox"><input id="loginName" type="text" placeholder="Nome de jogador" autocomplete="username" maxlength="24"><input id="loginEmail" type="email" placeholder="Seu Gmail" autocomplete="email" class="hidden"><input id="loginPass" type="password" placeholder="Senha" autocomplete="current-password"><input id="loginPass2" type="password" placeholder="Repita a senha" autocomplete="new-password" class="hidden"><p id="loginMsg"></p><button class="btn" id="loginBtn">Entrar</button><button class="btn hidden" id="registerBtn">Criar minha conta</button><button class="btn ghost" id="forgotBtn">Esqueci a senha · enviar código no Gmail</button><button class="btn ghost hidden" id="changePassToggle">Alterar senha</button><div id="changePassBox" class="hidden" style="display:flex;flex-direction:column;gap:12px"><input id="curPass" type="password" placeholder="Senha atual" autocomplete="current-password"><input id="newPass" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="newPass2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"><button class="btn" id="changePassBtn">Salvar nova senha</button></div><button class="btn ghost hidden" id="logoutBtn">Sair da conta</button><button class="btn ghost" id="loginBackBtn">Voltar</button></div></div><script>
 (function(){
@@ -1537,4 +1537,9 @@ async function submitNewMatches(){const me=session();if(!me)return;let ms=[];try
 setInterval(submitNewMatches,4000);
 refreshLoginBtn();
 })();
+</script>
+<script>
+(function(){function unlockAudio(){try{const a=window.FrogTiles&&window.FrogTiles.audio;if(a){a.ensure();}}catch(e){}}
+['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudio();});})();
 </script></body></html>
