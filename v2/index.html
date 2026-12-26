@@ -92,6 +92,20 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 #detailUseBtn{align-self:center;margin-top:16px;margin-bottom:auto;min-width:min(78vw,320px)}
 #detailUseBtn:disabled{opacity:.72;cursor:default}
 @media (max-height:700px){#detailCanvas{width:min(52vw,210px)}#detailAbout{font-size:15px;margin-top:10px}#detailUseBtn{margin-top:12px;padding:13px 28px}}
+</style><style>
+#rankScreen,#loginScreen{justify-content:flex-start;padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;background:linear-gradient(180deg,rgba(4,42,34,.92),rgba(4,32,28,.96));color:#fff;text-align:center}
+#rankScreen h2,#loginScreen h2{font-size:34px;margin:8px 0 6px}
+.rankSub{color:#d8f5e4;font-size:15px;line-height:1.45;max-width:520px;margin:0 auto 18px}
+#rankList{width:min(560px,100%);margin:0 auto 20px;display:flex;flex-direction:column;gap:10px}
+.rankRow{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,235,170,.35);border-radius:18px;padding:14px 18px;text-align:left}
+.rankRow.me{border-color:#ffe873;background:rgba(255,232,115,.16)}
+.rankPos{font-size:22px;font-weight:900;color:#ffe873;min-width:44px}
+.rankName{flex:1;font-weight:800;font-size:18px;overflow-wrap:anywhere}
+.rankScore{font-weight:900;font-size:20px}
+.loginBox{width:min(440px,100%);margin:10px auto 0;display:flex;flex-direction:column;gap:12px}
+.loginBox input{width:100%;padding:16px 18px;border-radius:16px;border:2px solid rgba(255,235,170,.45);background:rgba(255,255,255,.12);color:#fff;font-size:18px;outline:none}
+.loginBox input::placeholder{color:#cfe9d8}
+#loginMsg{min-height:24px;color:#ffe873;font-weight:700}
 </style></head><body>
 <div id="wrap"><div id="stage">
 <canvas id="game"></canvas>
@@ -112,7 +126,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <h1>Frog <span class="gold">Tiles</span></h1>
 <p class="sub">Quique no ritmo, pegue penilongos e fuja da cobra.</p>
 <div class="menuSpacer" aria-hidden="true"></div>
-<div class="row"><button class="btn" id="playBtn">▶ Jogar</button><button class="btn ghost" id="menuCharBtn">Personagem</button><button class="btn ghost" id="menuLevelBtn">Níveis</button>
+<div class="row"><button class="btn" id="playBtn">▶ Jogar</button><button class="btn ghost" id="menuCharBtn">Personagem</button><button class="btn ghost" id="menuLevelBtn">Níveis</button><button class="btn ghost" id="menuRankBtn">Ranking</button><button class="btn ghost" id="menuLoginBtn">Entrar</button>
 <button class="btn ghost hidden" id="continueBtn">Continuar partida</button></div>
 <div class="menuSpacerRecord" aria-hidden="true"></div>
 <p class="sub" id="bestLine" style="margin:12px 0 0;font-size:13px;color:#eafff3;text-shadow:0 1px 4px rgba(0,0,0,.65)"></p>
@@ -1464,4 +1478,29 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
 step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,openSkinDetail,stepSkinDetail,useSkinDetail,skinAbout,get detailIndex(){return detailIndex},get detailList(){return detailList},renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
+</script><div id="rankScreen" class="screen hidden"><h2>Ranking</h2><p class="rankSub" id="rankSub">Melhores jogadores do Frog Tiles.</p><div id="rankList"></div><div class="row"><button class="btn" id="rankPlayBtn">▶ Jogar</button><button class="btn ghost" id="rankBackBtn">Voltar</button></div></div>
+<div id="loginScreen" class="screen hidden"><h2>Entrar</h2><p class="rankSub">Crie sua conta com um nome de jogador e uma senha para entrar no ranking com esse nome.</p><div class="loginBox"><input id="loginName" type="text" placeholder="Nome de jogador" autocomplete="username" maxlength="24"><input id="loginPass" type="password" placeholder="Senha" autocomplete="current-password"><p id="loginMsg"></p><button class="btn" id="loginBtn">Entrar</button><button class="btn ghost" id="registerBtn">Criar conta</button><button class="btn ghost hidden" id="logoutBtn">Sair da conta</button><button class="btn ghost" id="loginBackBtn">Voltar</button></div></div><script>
+(function(){
+const $=id=>document.getElementById(id);
+const accounts=()=>{try{return JSON.parse(localStorage.getItem('frog_accounts')||'{}')}catch(e){return{}}};
+const saveAccounts=a=>localStorage.setItem('frog_accounts',JSON.stringify(a));
+const session=()=>localStorage.getItem('frog_session')||'';
+async function hash(name,pass){const data=new TextEncoder().encode('frog-tiles:'+name.toLowerCase()+':'+pass);const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+function setPlayer(name){try{window.FrogTiles.store.player=name;}catch(e){}localStorage.setItem('frog_player',name);refreshLoginBtn();}
+function refreshLoginBtn(){const b=$('menuLoginBtn');if(b)b.textContent=session()?('👤 '+session()):'Entrar';const lo=$('logoutBtn');if(lo)lo.classList.toggle('hidden',!session());}
+function msg(t){$('loginMsg').textContent=t;}
+async function register(){const name=$('loginName').value.trim(),pass=$('loginPass').value;if(name.length<2)return msg('Escolha um nome com pelo menos 2 letras.');if(pass.length<4)return msg('A senha precisa de pelo menos 4 caracteres.');const a=accounts();if(a[name.toLowerCase()])return msg('Esse nome já tem conta. Toque em Entrar.');a[name.toLowerCase()]={name,hash:await hash(name,pass),best:0,createdAt:Date.now()};saveAccounts(a);localStorage.setItem('frog_session',name);setPlayer(name);msg('Conta criada. Bem-vindo ao lago, '+name+'!');}
+async function login(){const name=$('loginName').value.trim(),pass=$('loginPass').value;const a=accounts();const acc=a[name.toLowerCase()];if(!acc)return msg('Conta não encontrada. Toque em Criar conta.');if(acc.hash!==await hash(name,pass))return msg('Senha incorreta. Tenta de novo.');localStorage.setItem('frog_session',acc.name);setPlayer(acc.name);msg('Você entrou como '+acc.name+'.');}
+function logout(){localStorage.removeItem('frog_session');refreshLoginBtn();msg('Você saiu da conta.');}
+function localRanking(){const best={};try{const ms=JSON.parse(localStorage.getItem('frog_matches_v1')||'[]');for(const m of ms){const n=m.player||'Jogador';best[n]=Math.max(best[n]||0,m.score||0);}}catch(e){}const a=accounts();for(const k in a)best[a[k].name]=Math.max(best[a[k].name]||0,a[k].best||0);const me=session();if(me){try{best[me]=Math.max(best[me]||0,window.FrogTiles.store.best||0);}catch(e){}}return Object.entries(best).map(([player,score])=>({player,score})).sort((x,y)=>y.score-x.score).slice(0,20);}
+async function renderRanking(){const list=$('rankList');list.innerHTML='<p class="rankSub">Carregando…</p>';let rows=null,online=false;const base=(localStorage.getItem('frog_tiles_api_url')||'').replace(/\/$/,'');if(base){try{const r=await fetch(base+'/api/ranking?limit=20');if(r.ok){const d=await r.json();rows=(d.ranking||d||[]).map(x=>({player:x.player,score:x.score}));online=true;}}catch(e){}}if(!rows)rows=localRanking();$('rankSub').textContent=online?'Melhores jogadores do Frog Tiles (online).':'Melhores jogadores neste aparelho. O ranking online entra quando o servidor do jogo estiver no ar.';if(!rows.length){list.innerHTML='<p class="rankSub">Ainda ninguém pontuou. Entre na sua conta, jogue uma partida e seja o primeiro nome do lago.</p>';return;}const me=session();list.innerHTML=rows.map((r,i)=>'<div class="rankRow'+(r.player===me?' me':'')+'"><span class="rankPos">'+(i+1)+'º</span><span class="rankName">'+String(r.player).replace(/[<>&"]/g,'')+(r.player===me?' (você)':'')+'</span><span class="rankScore">'+r.score+'</span></div>').join('');}
+function open(id){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');}
+function backMenu(){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));$('menuScreen').classList.remove('hidden');refreshLoginBtn();}
+$('menuRankBtn').onclick=()=>{open('rankScreen');renderRanking();};
+$('menuLoginBtn').onclick=()=>{open('loginScreen');refreshLoginBtn();msg(session()?('Você está na conta de '+session()+'.'):'');};
+$('rankBackBtn').onclick=backMenu;$('loginBackBtn').onclick=backMenu;
+$('rankPlayBtn').onclick=()=>{backMenu();$('playBtn').click();};
+$('registerBtn').onclick=register;$('loginBtn').onclick=login;$('logoutBtn').onclick=logout;
+refreshLoginBtn();
+})();
 </script></body></html>
