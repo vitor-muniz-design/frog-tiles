@@ -86,3 +86,21 @@ Cada nível tem um estilo de música próprio, gerado com WebAudio: valsa 3/4, p
 ## English summary
 
 **Frog Tiles** is a rhythm game in the Tiles Hop style: a cute frog bounces forward across lily pads and moss blocks on a lake, seen from behind in pseudo-3D, with a high-resolution canvas, gradients, shadows and water sparkle, with no shadow or reflection under the frog. The opening screen uses exactly the reference lake image (green/gold water, yellow lily pads), embedded optimized as base64 in the HTML, with no three-column cards — just the title and Play/Character/Levels buttons over the image; playable lily-pad tiles remain in the game itself. A pause button (or P/Esc) freezes gameplay and music and shows the current score, crane flies eaten and record; progress (score, flies, record, bank, level, skin, current tile and hearts) auto-saves to IndexedDB (mirrored to localStorage) on every tile, on pause and on leaving, and an unfinished run can be continued from the home screen. Drag sideways to line up the next tile, collect crane flies and avoid the snake pad. Twelve levels each have their own WebAudio song, tempo and day/night scenery, unlocked progressively; 218 ready-made frog skins (15 classics including Witch, a Bandeiras section with 75 ready-made flag/cause frogs — LGBTQIAPN+ flags, many gender/orientation and ace/aro-spectrum flags, culturally specific identities included respectfully (Two-Spirit, hijra, faʻafafine, muxhe and Brazilian travesti), plus anti-racist/Black Lives Matter, Pan-African Black Pride, feminist, disability pride, autism/neurodiversity, Indigenous/Wiphala, peace and environment, each flag/cause card with a short few-word description of the identity/cause (only in this section, not on other skins) — plus a Países section with 42 country-flag frogs (Brazil first, including Palestine and Ukraine, kept separate from the LGBT/cause flags) and 86 generated from color palettes, patterns, accessories and themes, with search and section filters; no customize area) unlock with banked crane flies. Tapping a skin opens its **detail page**: the frog as a moderately sized centered protagonist, name and category, a short about text below (the identity/cause description for Bandeiras skins), visible price and bank, and a **Usar essa** (use this one) button under the explanation that switches to unlock/missing/selected states; swipe left/right (or on-screen/keyboard arrows) moves to the next/previous skin in the filtered list, and a top **← Início** button returns home. Scores, matches, bank, skins and levels persist in IndexedDB with a localStorage fallback, no ranking screen (scores and crane flies still auto-save), and an optional Python/SQLite/PostgreSQL backend (see `backend/`).
+
+## Segunda versão (v2) — alterações em andamento
+
+A pasta `v2/` guarda a segunda versão do Frog Tiles, no mesmo repositório, para ajustes sem quebrar a versão principal. A v2 só vira a versão principal depois de testada e aprovada.
+
+Alterações anotadas em 26/12/2026:
+
+- **Só música**: barulho de pulo e efeitos sonoros removidos; ficam as músicas dos níveis.
+- **12 níveis**: Chuva Mansa, Rio Sereno, Jardim Secreto, Céu Lilás, Lago Espelhado e Amanhecer Dourado entraram depois de Lua Cheia.
+- **Up no layout da tela inicial**: Jogar grande ocupando a largura; Personagem e Níveis lado a lado; Ranking e Entrar lado a lado; título maior; recorde em cápsula.
+- **Conta de jogador**: seção Entrar e seção Criar conta separadas. Criar conta pede nome de jogador, Gmail, senha e repetição da senha.
+- **Alterar senha**: quem está logado altera a senha com a senha atual e a nova senha repetida.
+- **Código no Gmail**: botão “Esqueci a senha · enviar código no Gmail” para recuperar o acesso pelo email cadastrado.
+- **Login lembrado**: o celular guarda a sessão; ao fechar e abrir o jogo, a pessoa continua logada.
+- **Logado sem Entrar**: com a conta logada, o botão Entrar some da tela inicial e o Ranking fica sozinho no meio. Minha conta, dentro do Ranking, leva para alterar senha e sair.
+- **Ranking entre todos os jogadores**: o ranking não fica só no aparelho; um banco de dados online liga os jogadores de aparelhos diferentes na mesma lista.
+- **Conta em outro aparelho**: a conta fica no banco online, então dá para criar a conta em um celular e entrar com o mesmo Gmail e senha em outro aparelho.
+
