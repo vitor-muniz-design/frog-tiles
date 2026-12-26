@@ -1463,5 +1463,10 @@ let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
 step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,openSkinDetail,stepSkinDetail,useSkinDetail,skinAbout,get detailIndex(){return detailIndex},get detailList(){return detailList},renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
+window.FrogTiles={audio,S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,openSkinDetail,stepSkinDetail,useSkinDetail,skinAbout,get detailIndex(){return detailIndex},get detailList(){return detailList},renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
+</script>
+<script>
+(function(){function unlockAudio(){try{const a=window.FrogTiles&&window.FrogTiles.audio;if(a){a.ensure();}}catch(e){}}
+['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudio();});})();
 </script></body></html>
