@@ -108,3 +108,6 @@ Alterações anotadas em 26/12/2026:
 - **Música reforçada**: o áudio é destravado em qualquer toque na tela e ao voltar para o jogo, para a música dos níveis não sumir no celular.
 - **Mesmo banco da v1 na v2**: a v2 usa o mesmo banco de dados da versão principal no aparelho (mesmo IndexedDB e mesmas chaves de progresso), então recorde, banco de pernilongos, skins desbloqueadas, nível e partidas da v1 aparecem na v2, e o que a pessoa joga na v2 volta para a v1.
 - **Grafia corrigida**: é pernilongos, com R, em todo o jogo e na documentação.
+- **Login também na v1**: a versão principal cobra login para jogar, com as mesmas seções Entrar e Criar conta, Ranking e código no Gmail. Assim a pessoa já cria a conta e o banco dela na v1 e chega na v2 com tudo pronto, mesma conta e mesmo ranking.
+- **Jogar só logado**: nas duas versões, tocar em Jogar sem conta abre a tela de Entrar/Criar conta.
+- **Duas versões iguais por enquanto**: a versão principal e a v2 estão com o mesmo jogo, mesma conta, mesmo ranking e mesmo banco, até a v2 voltar a receber ajustes próprios.

@@ -92,6 +92,38 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 #detailUseBtn{align-self:center;margin-top:16px;margin-bottom:auto;min-width:min(78vw,320px)}
 #detailUseBtn:disabled{opacity:.72;cursor:default}
 @media (max-height:700px){#detailCanvas{width:min(52vw,210px)}#detailAbout{font-size:15px;margin-top:10px}#detailUseBtn{margin-top:12px;padding:13px 28px}}
+</style><style>
+#rankScreen,#loginScreen{justify-content:flex-start;padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;background:linear-gradient(180deg,rgba(4,42,34,.92),rgba(4,32,28,.96));color:#fff;text-align:center}
+#rankScreen h2,#loginScreen h2{font-size:34px;margin:8px 0 6px}
+.rankSub{color:#d8f5e4;font-size:15px;line-height:1.45;max-width:520px;margin:0 auto 18px}
+#rankList{width:min(560px,100%);margin:0 auto 20px;display:flex;flex-direction:column;gap:10px}
+.rankRow{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,235,170,.35);border-radius:18px;padding:14px 18px;text-align:left}
+.rankRow.me{border-color:#ffe873;background:rgba(255,232,115,.16)}
+.rankPos{font-size:22px;font-weight:900;color:#ffe873;min-width:44px}
+.rankName{flex:1;font-weight:800;font-size:18px;overflow-wrap:anywhere}
+.rankScore{font-weight:900;font-size:20px}
+.loginBox{width:min(440px,100%);margin:10px auto 0;display:flex;flex-direction:column;gap:12px}
+.loginBox input{width:100%;padding:16px 18px;border-radius:16px;border:2px solid rgba(255,235,170,.45);background:rgba(255,255,255,.12);color:#fff;font-size:18px;outline:none}
+.loginBox input::placeholder{color:#cfe9d8}
+#loginMsg{min-height:24px;color:#ffe873;font-weight:700}
+</style><style>
+/* up de layout v2 */
+#menuScreen h1{font-size:clamp(44px,13vw,64px);letter-spacing:-1px}
+#menuScreen .sub{font-size:16px;max-width:340px;line-height:1.45}
+#menuScreen .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(430px,100%)}
+#menuScreen #playBtn{grid-column:1/-1;font-size:24px;padding:20px 34px;border-radius:26px}
+#menuScreen .row .btn{width:100%;padding:16px 10px;font-size:17px;border-radius:20px}
+#menuScreen #continueBtn{grid-column:1/-1}
+#bestLine{background:rgba(3,26,22,.55);border:1px solid rgba(255,232,115,.35);border-radius:999px;padding:10px 18px!important;backdrop-filter:blur(6px)}
+.btn{transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:translateY(3px) scale(.98)}
+.screen h2{letter-spacing:-.5px}
+.card,.rankRow{backdrop-filter:blur(8px)}
+#rankScreen,#loginScreen{background:radial-gradient(120% 70% at 50% 0%,rgba(255,220,120,.16),transparent 55%),linear-gradient(180deg,rgba(4,42,34,.94),rgba(3,26,22,.97))}
+.loginBox input:focus{border-color:#ffe873;box-shadow:0 0 0 4px rgba(255,232,115,.18)}
+</style><style>
+#menuScreen .row.logged #menuLoginBtn{display:none}
+#menuScreen .row.logged #menuRankBtn{grid-column:1/-1;justify-self:center;width:min(300px,100%)}
 </style></head><body>
 <div id="wrap"><div id="stage">
 <canvas id="game"></canvas>
@@ -112,7 +144,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <h1>Frog <span class="gold">Tiles</span></h1>
 <p class="sub">Quique no ritmo, pegue pernilongos e fuja da cobra.</p>
 <div class="menuSpacer" aria-hidden="true"></div>
-<div class="row"><button class="btn" id="playBtn">▶ Jogar</button><button class="btn ghost" id="menuCharBtn">Personagem</button><button class="btn ghost" id="menuLevelBtn">Níveis</button>
+<div class="row"><button class="btn" id="playBtn">▶ Jogar</button><button class="btn ghost" id="menuCharBtn">Personagem</button><button class="btn ghost" id="menuLevelBtn">Níveis</button><button class="btn ghost" id="menuRankBtn">Ranking</button><button class="btn ghost" id="menuLoginBtn">Entrar</button>
 <button class="btn ghost hidden" id="continueBtn">Continuar partida</button></div>
 <div class="menuSpacerRecord" aria-hidden="true"></div>
 <p class="sub" id="bestLine" style="margin:12px 0 0;font-size:13px;color:#eafff3;text-shadow:0 1px 4px rgba(0,0,0,.65)"></p>
@@ -1464,9 +1496,54 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
 step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 window.FrogTiles={audio,S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,openSkinDetail,stepSkinDetail,useSkinDetail,skinAbout,get detailIndex(){return detailIndex},get detailList(){return detailList},renderLevels,PRIDE_SKINS,CAUSE_SKINS,MORE_FLAG_SKINS,show,refreshMenu};
+</script><div id="rankScreen" class="screen hidden"><h2>Ranking</h2><p class="rankSub" id="rankSub">Melhores jogadores do Frog Tiles.</p><div id="rankList"></div><div class="row"><button class="btn" id="rankPlayBtn">▶ Jogar</button><button class="btn ghost" id="rankAccountBtn">Minha conta</button><button class="btn ghost" id="rankBackBtn">Voltar</button></div></div>
+<div id="loginScreen" class="screen hidden"><h2 id="loginTitle">Entrar</h2><p class="rankSub" id="loginSub">Entre com seu Gmail e sua senha para aparecer no ranking.</p><div class="row" style="margin-bottom:16px"><button class="btn" id="tabLogin">Entrar</button><button class="btn ghost" id="tabRegister">Criar conta</button></div><div class="loginBox"><input id="loginName" type="text" placeholder="Nome de jogador" autocomplete="username" maxlength="24"><input id="loginEmail" type="email" placeholder="Seu Gmail" autocomplete="email" class="hidden"><input id="loginPass" type="password" placeholder="Senha" autocomplete="current-password"><input id="loginPass2" type="password" placeholder="Repita a senha" autocomplete="new-password" class="hidden"><p id="loginMsg"></p><button class="btn" id="loginBtn">Entrar</button><button class="btn hidden" id="registerBtn">Criar minha conta</button><button class="btn ghost" id="forgotBtn">Esqueci a senha · enviar código no Gmail</button><button class="btn ghost hidden" id="changePassToggle">Alterar senha</button><div id="changePassBox" class="hidden" style="display:flex;flex-direction:column;gap:12px"><input id="curPass" type="password" placeholder="Senha atual" autocomplete="current-password"><input id="newPass" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="newPass2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"><button class="btn" id="changePassBtn">Salvar nova senha</button></div><button class="btn ghost hidden" id="logoutBtn">Sair da conta</button><button class="btn ghost" id="loginBackBtn">Voltar</button></div></div><script>
+(function(){
+const $=id=>document.getElementById(id);
+const accounts=()=>{try{return JSON.parse(localStorage.getItem('frog_accounts')||'{}')}catch(e){return{}}};
+const saveAccounts=a=>localStorage.setItem('frog_accounts',JSON.stringify(a));
+const session=()=>localStorage.getItem('frog_session')||'';
+async function hash(name,pass){const data=new TextEncoder().encode('frog-tiles:'+name.toLowerCase()+':'+pass);const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+function setPlayer(name){try{window.FrogTiles.store.player=name;}catch(e){}localStorage.setItem('frog_player',name);refreshLoginBtn();}
+function refreshLoginBtn(){const b=$('menuLoginBtn');if(b)b.textContent=session()?('👤 '+session()):'Entrar';const row=document.querySelector('#menuScreen .row');if(row)row.classList.toggle('logged',!!session());const lo=$('logoutBtn');if(lo)lo.classList.toggle('hidden',!session());const cp=$('changePassToggle');if(cp)cp.classList.toggle('hidden',!session());}
+function msg(t){$('loginMsg').textContent=t;}
+async function register(){const name=$('loginName').value.trim(),pass=$('loginPass').value;if(pass!==$('loginPass2').value)return msg('As senhas não são iguais. Confere aí.');if(name.length<2)return msg('Escolha um nome com pelo menos 2 letras.');const email=$('loginEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('Coloca um Gmail válido, é para ele que vai o código de alterar a senha.');if(pass.length<4)return msg('A senha precisa de pelo menos 4 caracteres.');const a=accounts();if(a[name.toLowerCase()])return msg('Esse nome já tem conta. Toque em Entrar.');a[name.toLowerCase()]={name,email,hash:await hash(name,pass),best:0,createdAt:Date.now()};saveAccounts(a);localStorage.setItem('frog_session',name);setPlayer(name);msg('Conta criada. Bem-vindo ao lago, '+name+'!');}
+async function login(){const name=$('loginName').value.trim(),pass=$('loginPass').value;const a=accounts();const acc=a[name.toLowerCase()];if(!acc)return msg('Conta não encontrada. Toque em Criar conta.');if(acc.hash!==await hash(name,pass))return msg('Senha incorreta. Tenta de novo.');localStorage.setItem('frog_session',acc.name);setPlayer(acc.name);msg('Você entrou como '+acc.name+'.');}
+function logout(){localStorage.removeItem('frog_session');localStorage.removeItem('frog_token');localStorage.removeItem('frog_email');refreshLoginBtn();msg('Você saiu da conta.');}
+function localRanking(){const best={};try{const ms=JSON.parse(localStorage.getItem('frog_matches_v1')||'[]');for(const m of ms){const n=m.player||'Jogador';best[n]=Math.max(best[n]||0,m.score||0);}}catch(e){}const a=accounts();for(const k in a)best[a[k].name]=Math.max(best[a[k].name]||0,a[k].best||0);const me=session();if(me){try{best[me]=Math.max(best[me]||0,window.FrogTiles.store.best||0);}catch(e){}}return Object.entries(best).map(([player,score])=>({player,score})).sort((x,y)=>y.score-x.score).slice(0,20);}
+async function renderRanking(){const list=$('rankList');list.innerHTML='<p class="rankSub">Carregando…</p>';let rows=null,online=false;try{rows=await rankingOnline();online=true;}catch(e){}if(!rows)rows=localRanking();$('rankSub').textContent=online?'Melhores jogadores do Frog Tiles, de todos os aparelhos.':'Sem conexão com o ranking online agora. Mostrando os jogadores deste aparelho.';if(!rows.length){list.innerHTML='<p class="rankSub">Ainda ninguém pontuou. Entre na sua conta, jogue uma partida e seja o primeiro nome do lago.</p>';return;}const me=session();list.innerHTML=rows.map((r,i)=>'<div class="rankRow'+(r.player===me?' me':'')+'"><span class="rankPos">'+(i+1)+'º</span><span class="rankName">'+String(r.player).replace(/[<>&"]/g,'')+(r.player===me?' (você)':'')+'</span><span class="rankScore">'+r.score+'</span></div>').join('');}
+function open(id){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');}
+function backMenu(){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));$('menuScreen').classList.remove('hidden');refreshLoginBtn();}
+$('menuRankBtn').onclick=()=>{open('rankScreen');renderRanking();};
+$('menuLoginBtn').onclick=()=>{open('loginScreen');refreshLoginBtn();msg(session()?('Você está na conta de '+session()+'.'):'');};
+$('rankBackBtn').onclick=backMenu;$('rankAccountBtn').onclick=()=>{open('loginScreen');refreshLoginBtn();msg(session()?('Você está na conta de '+session()+'.'):'');};$('loginBackBtn').onclick=backMenu;
+$('rankPlayBtn').onclick=()=>{backMenu();$('playBtn').click();};
+$('registerBtn').onclick=registerOnline;$('loginBtn').onclick=loginOnline;$('logoutBtn').onclick=logout;
+function setTab(reg){$('loginTitle').textContent=reg?'Criar conta':'Entrar';$('loginSub').textContent=reg?'Escolha um nome de jogador e uma senha. É com esse nome que você aparece no ranking.':'Entre com seu Gmail e sua senha para aparecer no ranking.';$('tabLogin').className=reg?'btn ghost':'btn';$('tabRegister').className=reg?'btn':'btn ghost';$('loginBtn').classList.toggle('hidden',reg);$('registerBtn').classList.toggle('hidden',!reg);$('loginPass2').classList.toggle('hidden',!reg);$('loginEmail').classList.remove('hidden');$('loginName').classList.toggle('hidden',!reg);$('loginPass').autocomplete=reg?'new-password':'current-password';msg('');}
+$('tabLogin').onclick=()=>setTab(false);$('tabRegister').onclick=()=>setTab(true);
+$('forgotBtn').onclick=forgotOnline;$('changePassToggle').onclick=()=>$('changePassBox').classList.toggle('hidden');
+$('changePassBtn').onclick=changePassOnline;
+
+const SB_URL='https://c--fb09545f-c63c-44a4-84ca-f91e802c31fa-prod.lovable.cloud';
+const SB_KEY='sb_publishable_f5lG6OYvGPY-FEq8Pnq5Ag_qs7Pr4v1';
+async function sbAuth(path,body,token){const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+(token||SB_KEY),'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||d.error_description||('HTTP '+r.status));return d;}
+function saveOnlineSession(d,fallbackName){const u=d.user||{};const name=(u.user_metadata&&u.user_metadata.player)||fallbackName||'Jogador';localStorage.setItem('frog_session',name);localStorage.setItem('frog_email',u.email||'');if(d.access_token)localStorage.setItem('frog_token',d.access_token);setPlayer(name);return name;}
+async function registerOnline(){const name=$('loginName').value.trim(),email=$('loginEmail').value.trim(),pass=$('loginPass').value;if(name.length<2)return msg('Escolha um nome com pelo menos 2 letras.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('Coloca um Gmail válido, é para ele que vai o código de alterar a senha.');if(pass.length<6)return msg('A senha precisa de pelo menos 6 caracteres.');if(pass!==$('loginPass2').value)return msg('As senhas não são iguais. Confere aí.');msg('Criando sua conta…');try{const d=await sbAuth('signup',{email,password:pass,data:{player:name}});if(d.access_token){saveOnlineSession(d,name);msg('Conta criada. Bem-vindo ao lago, '+name+'!');}else{msg('Conta criada! Confirma no seu Gmail e depois entra aqui.');setTab(false);}}catch(e){msg('Não deu para criar: '+e.message);}}
+async function loginOnline(){const email=$('loginEmail').value.trim(),pass=$('loginPass').value;if(!email||!pass)return msg('Coloca seu Gmail e sua senha.');msg('Entrando…');try{const d=await sbAuth('token?grant_type=password',{email,password:pass});const name=saveOnlineSession(d);msg('Você entrou como '+name+'.');backMenu();}catch(e){msg('Não deu para entrar: confere o Gmail e a senha, e se você confirmou a conta no email.');}}
+async function forgotOnline(){const email=$('loginEmail').value.trim()||localStorage.getItem('frog_email')||'';if(!email)return msg('Coloca seu Gmail aqui em cima para receber o código.');msg('Enviando o código para o seu Gmail…');try{await sbAuth('recover',{email});msg('Código enviado! Olha seu Gmail e segue o link para criar uma nova senha.');}catch(e){msg('Não deu para enviar agora. Tenta de novo em instantes.');}}
+async function changePassOnline(){const np=$('newPass').value;if(np.length<6)return msg('A nova senha precisa de pelo menos 6 caracteres.');if(np!==$('newPass2').value)return msg('As novas senhas não são iguais. Confere aí.');const token=localStorage.getItem('frog_token');if(!token)return msg('Entra na sua conta primeiro.');try{const r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:np})});if(!r.ok)throw new Error('HTTP '+r.status);$('curPass').value=$('newPass').value=$('newPass2').value='';$('changePassBox').classList.add('hidden');msg('Senha alterada. Guarda ela com carinho.');}catch(e){msg('Não deu para alterar. Entra de novo e tenta outra vez.');}}
+async function rankingOnline(){const r=await fetch(SB_URL+'/rest/v1/ranking?select=player,score&order=score.desc&limit=100',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});if(!r.ok)throw new Error('HTTP '+r.status);const rows=await r.json();const best={};for(const x of rows)best[x.player]=Math.max(best[x.player]||0,x.score);return Object.entries(best).map(([player,score])=>({player,score})).sort((a,b)=>b.score-a.score).slice(0,20);}
+async function submitNewMatches(){const me=session();if(!me)return;let ms=[];try{ms=JSON.parse(localStorage.getItem('frog_matches_v1')||'[]')}catch(e){}const sent=new Set(JSON.parse(localStorage.getItem('frog_rank_sent')||'[]'));for(const m of ms){if(sent.has(m.clientId)||!m.score)continue;try{const r=await fetch(SB_URL+'/rest/v1/ranking',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({player:me,score:Math.min(1000000,Math.round(m.score)),level:m.level||null,skin:m.skin||null})});if(r.ok){sent.add(m.clientId);localStorage.setItem('frog_rank_sent',JSON.stringify([...sent]));}}catch(e){}}}
+setInterval(submitNewMatches,4000);
+refreshLoginBtn();
+})();
 </script>
 <script>
 (function(){function unlockAudio(){try{const a=window.FrogTiles&&window.FrogTiles.audio;if(a){a.ensure();}}catch(e){}}
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudio();});})();
+</script>
+<script>
+(function(){function gate(e){if(!localStorage.getItem('frog_session')){e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById('loginScreen').classList.remove('hidden');var m=document.getElementById('loginMsg');if(m)m.textContent='Cria sua conta ou entra para jogar e aparecer no ranking.';}}
+['playBtn','continueBtn','selectPlayBtn','levelPlayBtn','againBtn','rankPlayBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',gate,true);});})();
 </script></body></html>
