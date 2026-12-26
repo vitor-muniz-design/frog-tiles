@@ -45,17 +45,6 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 #pauseScreen h1{font-size:44px}
 .pauseStats{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.08));border:1px solid rgba(255,235,170,.55);border-radius:22px;padding:16px 20px;margin:14px 0 18px;min-width:min(86vw,340px);box-shadow:0 16px 34px rgba(0,16,12,.38),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(8px);line-height:1.65;font-size:16px}
 #saveBadge{position:absolute;top:calc(66px + env(safe-area-inset-top));left:12px;z-index:7;background:rgba(6,52,42,.58);border:1px solid rgba(255,235,170,.45);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;color:#eafff3;backdrop-filter:blur(6px);pointer-events:none;opacity:.92}
-#rankingScreen{justify-content:flex-start;background:linear-gradient(180deg,rgba(3,26,22,.86),rgba(3,26,22,.96));padding-top:calc(18px + env(safe-area-inset-top))}
-#rankingScreen h2{font-size:26px;font-weight:900;text-align:center}
-#rankStats{text-align:center;margin:8px 0 12px;font-weight:800;color:#ffe873;line-height:1.5}
-#rankList{display:flex;flex-direction:column;gap:8px;width:100%;overflow-y:auto;min-height:120px}
-.rankRow{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);border-radius:16px;padding:10px 12px}
-.rankRow .pos{font-size:20px;font-weight:900;color:#ffd94d;min-width:34px;text-align:center}
-.rankRow .who{font-weight:900}.rankRow .meta{font-size:12px;opacity:.85}
-.rankRow .pts{margin-left:auto;font-weight:900;color:#ffe873;white-space:nowrap}
-.rankEmpty{text-align:center;opacity:.9;padding:24px 10px;line-height:1.5}
-#playerName{width:min(86vw,320px);font:inherit;font-size:16px;font-weight:800;text-align:center;color:#123;background:rgba(255,255,255,.92);border:2px solid rgba(255,217,77,.7);border-radius:999px;padding:10px 16px;outline:none}
-#dbStatus{text-align:center;font-size:12px;opacity:.85;margin-top:8px}
 .skinTools{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:10px}
 #skinSearch{width:100%;font:inherit;font-size:16px;font-weight:700;color:#123;background:rgba(255,255,255,.94);border:2px solid rgba(255,217,77,.65);border-radius:999px;padding:10px 16px;outline:none}
 .skinFilters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
@@ -83,7 +72,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div class="pill"><small>Pontos</small><span id="score">0</span></div>
 <div class="pill"><small>Penilongos</small><span id="flies">0</span></div>
 <div class="pill"><small>Recorde</small><span id="best">0</span></div>
-<div class="pill"><small>Ritmo</small><span id="bpm">96</span> bpm</div>
+<div class="pill"><small>Ritmo</small><span id="bpm">112</span> bpm</div>
 </div>
 <div id="saveBadge">Salvamento automático ativo</div>
 <button id="pauseBtn" class="hidden" aria-label="Pausar">❚❚</button>
@@ -96,7 +85,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <h1>Frog <span class="gold">Tiles</span></h1>
 <p class="sub">Quique no ritmo, pegue penilongos e fuja da cobra.</p>
 <div class="menuSpacer" aria-hidden="true"></div>
-<div class="row"><button class="btn" id="playBtn">▶ Jogar</button><button class="btn ghost" id="menuCharBtn">Personagem</button><button class="btn ghost" id="menuLevelBtn">Níveis</button><button class="btn ghost" id="menuRankBtn">Ranking</button>
+<div class="row"><button class="btn" id="playBtn">▶ Jogar</button><button class="btn ghost" id="menuCharBtn">Personagem</button><button class="btn ghost" id="menuLevelBtn">Níveis</button>
 <button class="btn ghost hidden" id="continueBtn">Continuar partida</button></div>
 <div class="menuSpacerRecord" aria-hidden="true"></div>
 <p class="sub" id="bestLine" style="margin:12px 0 0;font-size:13px;color:#eafff3;text-shadow:0 1px 4px rgba(0,0,0,.65)"></p>
@@ -116,16 +105,6 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div class="row" style="margin-top:12px"><button class="btn" id="levelPlayBtn">▶ Jogar</button>
 <button class="btn ghost" id="levelBackBtn">Voltar</button></div>
 </div>
-<div id="rankingScreen" class="screen hidden">
-<h2>🏆 Ranking</h2>
-<div id="rankStats"></div>
-<input id="playerName" maxlength="24" placeholder="Seu nome no ranking" autocomplete="off">
-<p class="sub" style="margin:8px 0 12px;font-size:12.5px">Nome usado nas próximas partidas salvas.</p>
-<div id="rankList"></div>
-<div id="dbStatus"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="rankPlayBtn">▶ Jogar</button>
-<button class="btn ghost" id="rankBackBtn">Voltar</button></div>
-</div>
 <div id="pauseScreen" class="screen hidden">
 <h1>Pausado</h1>
 <div class="pauseStats" id="pauseStats"></div>
@@ -137,7 +116,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div id="overScreen" class="screen hidden">
 <h1 id="overTitle">Splash!</h1><p class="sub" id="overText"></p>
 <div class="row"><button class="btn" id="againBtn">↻ De novo</button>
-<button class="btn ghost" id="overCharsBtn">Personagem</button><button class="btn ghost" id="overRankBtn">Ranking</button></div>
+<button class="btn ghost" id="overCharsBtn">Personagem</button></div>
 </div>
 </div></div>
 <script>
@@ -205,12 +184,12 @@ GENERATED_SKINS.push({id:'skin-'+(71+i),nome:t[0],custo:skinPrice(56+i),
 corpo:p[1],barriga:p[2],mancha:p[3],acessorio:t[1],padrao:t[2],detalhe:p[3],tema:'Temas'});}
 CHARS.push(...GENERATED_SKINS);
 const LEVELS=[
-{id:'lago-calmo',nome:'1 · Lago Calmo',ico:'🌿',bpm:96,cenario:'Dia verde e dourado',musica:'Melodia calma do lago',meta:35,cycle:0.02,root:1,mel:0},
-{id:'vitoria-dourada',nome:'2 · Vitória Dourada',ico:'🌼',bpm:106,cenario:'Manhã dourada',musica:'Ritmo alegre de flores',meta:45,cycle:0.16,root:1.122,mel:1},
-{id:'musgo-verde',nome:'3 · Musgo Verde',ico:'🍃',bpm:114,cenario:'Floresta e musgo',musica:'Batida saltitante',meta:55,cycle:0.28,root:0.891,mel:2},
-{id:'entardecer',nome:'4 · Entardecer Rosa',ico:'🌅',bpm:122,cenario:'Pôr do sol rosa',musica:'Groove do entardecer',meta:65,cycle:0.45,root:1.26,mel:3},
-{id:'noite-vagalume',nome:'5 · Noite Vaga-lume',ico:'✨',bpm:132,cenario:'Noite com vaga-lumes',musica:'Batida noturna brilhante',meta:75,cycle:0.66,root:0.794,mel:4},
-{id:'lua-cheia',nome:'6 · Lua Cheia',ico:'🌕',bpm:142,cenario:'Lua cheia e estrelas',musica:'Final rápido da lua',meta:90,cycle:0.78,root:1.335,mel:5}];
+{id:'lago-calmo',nome:'1 · Lago Calmo',ico:'🌿',bpm:112,cenario:'Dia verde e dourado',musica:'Valsa do lago (3/4)',estilo:'valsa',meta:35,cycle:0.02,root:1,mel:0},
+{id:'vitoria-dourada',nome:'2 · Vitória Dourada',ico:'🌼',bpm:124,cenario:'Manhã dourada',musica:'Pagode das flores',estilo:'pagode',meta:45,cycle:0.16,root:1.122,mel:1},
+{id:'musgo-verde',nome:'3 · Musgo Verde',ico:'🍃',bpm:136,cenario:'Floresta e musgo',musica:'Samba do musgo',estilo:'samba',meta:55,cycle:0.28,root:0.891,mel:2},
+{id:'entardecer',nome:'4 · Entardecer Rosa',ico:'🌅',bpm:148,cenario:'Pôr do sol rosa',musica:'Forró do entardecer',estilo:'forro',meta:65,cycle:0.45,root:1.26,mel:3},
+{id:'noite-vagalume',nome:'5 · Noite Vaga-lume',ico:'✨',bpm:160,cenario:'Noite com vaga-lumes',musica:'Funk leve dos vaga-lumes',estilo:'funk',meta:75,cycle:0.66,root:0.794,mel:4},
+{id:'lua-cheia',nome:'6 · Lua Cheia',ico:'🌕',bpm:176,cenario:'Lua cheia e estrelas',musica:'Eletrônica da lua cheia',estilo:'eletronica',meta:90,cycle:0.78,root:1.335,mel:5}];
 const curLevel=()=>LEVELS.find(l=>l.id===store.level)||LEVELS[0];
 /* ===== Banco de dados do Frog Tiles =====
    Principal: IndexedDB 'frog-tiles-db' (profile + matches + outbox).
@@ -309,7 +288,7 @@ get player(){return profile.player},set player(v){profile.player=(v||'Jogador').
 get snapshot(){return profile.snapshot},set snapshot(v){profile.snapshot=v;persistProfile()}};
 const curChar=()=>CHARS.find(c=>c.id===store.sel)||CHARS[0];
 
-const S={mode:'menu',paused:false,score:0,flies:0,hearts:3,bpm:96,tiles:[],row:0,phase:0,playerX:0,targetX:0,
+const S={mode:'menu',paused:false,score:0,flies:0,hearts:3,bpm:112,tiles:[],row:0,phase:0,playerX:0,targetX:0,
 bounce:0,bounceAmp:1,time:0,shake:0,combo:0,perfect:0,sound:true,particles:[],ripples:[]};
 const LANES=1.9,rand=(a,b)=>a+Math.random()*(b-a);
 function makeTiles(){S.tiles=[];let x=0;
@@ -371,10 +350,10 @@ document.getElementById('overText').innerHTML=
 `Pontos: <b>${S.score}</b> · Penilongos: <b>${S.flies}</b> · Recorde: <b>${store.best}</b><br>Banco: <b>${store.bank}</b> penilongos — desbloqueie novos sapos em Personagem.<br><small>Placar salvo automaticamente ✓</small>`;
 show('overScreen');}
 let currentScreen='menuScreen';
-function show(id){currentScreen=id;['menuScreen','selectScreen','levelsScreen','pauseScreen','overScreen','rankingScreen'].forEach(s=>
+function show(id){currentScreen=id;['menuScreen','selectScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
 document.getElementById(s).classList.toggle('hidden',s!==id));
 if(id==='menuScreen')refreshMenu();
-if(id==='selectScreen')renderChars();if(id==='levelsScreen')renderLevels();if(id==='rankingScreen')renderRanking();}
+if(id==='selectScreen')renderChars();if(id==='levelsScreen')renderLevels();}
 function updateHUD(){score.textContent=S.score;flies.textContent=S.flies;
 document.getElementById('best').textContent=store.best;bpm.textContent=Math.round(S.bpm);
 if(S.mode==='playing')saveProgress();}
@@ -400,15 +379,15 @@ const f=this.ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;
 const gn=this.ctx.createGain();gn.gain.setValueAtTime(g,t);
 gn.gain.exponentialRampToValueAtTime(0.001,t+d);
 src.connect(f).connect(gn).connect(this.ctx.destination);src.start(t);},
-play(step,t){const bar=Math.floor(step/8)%4,s=step%8;
-if(s%2===0){const o=this.ctx.createOscillator(),g=this.ctx.createGain();
-o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+0.13);
-g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);
-o.connect(g).connect(this.ctx.destination);o.start(t);o.stop(t+0.18);}
-if(s%2===1)this.noise(t,0.05,0.10,6000);
-if(s===4)this.noise(t,0.11,0.16,1800);
-if(s===0||s===3||s===6)this.tone([110,87.31,98,130.81][bar]*curLevel().root,t,0.22,'triangle',0.20);
-const scale=[440,523.25,587.33,659.25,783.99,880].map(f=>f*curLevel().root),
+kick(t,g=0.5,f0=150){const o=this.ctx.createOscillator(),gn=this.ctx.createGain();
+o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(48,t+0.13);
+gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(0.001,t+0.16);
+o.connect(gn).connect(this.ctx.destination);o.start(t);o.stop(t+0.18);},
+chord(fs,t,d,type='triangle',g=0.07){fs.forEach(f=>this.tone(f,t,d,type,g));},
+play(step,t){const lv=curLevel(),estilo=lv.estilo||'valsa',perBar=estilo==='valsa'?6:8,
+bar=Math.floor(step/perBar)%4,s=step%perBar,root=lv.root,
+bass=[110,87.31,98,130.81][bar]*root,
+scale=[440,523.25,587.33,659.25,783.99,880].map(f=>f*root),
 MELS=[
 [0,-1,2,-1,4,-1,2,1,0,-1,2,-1,5,-1,4,2,3,-1,2,-1,1,-1,2,-1,0,-1,1,2,4,-1,-1,-1],
 [4,4,-1,2,4,-1,5,4,2,-1,1,2,4,-1,-1,-1,4,4,-1,2,5,-1,4,2,1,2,-1,0,-1,-1,2,-1],
@@ -416,8 +395,41 @@ MELS=[
 [5,-1,4,-1,2,4,-1,1,2,-1,0,-1,1,2,-1,-1,5,-1,4,5,4,2,-1,1,2,4,-1,2,1,-1,0,-1],
 [4,-1,-1,5,-1,4,-1,2,-1,1,-1,2,4,-1,-1,-1,5,-1,-1,4,2,-1,1,-1,0,-1,2,-1,4,-1,-1,-1],
 [0,4,5,4,2,4,5,5,4,2,1,2,4,5,4,-1,5,5,4,2,4,1,2,4,5,4,2,1,0,-1,4,-1]],
-mel=MELS[curLevel().mel%MELS.length],n=mel[step%32];
-if(n>=0)this.tone(scale[n],t,0.20,curLevel().mel%2?'triangle':'sine',0.13);},
+mel=MELS[lv.mel%MELS.length],n=mel[step%32];
+if(estilo==='valsa'){ // 3/4: baixo forte no 1, acordes leves no 2 e 3
+ if(s===0){this.kick(t,0.34,120);this.tone(bass,t,0.34,'triangle',0.22);}
+ if(s===2||s===4)this.chord([scale[0]/2,scale[2]/2,scale[4]/2],t,0.24,'triangle',0.075);
+ if(s===1||s===3||s===5)this.noise(t,0.035,0.035,7000);
+}else if(estilo==='pagode'){ // surdo, tamborim sincopado e cavaquinho
+ if(s===0||s===3||s===6)this.kick(t,0.46,135);
+ if([1,2,4,5,7].includes(s))this.noise(t,0.04,0.09,8000);
+ if(s===4)this.noise(t,0.09,0.13,2200);
+ if([0,2,3,5,6].includes(s))this.chord([scale[2],scale[4]],t,0.09,'square',0.035);
+ if(s===0||s===6)this.tone(bass,t,0.2,'triangle',0.18);
+}else if(estilo==='samba'){ // surdo de marcação, caixa e agogô
+ if(s===0)this.kick(t,0.5,125); if(s===4)this.kick(t,0.38,105);
+ if(s%2===1)this.noise(t,0.07,0.11,3200);
+ if([2,5,7].includes(s))this.tone(s===5?1568:1318,t,0.09,'square',0.045);
+ if(s===0||s===3||s===6)this.tone(bass*(s===3?1.5:1),t,0.18,'triangle',0.17);
+}else if(estilo==='forro'){ // zabumba, triângulo e sanfona
+ if(s===0||s===3||s===6)this.kick(t,0.5,140);
+ if(s===4)this.noise(t,0.08,0.14,1600);
+ this.noise(t,0.03,s%2?0.11:0.06,9500);
+ if(s===0||s===4)this.tone(bass,t,0.22,'triangle',0.19);
+}else if(estilo==='funk'){ // funk leve: bumbo sincopado, palma e baixo
+ if([0,3,6].includes(s))this.kick(t,0.52,160);
+ if(s===4){this.noise(t,0.12,0.18,1800);this.noise(t+0.02,0.1,0.1,2400);}
+ if(s%2===1)this.noise(t,0.04,0.07,7500);
+ if([0,2,3,6].includes(s))this.tone(bass/2*(s===3?1.5:1),t,0.2,'sine',0.28);
+}else{ // eletrônica: four-on-the-floor, chimbal aberto e arpejo
+ if(s%2===0)this.kick(t,0.55,165);
+ if(s%2===1)this.noise(t,0.09,0.11,8500);
+ if(s===4)this.noise(t,0.12,0.15,2000);
+ if(s===0)this.tone(bass/2,t,0.3,'sawtooth',0.12);
+}
+if(n>=0)this.tone(scale[n],t,estilo==='forro'?0.24:0.19,
+ estilo==='eletronica'?'sawtooth':estilo==='forro'?'square':lv.mel%2?'triangle':'sine',
+ estilo==='eletronica'?0.07:estilo==='forro'?0.055:0.12);},
 blip(f){if(!S.sound)return;this.ensure();if(this.ctx)this.tone(f,this.ctx.currentTime,0.16,'sine',0.16);}};
 
 let dragging=false,lastPX=0;const stage=document.getElementById('stage');
@@ -452,7 +464,7 @@ if(t.fly&&!t.fly.got&&Math.abs(S.playerX-(t.x+t.fly.dx))<0.75){
 t.fly.got=true;S.flies++;S.score+=30;flashMsg('Penilongo! +30');audio.blip(1174);
 burst(t.x+t.fly.dx,'#ffe873',12);}
 burst(S.playerX,'#ffffff',perfect?14:6);
-S.bpm=Math.min(curLevel().bpm+14,curLevel().bpm+S.row*0.35);
+S.bpm=Math.min(curLevel().bpm+20,curLevel().bpm+S.row*0.5);
 const li=LEVELS.indexOf(curLevel());
 if(!S.levelDone&&S.row>=curLevel().meta){S.levelDone=true;
 if(li+2>store.unlocked&&li+1<LEVELS.length){store.unlocked=li+2;
@@ -997,38 +1009,7 @@ grid.appendChild(card);}}
 document.getElementById('skinSearch').addEventListener('input',e=>{
 skinQuery=e.target.value;renderChars();});
 
-/* ===== Ranking local (IndexedDB) + global opcional (backend) ===== */
-const fmtDate=ts=>new Date(ts).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
-async function renderRanking(){
-const nameEl=document.getElementById('playerName');
-if(document.activeElement!==nameEl)nameEl.value=store.player;
-const total=matchesCache.length,
-pts=matchesCache.reduce((a,m)=>a+(m.score||0),0),
-flies=matchesCache.reduce((a,m)=>a+(m.flies||0),0),
-bestRow=matchesCache.reduce((a,m)=>Math.max(a,m.row||0),0);
-document.getElementById('rankStats').innerHTML=
-`Recorde: ${store.best} pts · Banco: ${store.bank} penilongos<br>`+
-`<span style="color:#eafff3;font-size:13px">${total} partidas · ${pts} pontos no total · ${flies} penilongos comidos · melhor bloco ${bestRow}</span>`;
-let list=[...matchesCache].sort((a,b)=>b.score-a.score||b.flies-a.flies).slice(0,10),global=false;
-const base=apiUrl();
-if(base){try{const r=await fetch(base+'/api/ranking?limit=10');
-if(r.ok){const d=await r.json();if(Array.isArray(d.ranking)&&d.ranking.length){list=d.ranking;global=true;}}}catch(e){}}
-const box=document.getElementById('rankList');box.innerHTML='';
-if(!list.length){box.innerHTML='<div class="rankEmpty">Nenhuma partida salva ainda.<br>Jogue uma vez e seu placar entra aqui automaticamente.</div>';}
-list.forEach((m,i)=>{const lv=LEVELS.find(l=>l.id===m.level),ch=CHARS.find(c=>c.id===m.skin);
-const row=document.createElement('div');row.className='rankRow';
-row.innerHTML=`<span class="pos">${['🥇','🥈','🥉'][i]||(i+1)}</span>`+
-`<span><span class="who"></span><br><span class="meta">${m.flies||0} penilongos · bloco ${m.row||0}`+
-`${lv?' · '+lv.nome.replace(/^\d+ · /,''):''}${ch?' · '+ch.nome:''}`+
-`${m.finishedAt?' · '+fmtDate(m.finishedAt):''}</span></span>`+
-`<span class="pts">${m.score} pts</span>`;
-row.querySelector('.who').textContent=m.player||'Jogador';box.appendChild(row);});
-document.getElementById('dbStatus').textContent=
-(global?'Ranking global (backend conectado) · ':'Ranking deste aparelho · ')+
-(dbState.available?'Banco local: IndexedDB ✓':'Banco local: localStorage (fallback)')+
-(matchesCache.some(m=>!m.synced)&&base?' · partidas aguardando sincronizar':'');}
-document.getElementById('playerName').addEventListener('change',e=>{
-store.player=e.target.value.trim()||'Jogador';e.target.value=store.player;saveProgress();});
+/* Pontuações e penilongos continuam salvos no banco (IndexedDB/localStorage), sem tela de ranking. */
 
 function renderLevels(){const grid=document.getElementById('levelGrid');grid.innerHTML='';
 LEVELS.forEach((lv,i)=>{const open=i<store.unlocked;
@@ -1044,10 +1025,6 @@ menuCharBtn.onclick=()=>show('selectScreen');
 overCharsBtn.onclick=()=>show('selectScreen');
 backBtn.onclick=()=>show('menuScreen');
 menuLevelBtn.onclick=()=>show('levelsScreen');
-menuRankBtn.onclick=()=>show('rankingScreen');
-overRankBtn.onclick=()=>show('rankingScreen');
-rankBackBtn.onclick=()=>show('menuScreen');
-rankPlayBtn.onclick=()=>startGame();
 levelBackBtn.onclick=()=>show('menuScreen');
 levelPlayBtn.onclick=()=>startGame();
 pauseBtn.onclick=()=>togglePause();resumeBtn.onclick=()=>togglePause(false);
@@ -1096,5 +1073,5 @@ let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
 step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,renderRanking,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,renderLevels,show,refreshMenu};
+window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,renderLevels,show,refreshMenu};
 </script></body></html>

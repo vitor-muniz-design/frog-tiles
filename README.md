@@ -4,7 +4,7 @@
 
 ## Tela de abertura
 
-Layout próprio, diferente do jogo: exatamente a imagem do lago verde e dourado com vitórias-régias amarelas enviada como referência, embutida otimizada em base64 no próprio HTML (sem arquivo externo), cobrindo a tela inicial. Sem as três colunas/cards: ficam só título, chamada curta e botões por cima da imagem — **Jogar**, **Personagem**, **Níveis**, **Ranking** e, quando há partida salva, **Continuar partida** com os pontos guardados — mais a linha de recorde/banco. Os blocos jogáveis de vitória-régia continuam normalmente dentro da partida.
+Layout próprio, diferente do jogo: exatamente a imagem do lago verde e dourado com vitórias-régias amarelas enviada como referência, embutida otimizada em base64 no próprio HTML (sem arquivo externo), cobrindo a tela inicial. Sem as três colunas/cards: ficam só título, chamada curta e botões por cima da imagem — **Jogar**, **Personagem**, **Níveis** e, quando há partida salva, **Continuar partida** com os pontos guardados — mais a linha de recorde/banco. Os blocos jogáveis de vitória-régia continuam normalmente dentro da partida.
 
 ## Como jogar
 
@@ -24,12 +24,12 @@ Seis níveis com música, velocidade e cenário próprios. Cumprir a meta de blo
 
 | Nível | Cenário | Música | Velocidade | Meta |
 |---|---|---|---|---|
-| 1 · Lago Calmo | Dia verde e dourado | Melodia calma do lago | 96 bpm | 35 blocos |
-| 2 · Vitória Dourada | Manhã dourada | Ritmo alegre de flores | 106 bpm | 45 blocos |
-| 3 · Musgo Verde | Floresta e musgo | Batida saltitante | 114 bpm | 55 blocos |
-| 4 · Entardecer Rosa | Pôr do sol rosa | Groove do entardecer | 122 bpm | 65 blocos |
-| 5 · Noite Vaga-lume | Noite com vaga-lumes | Batida noturna brilhante | 132 bpm | 75 blocos |
-| 6 · Lua Cheia | Lua cheia e estrelas | Final rápido da lua | 142 bpm | 90 blocos |
+| 1 · Lago Calmo | Dia verde e dourado | Valsa do lago (3/4) | 112 bpm | 35 blocos |
+| 2 · Vitória Dourada | Manhã dourada | Pagode das flores | 124 bpm | 45 blocos |
+| 3 · Musgo Verde | Floresta e musgo | Samba do musgo | 136 bpm | 55 blocos |
+| 4 · Entardecer Rosa | Pôr do sol rosa | Forró do entardecer | 148 bpm | 65 blocos |
+| 5 · Noite Vaga-lume | Noite com vaga-lumes | Funk leve dos vaga-lumes | 160 bpm | 75 blocos |
+| 6 · Lua Cheia | Lua cheia e estrelas | Eletrônica da lua cheia | 176 bpm | 90 blocos |
 
 Dentro de cada nível a velocidade ainda sobe aos poucos e o cenário atravessa dia, entardecer, noite e amanhecer.
 
@@ -55,19 +55,19 @@ Na tela **Personagem**, **100 skins** de sapo desenhadas em canvas, em grade rol
 
 Além delas, **86 skins geradas** por combinação de 12 paletas de cor, padrões (bolinhas, listras, estrelas, corações), 10 acessórios (laço, coroa, óculos de sol, boné, flor, estrela, cachecol, gravata borboleta, fones e máscara) e 30 temas (Pirata, Astronauta, Princesa, DJ do Lago, Unicórnio, Galáxia, Sereia, Ninja e mais), com preços progressivos de **315 a 1.735 penilongos**. IDs estáveis (`skin-15` a `skin-100`) para o progresso salvo nunca quebrar.
 
-## Banco de dados e ranking
+## Banco de dados
 
 - **IndexedDB** (`frog-tiles-db`): perfil (banco de penilongos, skins desbloqueadas/selecionada, recorde, nível, níveis abertos, nome do jogador e partida em andamento), histórico de **partidas** (pontos, penilongos, bloco, perfeitos, combo, nível, skin, ritmo, motivo e data) e fila de sincronização.
 - **Fallback**: tudo é espelhado em `localStorage` (chaves antigas `sapo_*` preservadas e migradas sem perda); se o IndexedDB estiver indisponível, o jogo continua salvando normalmente.
-- **Tela Ranking**: top 10 partidas do aparelho, totais (partidas, pontos, penilongos, melhor bloco), recorde, banco e campo para o nome do jogador.
-- **Backend opcional** em [`backend/`](backend/README.md): API de ranking global em Python (SQLite local ou PostgreSQL em produção, com Dockerfile e guia de deploy). Sem backend, nada muda: o ranking é local e nenhuma conta é necessária.
+- **Sem tela de ranking**: pontuações, penilongos, recorde e banco continuam salvos automaticamente no aparelho.
+- **Backend opcional** em [`backend/`](backend/README.md): API de ranking global em Python (SQLite local ou PostgreSQL em produção, com Dockerfile e guia de deploy). Sem backend, nada muda: as pontuações ficam salvas no aparelho e nenhuma conta é necessária.
 
 Banco de penilongos, skins, nível selecionado, níveis desbloqueados, recorde, partidas e a partida em andamento ficam salvos automaticamente no navegador.
 
 ## Música
 
-Cada nível tem melodia e tom próprios, gerados com WebAudio: bumbo no quique, chimbal, caixa, baixo e melodia. Botão ♪ liga e desliga.
+Cada nível tem um estilo de batida próprio, gerado com WebAudio e sincronizado com o quique: valsa 3/4, pagode, samba, forró, funk leve e eletrônica. A velocidade sobe de 112 a 176 bpm entre os níveis e ainda acelera durante a partida.
 
 ## English summary
 
-**Frog Tiles** is a rhythm game in the Tiles Hop style: a cute frog bounces forward across lily pads and moss blocks on a lake, seen from behind in pseudo-3D, with a high-resolution canvas, gradients, shadows and water sparkle, with no shadow or reflection under the frog. The opening screen uses exactly the reference lake image (green/gold water, yellow lily pads), embedded optimized as base64 in the HTML, with no three-column cards — just the title and Play/Character/Levels buttons over the image; playable lily-pad tiles remain in the game itself. A pause button (or P/Esc) freezes gameplay and music and shows the current score, crane flies eaten and record; progress (score, flies, record, bank, level, skin, current tile and hearts) auto-saves to IndexedDB (mirrored to localStorage) on every tile, on pause and on leaving, and an unfinished run can be continued from the home screen. Drag sideways to line up the next tile, collect crane flies and avoid the snake pad. Six levels each have their own WebAudio song, tempo and day/night scenery, unlocked progressively; 100 frog skins (14 originals plus 86 generated from color palettes, patterns, accessories and themes, with search and filters) unlock with banked crane flies. Scores, matches, bank, skins and levels persist in IndexedDB with a localStorage fallback, a local top-10 ranking screen, and an optional Python/SQLite/PostgreSQL backend for a global ranking (see `backend/`).
+**Frog Tiles** is a rhythm game in the Tiles Hop style: a cute frog bounces forward across lily pads and moss blocks on a lake, seen from behind in pseudo-3D, with a high-resolution canvas, gradients, shadows and water sparkle, with no shadow or reflection under the frog. The opening screen uses exactly the reference lake image (green/gold water, yellow lily pads), embedded optimized as base64 in the HTML, with no three-column cards — just the title and Play/Character/Levels buttons over the image; playable lily-pad tiles remain in the game itself. A pause button (or P/Esc) freezes gameplay and music and shows the current score, crane flies eaten and record; progress (score, flies, record, bank, level, skin, current tile and hearts) auto-saves to IndexedDB (mirrored to localStorage) on every tile, on pause and on leaving, and an unfinished run can be continued from the home screen. Drag sideways to line up the next tile, collect crane flies and avoid the snake pad. Six levels each have their own WebAudio song, tempo and day/night scenery, unlocked progressively; 100 frog skins (14 originals plus 86 generated from color palettes, patterns, accessories and themes, with search and filters) unlock with banked crane flies. Scores, matches, bank, skins and levels persist in IndexedDB with a localStorage fallback, no ranking screen (scores and crane flies still auto-save), and an optional Python/SQLite/PostgreSQL backend (see `backend/`).
