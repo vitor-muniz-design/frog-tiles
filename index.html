@@ -25,7 +25,7 @@ const W=960,H=540,GROUND=462;
 let playing=false,paused=false,t=0,dist=0,speed=4.2,score=0,fliesEaten=0,lives=3,best=+(localStorage.sapoDivaBest||0);
 let frog,plats=[],snakes=[],flies=[],pads=[],parts=[],spawnT=0,tongue=null;
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function reset(){t=0;dist=0;speed=4.2;score=0;fliesEaten=0;lives=3;spawnT=70;tongue=null;
+function reset(){t=900;dist=0;speed=4.2;score=0;fliesEaten=0;lives=3;spawnT=70;tongue=null;
  frog={x:165,y:GROUND-46,w:52,h:46,vy:0,ground:true,jumps:0,inv:0,spin:0};
  plats=[{x:520,y:382,w:210},{x:520,y:292,w:210},{x:900,y:382,w:180}];
  snakes=[{x:760,y:GROUND}];flies=[{x:620,y:330,ph:0},{x:980,y:250,ph:2}];pads=[{x:1120,y:GROUND,sq:0}];parts=[];hud();}
