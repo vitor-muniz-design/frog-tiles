@@ -52,6 +52,18 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 .chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:7px 13px;cursor:pointer}
 .chip.sel{background:linear-gradient(180deg,#fff3a6,#ffc93d);color:#173d12;border-color:#ffd94d}
 #skinCount{text-align:center;font-size:12.5px;font-weight:800;opacity:.9}
+#customScreen{justify-content:flex-start;background:linear-gradient(180deg,rgba(3,26,22,.86),rgba(3,26,22,.96));padding-top:calc(16px + env(safe-area-inset-top));overflow-y:auto;touch-action:pan-y}
+#customScreen h2{font-size:26px;font-weight:900;text-align:center}
+.customPreview{width:min(62vw,230px);aspect-ratio:1;margin:8px auto 2px;background:radial-gradient(circle at 50% 38%,rgba(255,243,166,.34),rgba(255,255,255,.10) 58%,rgba(255,255,255,.05));border:2px solid rgba(255,217,77,.55);border-radius:28px;box-shadow:0 16px 34px rgba(0,16,12,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.customPreview canvas{width:100%;height:100%;display:block}
+#customSummary{text-align:center;font-weight:900;color:#ffe873;min-height:22px;margin:4px 0 8px}
+.customGroup{width:100%;margin:8px 0}.customGroup h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.92;margin:0 2px 7px}
+.customOptions{display:flex;gap:7px;flex-wrap:wrap}
+.customOption{border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;font-weight:850;border-radius:999px;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.customOption.sel{background:linear-gradient(180deg,#fff3a6,#ffc93d);color:#173d12;border-color:#ffd94d;box-shadow:0 0 0 3px rgba(255,217,77,.22)}
+.swatch{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:0 0 auto}
+.flagSwatch{width:30px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.85);flex:0 0 auto}
+.customActions{position:sticky;bottom:0;width:100%;padding:12px 0 2px;background:linear-gradient(180deg,rgba(3,26,22,0),rgba(3,26,22,.96) 34%)}
 .card .tema{font-size:10.5px;font-weight:800;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
 #levelsScreen{justify-content:flex-start;background:linear-gradient(180deg,rgba(3,26,22,.86),rgba(3,26,22,.95));padding-top:calc(18px + env(safe-area-inset-top))}
 #levelsScreen h2{font-size:26px;font-weight:900;text-align:center}
@@ -96,8 +108,20 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div class="skinTools"><input id="skinSearch" type="search" placeholder="Buscar skin pelo nome ou tema…" autocomplete="off">
 <div class="skinFilters" id="skinFilters"></div><div id="skinCount"></div></div>
 <div id="charGrid"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="selectPlayBtn">▶ Jogar</button>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="customizeBtn">✨ Personalizar</button><button class="btn" id="selectPlayBtn">▶ Jogar</button>
 <button class="btn ghost" id="backBtn">Voltar</button></div>
+</div>
+<div id="customScreen" class="screen hidden">
+<h2>Personalizar sapo</h2>
+<div class="customPreview"><canvas id="customCanvas" width="460" height="460" aria-label="Prévia do sapo personalizado"></canvas></div>
+<div id="customSummary"></div>
+<div class="customGroup"><h3>1 · Tema / base</h3><div class="customOptions" id="customThemes"></div></div>
+<div class="customGroup"><h3>2 · Cor</h3><div class="customOptions" id="customColors"></div></div>
+<div class="customGroup"><h3>3 · Bandeira / causa</h3><div class="customOptions" id="customFlags"></div></div>
+<p class="sub" style="font-size:13px;margin:8px 4px 0">A combinação salva automaticamente. A bandeira entra no corpo e o tema fica por cima.</p>
+<div class="customActions"><div class="row"><button class="btn" id="customUseBtn">Usar este sapo</button>
+<button class="btn ghost" id="customPlayBtn">▶ Jogar</button>
+<button class="btn ghost" id="customBackBtn">Voltar</button></div></div>
 </div>
 <div id="levelsScreen" class="screen hidden">
 <h2>Escolha o nível</h2><p class="sub" style="margin:6px 0 14px">Cada nível tem música, velocidade e cenário próprios.<br>Avance os blocos para desbloquear o próximo.</p>
@@ -202,6 +226,30 @@ const PRIDE_SKINS=[
 {id:'orgulho-polissexual',nome:'Sapo Polissexual',custo:190,corpo:'#f61cb9',barriga:'#ffffff',mancha:'#1c92f6',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#f61cb9','#07d569','#1c92f6']},
 {id:'orgulho-omnissexual',nome:'Sapo Omnissexual',custo:200,corpo:'#fe9ace',barriga:'#ffffff',mancha:'#200044',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#fe9ace','#ff53bf','#200044','#675fff','#8ea6ff']}];
 CHARS.push(...PRIDE_SKINS);
+/* Personalização: tema/base, cor e bandeira são escolhas separadas. */
+const CUSTOM_THEMES=[['','Sem tema'],['bruxa','Bruxa'],['mago','Mago'],['viajante','Viajante'],['moletom','Moletom'],['cogumelo','Cogumelo'],['abelha','Abelha'],['abobora','Abóbora'],['diabinho','Diabinho'],['fantasma','Fantasma'],['mumia','Múmia'],['berinjela','Berinjela'],['torrada','Torrada'],['pijama','Pijama'],['jardineira','Jardineira'],['laco','Laço'],['coroa','Coroa'],['oculos','Óculos'],['bone','Boné'],['flor','Flor'],['estrela','Estrela'],['cachecol','Cachecol'],['gravata','Gravata'],['fones','Fones'],['mascara','Máscara']];
+const CUSTOM_COLORS=[['Verde Clássico','#a9e35f','#d8f07e','#6fbf3f'],...SKIN_PALETTES];
+const CUSTOM_FLAGS=[['','Sem bandeira',null,null],...PRIDE_SKINS.map(ch=>[ch.id.replace('orgulho-',''),ch.nome.replace('Sapo ',''),ch.bandeira,ch.simbolo||null]),
+/* Bandeiras de causas e orgulhos além LGBT, com cores reconhecíveis e nomes respeitosos. */
+['antirracista-blm','Antirracista · Black Lives Matter',['#111111'],'punho'],
+['orgulho-negro-pan-africano','Orgulho Negro Pan-Africano',['#d21034','#111111','#007a3d'],null],
+['feminista','Feminista',['#6a2a91','#ffffff','#1f9d55'],'feminista'],
+['orgulho-deficiente','Orgulho Deficiente',['#3b3b3b'],'deficiente'],
+['autismo-neurodiversidade','Autismo e Neurodiversidade',['#ffffff'],'infinito'],
+['povos-indigenas-wiphala','Povos Indígenas · Wiphala',['#ffffff'],'wiphala'],
+['palestina','Palestina',['#111111','#ffffff','#007a3d'],'palestina'],
+['ucrania','Ucrânia',['#005bbb','#ffd500'],null],
+['paz','Paz',['#e40303','#ff8c00','#ffed00','#008026','#244ee0','#732982'],'paz'],
+['meio-ambiente','Meio Ambiente',['#1f9d55','#57b8e8','#0b6e4f'],'folha']];
+const DEFAULT_CUSTOM={tema:'bruxa',cor:0,bandeira:''};
+function sanitizeCustom(v){const c={...DEFAULT_CUSTOM,...(v||{})};
+if(!CUSTOM_THEMES.some(t=>t[0]===c.tema))c.tema=DEFAULT_CUSTOM.tema;
+c.cor=Math.max(0,Math.min(CUSTOM_COLORS.length-1,Math.round(+c.cor||0)));
+if(!CUSTOM_FLAGS.some(f=>f[0]===c.bandeira))c.bandeira='';
+return c;}
+function buildCustomChar(v){const c=sanitizeCustom(v),pal=CUSTOM_COLORS[c.cor],flag=CUSTOM_FLAGS.find(f=>f[0]===c.bandeira);
+const tema=CUSTOM_THEMES.find(t=>t[0]===c.tema);
+return{id:'custom',nome:'Meu Sapo Personalizado',custo:0,corpo:pal[1],barriga:pal[2],mancha:pal[3],detalhe:pal[3],acessorio:c.tema||null,tema:'Personalizado',padrao:flag&&flag[2]?'bandeira':null,bandeira:flag?flag[2]:null,simbolo:flag?flag[3]:null,custom:{...c},resumo:[tema?tema[1]:'Sem tema',pal[0],flag&&flag[2]?flag[1]:'Sem bandeira'].join(' · ')};}
 
 const LEVELS=[
 {id:'lago-calmo',nome:'1 · Lago Calmo',ico:'🌿',bpm:112,cenario:'Dia verde e dourado',musica:'Valsa do lago (3/4)',estilo:'valsa',meta:35,cycle:0.02,root:1,mel:0},
@@ -223,7 +271,7 @@ const profile={bank:+localStorage.getItem('sapo_bank')||0,
 owned:lsGet('sapo_owned',['classico']),sel:localStorage.getItem('sapo_sel')||'classico',
 best:+localStorage.getItem('sapo_best')||0,level:localStorage.getItem('sapo_level')||'lago-calmo',
 unlocked:Math.max(1,+localStorage.getItem('sapo_levels_unlocked')||1),
-snapshot:lsGet('sapo_save_v1',null),player:localStorage.getItem('frog_player')||'Jogador',
+snapshot:lsGet('sapo_save_v1',null),player:localStorage.getItem('frog_player')||'Jogador',custom:sanitizeCustom(lsGet('frog_custom_v1',DEFAULT_CUSTOM)),
 updatedAt:0};
 let matchesCache=lsGet('frog_matches_v1',[]);
 if(!Array.isArray(matchesCache))matchesCache=[];
@@ -234,7 +282,7 @@ localStorage.setItem('sapo_bank',profile.bank);lsSet('sapo_owned',profile.owned)
 localStorage.setItem('sapo_sel',profile.sel);localStorage.setItem('sapo_best',profile.best);
 localStorage.setItem('sapo_level',profile.level);
 localStorage.setItem('sapo_levels_unlocked',profile.unlocked);
-lsSet('sapo_save_v1',profile.snapshot);localStorage.setItem('frog_player',profile.player);
+lsSet('sapo_save_v1',profile.snapshot);localStorage.setItem('frog_player',profile.player);lsSet('frog_custom_v1',sanitizeCustom(profile.custom));
 lsSet('frog_matches_v1',matchesCache.slice(-100));}catch(e){}}
 function idbOpen(){return new Promise((resolve,reject)=>{
 if(typeof indexedDB==='undefined')return reject(new Error('IndexedDB indisponível'));
@@ -270,7 +318,7 @@ profile.best=Math.max(profile.best,saved.best||0);
 profile.unlocked=Math.max(profile.unlocked,saved.unlocked||1);
 profile.owned=[...new Set([...(profile.owned||[]),...(saved.owned||[]),'classico'])];
 profile.sel=newer.sel||profile.sel;profile.level=newer.level||profile.level;
-profile.snapshot=newer.snapshot||profile.snapshot;profile.player=saved.player||profile.player;}
+profile.snapshot=newer.snapshot||profile.snapshot;profile.player=saved.player||profile.player;profile.custom=sanitizeCustom(newer.custom||saved.custom||profile.custom);}
 const dbMatches=await idbAll('matches');
 const byId=new Map(matchesCache.map(m=>[m.clientId,m]));
 for(const m of dbMatches||[])byId.set(m.clientId,m);
@@ -305,8 +353,9 @@ get best(){return profile.best},set best(v){profile.best=Math.max(profile.best,M
 get level(){return profile.level},set level(v){profile.level=v;persistProfile()},
 get unlocked(){return profile.unlocked},set unlocked(v){profile.unlocked=Math.max(1,Math.round(v));persistProfile()},
 get player(){return profile.player},set player(v){profile.player=(v||'Jogador').slice(0,24);persistProfile()},
-get snapshot(){return profile.snapshot},set snapshot(v){profile.snapshot=v;persistProfile()}};
-const curChar=()=>CHARS.find(c=>c.id===store.sel)||CHARS[0];
+get snapshot(){return profile.snapshot},set snapshot(v){profile.snapshot=v;persistProfile()},
+get custom(){return sanitizeCustom(profile.custom)},set custom(v){profile.custom=sanitizeCustom(v);persistProfile()}};
+const curChar=()=>store.sel==='custom'?buildCustomChar(store.custom):(CHARS.find(c=>c.id===store.sel)||CHARS[0]);
 
 const S={mode:'menu',paused:false,score:0,flies:0,hearts:3,bpm:112,tiles:[],row:0,phase:0,playerX:0,targetX:0,
 bounce:0,bounceAmp:1,time:0,shake:0,combo:0,perfect:0,sound:true,particles:[],ripples:[]};
@@ -322,7 +371,7 @@ return s&&!s.finished&&(s.score>0||s.flies>0||s.row>0)?s:null;}
 function saveProgress(final){const prev=store.snapshot||{},inRun=S.mode==='playing'||final;
 if(inRun&&S.score>store.best)store.best=S.score;
 store.snapshot={score:inRun?S.score:(prev.score||0),flies:inRun?S.flies:(prev.flies||0),
-best:store.best,bank:store.bank,level:store.level,skin:store.sel,owned:store.owned,
+best:store.best,bank:store.bank,level:store.level,skin:store.sel,custom:store.custom,owned:store.owned,
 unlocked:store.unlocked,row:inRun?S.row:(prev.row||0),hearts:inRun?S.hearts:(prev.hearts||3),
 bpm:inRun?S.bpm:(prev.bpm||curLevel().bpm),combo:inRun?S.combo:(prev.combo||0),
 perfect:inRun?S.perfect:(prev.perfect||0),finished:final?true:(S.mode==='playing'?false:(prev.finished??true)),
@@ -340,7 +389,8 @@ set('bestLine',run?`Partida salva: ${run.score} pontos · ${run.flies} penilongo
 :(snap?`Último placar: ${snap.score||0} pontos · ${snap.flies||0} penilongos · Recorde ${store.best}`
 :`Recorde: ${store.best} · Banco: ${store.bank} penilongos`));}
 function startGame(restore){if(restore){if(restore.level)store.level=restore.level;
-if(restore.skin&&store.owned.includes(restore.skin))store.sel=restore.skin;}
+if(restore.custom)store.custom=restore.custom;
+if(restore.skin&&(restore.skin==='custom'||store.owned.includes(restore.skin)))store.sel=restore.skin;}
 makeTiles();Object.assign(S,{mode:'playing',paused:false,
 score:restore?restore.score||0:0,flies:restore?restore.flies||0:0,
 hearts:restore?Math.max(1,restore.hearts||3):3,
@@ -370,10 +420,10 @@ document.getElementById('overText').innerHTML=
 `Pontos: <b>${S.score}</b> · Penilongos: <b>${S.flies}</b> · Recorde: <b>${store.best}</b><br>Banco: <b>${store.bank}</b> penilongos — desbloqueie novos sapos em Personagem.<br><small>Placar salvo automaticamente ✓</small>`;
 show('overScreen');}
 let currentScreen='menuScreen';
-function show(id){currentScreen=id;['menuScreen','selectScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
+function show(id){currentScreen=id;['menuScreen','selectScreen','customScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
 document.getElementById(s).classList.toggle('hidden',s!==id));
 if(id==='menuScreen')refreshMenu();
-if(id==='selectScreen')renderChars();if(id==='levelsScreen')renderLevels();}
+if(id==='selectScreen')renderChars();if(id==='customScreen')renderCustom();if(id==='levelsScreen')renderLevels();}
 function updateHUD(){score.textContent=S.score;flies.textContent=S.flies;
 document.getElementById('best').textContent=store.best;bpm.textContent=Math.round(S.bpm);
 if(S.mode==='playing')saveProgress();}
@@ -720,6 +770,9 @@ function drawBehind(c2,w,h,acc){
 if(acc==='viajante'){c2.fillStyle='#ff5f8f';c2.strokeStyle='#c23a5e';c2.lineWidth=w*0.026;
 c2.beginPath();c2.ellipse(-w*0.52,-h*0.42,w*0.30,h*0.40,0.25,0,7);c2.fill();c2.stroke();
 c2.fillStyle='#ff8fb0';c2.beginPath();c2.ellipse(-w*0.56,-h*0.55,w*0.18,h*0.20,0.3,0,7);c2.fill();}
+else if(acc==='bruxa'){c2.fillStyle='#4b256f';c2.strokeStyle='#2c1545';c2.lineWidth=w*0.024;
+c2.beginPath();c2.moveTo(-w*0.42,-h*0.55);c2.quadraticCurveTo(-w*0.62,-h*0.02,-w*0.40,h*0.04);
+c2.lineTo(w*0.40,h*0.04);c2.quadraticCurveTo(w*0.62,-h*0.02,w*0.42,-h*0.55);c2.closePath();c2.fill();c2.stroke();}
 else if(acc==='mago'){c2.fillStyle='#2e6f6a';c2.strokeStyle='#17453f';c2.lineWidth=w*0.024;
 c2.beginPath();c2.moveTo(-w*0.42,-h*0.55);c2.quadraticCurveTo(-w*0.58,-h*0.05,-w*0.40,h*0.03);
 c2.lineTo(w*0.40,h*0.03);c2.quadraticCurveTo(w*0.58,-h*0.05,w*0.42,-h*0.55);c2.closePath();c2.fill();c2.stroke();}
@@ -795,6 +848,10 @@ c2.strokeStyle='#8a5a2b';c2.lineWidth=w*0.035;c2.lineCap='round';
 for(const sd of[-1,1]){c2.beginPath();c2.moveTo(sd*w*0.10,-h*0.56);
 c2.lineTo(sd*w*0.14,-h*0.36);c2.stroke();
 c2.fillStyle='#5d3a17';c2.beginPath();c2.arc(sd*w*0.14,-h*0.34,w*0.035,0,7);c2.fill();}}
+else if(acc==='bruxa'){clipBody(c2,w,h);c2.fillStyle='#5b2a86';c2.fillRect(-w*0.55,-h*0.58,w*1.1,h*0.62);
+c2.fillStyle='#ffd94d';c2.font=`${Math.round(w*0.18)}px system-ui`;c2.textAlign='center';
+for(const[x,y]of[[-0.28,-0.42],[0.02,-0.24],[0.30,-0.46]])c2.fillText('★',w*x,h*y);
+c2.strokeStyle='#c99bf2';c2.lineWidth=w*0.03;c2.beginPath();c2.moveTo(-w*0.55,-h*0.58);c2.lineTo(w*0.55,-h*0.58);c2.stroke();}
 else if(acc==='mago'){c2.fillStyle='#ff7a4d';c2.strokeStyle='#c24a26';c2.lineWidth=w*0.024;
 c2.beginPath();c2.moveTo(-w*0.46,-h*0.50);c2.quadraticCurveTo(0,-h*0.30,w*0.46,-h*0.50);
 c2.quadraticCurveTo(w*0.40,-h*0.02,0,-h*0.10);
@@ -822,6 +879,21 @@ c2.beginPath();c2.arc(0,-h*0.48,w*0.24,0,7);c2.stroke();}
 else if(ch.simbolo==='triangulo'){c2.fillStyle='#000000';c2.beginPath();
 c2.moveTo(-w*0.56,top);c2.lineTo(-w*0.08,-h*0.46);c2.lineTo(-w*0.56,h*0.05);
 c2.closePath();c2.fill();}
+else if(ch.simbolo==='palestina'){c2.fillStyle='#d21034';c2.beginPath();
+c2.moveTo(-w*0.56,top);c2.lineTo(-w*0.08,-h*0.46);c2.lineTo(-w*0.56,h*0.05);
+c2.closePath();c2.fill();}
+else if(ch.simbolo==='deficiente'){const bands=['#e40303','#ffcf00','#ffffff','#57b8e8','#1f9d55'];
+bands.forEach((col,i)=>{c2.strokeStyle=col;c2.lineWidth=w*0.11;c2.beginPath();
+c2.moveTo(-w*0.62,-h*0.08-i*h*0.13);c2.lineTo(w*0.62,-h*0.86-i*h*0.13);c2.stroke();});}
+else if(ch.simbolo==='wiphala'){const cols=['#ffffff','#f2c94c','#f28c28','#d21034','#6a2a91','#244ee0','#1f9d55'];
+for(let y=0;y<7;y++)for(let x=0;x<7;x++){c2.fillStyle=cols[(x+y)%7];
+c2.fillRect(-w*0.56+x*w*1.12/7,top+y*h*1.03/7,w*1.12/7+1,h*1.03/7+1);}}
+else if(['punho','feminista','infinito','paz','folha'].includes(ch.simbolo)){
+const glyph={punho:'✊',feminista:'♀',infinito:'∞',paz:'☮',folha:'🌿'}[ch.simbolo];
+c2.font=`900 ${Math.round(w*(ch.simbolo==='infinito'?0.62:0.44))}px system-ui`;c2.textAlign='center';c2.textBaseline='middle';
+c2.fillStyle=ch.simbolo==='punho'?'#ffd94d':ch.simbolo==='feminista'?'#6a2a91':ch.simbolo==='infinito'?'#d6336c':'#ffffff';
+c2.strokeStyle='rgba(0,0,0,0.35)';c2.lineWidth=w*0.018;
+c2.fillText(glyph,0,-h*0.48);c2.strokeText(glyph,0,-h*0.48);c2.textBaseline='alphabetic';}
 c2.restore();return;}
 c2.fillStyle=ch.detalhe||ch.mancha;c2.globalAlpha=0.35;
 if(ch.padrao==='listras'){for(let i=0;i<4;i++)c2.fillRect(-w*0.55,-h*0.72+i*h*0.19,w*1.1,h*0.07);}
@@ -877,7 +949,17 @@ else if(acc==='mascara'){c2.fillStyle=det;c2.strokeStyle='rgba(0,0,0,.3)';c2.lin
 c2.beginPath();c2.roundRect(-w*0.46,-h*0.94,w*0.92,h*0.22,w*0.10);c2.fill();c2.stroke();
 c2.fillStyle='#fff';for(const sd of[-1,1]){c2.beginPath();
 c2.ellipse(sd*w*0.265,-h*0.83,w*0.13,h*0.065,0,0,7);c2.fill();}}
-if(acc==='mago'){
+if(acc==='bruxa'){
+c2.strokeStyle='#8a6f3d';c2.lineWidth=w*0.055;c2.lineCap='round';
+c2.beginPath();c2.moveTo(w*0.52,h*0.03);c2.lineTo(w*0.76,-h*0.72);c2.stroke();
+c2.strokeStyle='#d9a441';c2.lineWidth=w*0.035;
+for(let i=-2;i<=2;i++){c2.beginPath();c2.moveTo(w*0.76,-h*0.72);c2.lineTo(w*(0.76+i*0.07),-h*(0.98-Math.abs(i)*0.035));c2.stroke();}
+c2.fillStyle='#3d1a63';c2.strokeStyle='#211038';c2.lineWidth=w*0.026;
+c2.beginPath();c2.moveTo(-w*0.38,-h*0.88);c2.quadraticCurveTo(-w*0.34,-h*1.48,w*0.10,-h*1.78);
+c2.quadraticCurveTo(w*0.16,-h*1.28,w*0.38,-h*0.88);c2.closePath();c2.fill();c2.stroke();
+c2.fillStyle='#5b2a86';c2.beginPath();c2.ellipse(0,-h*0.88,w*0.50,h*0.085,-0.04,0,7);c2.fill();c2.stroke();
+c2.fillStyle='#ffd94d';c2.font=`${Math.round(w*0.24)}px system-ui`;c2.textAlign='center';c2.fillText('☾',-w*0.08,-h*1.16);}
+else if(acc==='mago'){
 c2.strokeStyle='#8a6f3d';c2.lineWidth=w*0.07;c2.lineCap='round';
 c2.beginPath();c2.moveTo(w*0.58,h*0.02);c2.lineTo(w*0.64,-h*0.92);c2.stroke();
 c2.strokeStyle='#6e5638';c2.lineWidth=w*0.045;c2.beginPath();
@@ -1047,6 +1129,27 @@ skinQuery=e.target.value;renderChars();});
 
 /* Pontuações e penilongos continuam salvos no banco (IndexedDB/localStorage), sem tela de ranking. */
 
+function drawCustomPreview(){const c=document.getElementById('customCanvas');if(!c)return;
+const g=c.getContext('2d'),ch=buildCustomChar(store.custom);g.clearRect(0,0,c.width,c.height);
+const squash=0.12+Math.sin(S.time*4)*0.08;drawFrog(g,c.width/2,c.height*0.88,c.width*0.58,ch,squash,Math.sin(S.time*2)*0.025);
+document.getElementById('customSummary').textContent=ch.resumo;}
+function customButton(label,selected,swatch,onClick){const b=document.createElement('button');b.type='button';
+b.className='customOption'+(selected?' sel':'');b.setAttribute('aria-pressed',selected?'true':'false');
+if(swatch)b.appendChild(swatch);b.appendChild(document.createTextNode(label));b.onclick=onClick;return b;}
+function renderCustom(){const cur=store.custom;
+const themes=document.getElementById('customThemes');themes.innerHTML='';
+for(const[id,label]of CUSTOM_THEMES)themes.appendChild(customButton(label,cur.tema===id,null,()=>{store.custom={...store.custom,tema:id};saveProgress();audio.blip(760);renderCustom();}));
+const colors=document.getElementById('customColors');colors.innerHTML='';
+CUSTOM_COLORS.forEach((pal,i)=>{const sw=document.createElement('span');sw.className='swatch';sw.style.background=`linear-gradient(135deg,${pal[1]} 0 58%,${pal[2]} 58% 100%)`;
+colors.appendChild(customButton(pal[0],cur.cor===i,sw,()=>{store.custom={...store.custom,cor:i};saveProgress();audio.blip(820);renderCustom();}));});
+const flags=document.getElementById('customFlags');flags.innerHTML='';
+for(const[id,label,cols]of CUSTOM_FLAGS){let sw=null;
+if(cols){sw=document.createElement('span');sw.className='flagSwatch';
+sw.style.background=cols.length===1?cols[0]:`linear-gradient(180deg,${cols.map((col,i)=>`${col} ${i/cols.length*100}% ${(i+1)/cols.length*100}%`).join(',')})`;}
+flags.appendChild(customButton(label,cur.bandeira===id,sw,()=>{store.custom={...store.custom,bandeira:id};saveProgress();audio.blip(880);renderCustom();}));}
+drawCustomPreview();}
+function useCustom(play){store.sel='custom';saveProgress();audio.blip(1046);flashMsg('Sapo personalizado salvo!');
+if(play)startGame();else renderCustom();}
 function renderLevels(){const grid=document.getElementById('levelGrid');grid.innerHTML='';
 LEVELS.forEach((lv,i)=>{const open=i<store.unlocked;
 const b=document.createElement('button');
@@ -1058,6 +1161,10 @@ grid.appendChild(b);});}
 playBtn.onclick=()=>startGame();againBtn.onclick=()=>startGame();selectPlayBtn.onclick=()=>startGame();
 continueBtn.onclick=resumeSaved;
 menuCharBtn.onclick=()=>show('selectScreen');
+customizeBtn.onclick=()=>show('customScreen');
+customBackBtn.onclick=()=>show('selectScreen');
+customUseBtn.onclick=()=>useCustom(false);
+customPlayBtn.onclick=()=>useCustom(true);
 overCharsBtn.onclick=()=>show('selectScreen');
 backBtn.onclick=()=>show('menuScreen');
 menuLevelBtn.onclick=()=>show('levelsScreen');
@@ -1107,7 +1214,7 @@ if(currentScreen!==null&&currentScreen!=='menuScreen')return;
 for(const lf of leaves)drawLeaf(lf);lctx.globalAlpha=1;}
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
-step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();requestAnimationFrame(loop);}
+step(dt);if(!S.paused)updateLeaves(dt);draw();drawLeaves();if(currentScreen==='customScreen')drawCustomPreview();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,renderLevels,show,refreshMenu};
+window.FrogTiles={S,CHARS,LEVELS,store,dbState,initDb,flushDb,recordMatch,get matches(){return matchesCache},leaves,updateLeaves,drawLeaves,startGame,resumeSaved,togglePause,saveProgress,savedRun,step,land,curChar,curLevel,renderChars,renderLevels,renderCustom,drawCustomPreview,useCustom,buildCustomChar,sanitizeCustom,CUSTOM_THEMES,CUSTOM_COLORS,CUSTOM_FLAGS,show,refreshMenu};
 </script></body></html>
