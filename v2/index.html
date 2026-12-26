@@ -1542,4 +1542,8 @@ refreshLoginBtn();
 (function(){function unlockAudio(){try{const a=window.FrogTiles&&window.FrogTiles.audio;if(a){a.ensure();}}catch(e){}}
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudio();});})();
+</script>
+<script>
+(function(){function gate(e){if(!localStorage.getItem('frog_session')){e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById('loginScreen').classList.remove('hidden');var m=document.getElementById('loginMsg');if(m)m.textContent='Cria sua conta ou entra para jogar e aparecer no ranking.';}}
+['playBtn','continueBtn','selectPlayBtn','levelPlayBtn','againBtn','rankPlayBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',gate,true);});})();
 </script></body></html>
