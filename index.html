@@ -97,7 +97,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <canvas id="game"></canvas>
 <div class="hud">
 <div class="pill"><small>Pontos</small><span id="score">0</span></div>
-<div class="pill"><small>Penilongos</small><span id="flies">0</span></div>
+<div class="pill"><small>Pernilongos</small><span id="flies">0</span></div>
 <div class="pill"><small>Recorde</small><span id="best">0</span></div>
 <div class="pill"><small>Ritmo</small><span id="bpm">96</span> bpm</div>
 </div>
@@ -110,7 +110,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div id="menuScreen" class="screen">
 <div class="menuBadge">Lago dourado · jogo de ritmo</div>
 <h1>Frog <span class="gold">Tiles</span></h1>
-<p class="sub">Quique no ritmo, pegue penilongos e fuja da cobra.</p>
+<p class="sub">Quique no ritmo, pegue pernilongos e fuja da cobra.</p>
 <div class="menuSpacer" aria-hidden="true"></div>
 <div class="row"><button class="btn" id="playBtn">▶ Jogar</button><button class="btn ghost" id="menuCharBtn">Personagem</button><button class="btn ghost" id="menuLevelBtn">Níveis</button>
 <button class="btn ghost hidden" id="continueBtn">Continuar partida</button></div>
@@ -151,7 +151,7 @@ canvas#leaves{position:absolute;inset:0;width:100%;height:100%;display:block;poi
 <div class="row"><button class="btn" id="resumeBtn">▶ Continuar</button>
 <button class="btn ghost" id="pauseRestartBtn">Reiniciar</button>
 <button class="btn ghost" id="pauseMenuBtn">Início</button></div>
-<p class="sub" style="font-size:13px">Placar, penilongos, pontos, recorde, nível e sapo salvos automaticamente.</p>
+<p class="sub" style="font-size:13px">Placar, pernilongos, pontos, recorde, nível e sapo salvos automaticamente.</p>
 </div>
 <div id="overScreen" class="screen hidden">
 <h1 id="overTitle">Splash!</h1><p class="sub" id="overText"></p>
@@ -578,9 +578,9 @@ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
 const cont=document.getElementById('continueBtn');
 if(cont){cont.classList.toggle('hidden',!run);
 if(run)cont.textContent=`Continuar · ${run.score} pts`;}
-set('bestLine',run?`Partida salva: ${run.score} pontos · ${run.flies} penilongos · bloco ${run.row}`
-:(snap?`Último placar: ${snap.score||0} pontos · ${snap.flies||0} penilongos · Recorde ${store.best}`
-:`Recorde: ${store.best} · Banco: ${store.bank} penilongos`));}
+set('bestLine',run?`Partida salva: ${run.score} pontos · ${run.flies} pernilongos · bloco ${run.row}`
+:(snap?`Último placar: ${snap.score||0} pontos · ${snap.flies||0} pernilongos · Recorde ${store.best}`
+:`Recorde: ${store.best} · Banco: ${store.bank} pernilongos`));}
 function startGame(restore){if(restore){if(restore.level)store.level=restore.level;
 if(restore.skin&&store.owned.includes(restore.skin))store.sel=restore.skin;}
 makeTiles();Object.assign(S,{mode:'playing',paused:false,
@@ -600,7 +600,7 @@ document.getElementById('pauseBtn').textContent=S.paused?'▶':'❚❚';
 document.getElementById('pauseBtn').setAttribute('aria-label',S.paused?'Continuar':'Pausar');
 if(S.paused){audio.stop();saveProgress();
 document.getElementById('pauseStats').innerHTML=
-`Pontos: <b>${S.score}</b><br>Penilongos comidos: <b>${S.flies}</b><br>Recorde: <b>${store.best}</b><br>${curLevel().nome} · ${curChar().nome}<br><small>Salvo automaticamente ✓</small>`;
+`Pontos: <b>${S.score}</b><br>Pernilongos comidos: <b>${S.flies}</b><br>Recorde: <b>${store.best}</b><br>${curLevel().nome} · ${curChar().nome}<br><small>Salvo automaticamente ✓</small>`;
 document.getElementById('pauseScreen').classList.remove('hidden');}
 else{document.getElementById('pauseScreen').classList.add('hidden');audio.start();}}
 function gameOver(reason){S.mode='over';S.paused=false;audio.stop();
@@ -609,7 +609,7 @@ document.getElementById('pauseBtn').classList.add('hidden');
 store.bank=store.bank+S.flies;if(S.score>store.best)store.best=S.score;saveProgress(true);recordMatch(reason);flushDb();
 document.getElementById('overTitle').textContent=reason==='cobra'?'A cobra pegou!':'Splash!';
 document.getElementById('overText').innerHTML=
-`Pontos: <b>${S.score}</b> · Penilongos: <b>${S.flies}</b> · Recorde: <b>${store.best}</b><br>Banco: <b>${store.bank}</b> penilongos — desbloqueie novos sapos em Personagem.<br><small>Placar salvo automaticamente ✓</small>`;
+`Pontos: <b>${S.score}</b> · Pernilongos: <b>${S.flies}</b> · Recorde: <b>${store.best}</b><br>Banco: <b>${store.bank}</b> pernilongos — desbloqueie novos sapos em Personagem.<br><small>Placar salvo automaticamente ✓</small>`;
 show('overScreen');}
 let currentScreen='menuScreen';
 function show(id){currentScreen=id;['menuScreen','selectScreen','detailScreen','levelsScreen','pauseScreen','overScreen'].forEach(s=>
@@ -711,7 +711,7 @@ if(perfect){S.perfect++;S.score+=25;flashMsg('Perfeito! +25');}
 S.score+=10+Math.min(20,S.combo);S.bounceAmp=t.type==='tramp'?1.9:1;
 if(t.type==='tramp'){S.score+=15;flashMsg('Vitória-régia trampolim!');audio.blip(880);}
 if(t.fly&&!t.fly.got&&Math.abs(S.playerX-(t.x+t.fly.dx))<0.75){
-t.fly.got=true;S.flies++;S.score+=30;flashMsg('Penilongo! +30');audio.blip(1174);
+t.fly.got=true;S.flies++;S.score+=30;flashMsg('Pernilongo! +30');audio.blip(1174);
 burst(t.x+t.fly.dx,'#ffe873',12);}
 burst(S.playerX,'#ffffff',perfect?14:6);
 S.bpm=Math.min(curLevel().bpm+20,curLevel().bpm+S.row*0.5);
@@ -876,7 +876,7 @@ ctx.moveTo(hx+s*0.18,hy+s*0.04);ctx.lineTo(hx+s*0.34,hy+s*0.07);
 ctx.moveTo(hx+s*0.34,hy+s*0.07);ctx.lineTo(hx+s*0.42,hy);
 ctx.moveTo(hx+s*0.34,hy+s*0.07);ctx.lineTo(hx+s*0.42,hy+s*0.14);ctx.stroke();}
 ctx.restore();}
-function drawPenilongo(cx,cy,s,t,seed){
+function drawPernilongo(cx,cy,s,t,seed){
 ctx.save();ctx.translate(cx,cy+Math.sin(t*4.6+seed)*s*0.16);
 ctx.rotate(Math.sin(t*2.2+seed)*0.14);
 ctx.strokeStyle='rgba(70,58,40,0.85)';ctx.lineWidth=Math.max(1,s*0.045);ctx.lineCap='round';
@@ -1251,7 +1251,7 @@ if(t.type==='moss')drawMoss(pr.x,pr.y,r,t.seed);
 else if(t.type==='tramp')drawLily(pr.x,pr.y,r*1.08,'#ff9fd0','#d45f9e',t.seed,true);
 else drawLily(pr.x,pr.y,r,'#8fe04a','#4c9433',t.seed,false);
 if(t.fly&&!t.fly.got&&i>0){const fp=proj(t.x+t.fly.dx,z);
-drawPenilongo(fp.x,fp.y-r*1.55,r*0.62,S.time,t.fly.seed);}}
+drawPernilongo(fp.x,fp.y-r*1.55,r*0.62,S.time,t.fly.seed);}}
 for(const rp of S.ripples){const pr=proj(rp.x,0);
 ctx.strokeStyle=`rgba(255,255,255,${0.55*(1-rp.t/0.9)})`;ctx.lineWidth=2.5;
 ctx.beginPath();ctx.ellipse(pr.x,pr.y,pr.s*W*0.13*(0.5+rp.t),pr.s*W*0.055*(0.5+rp.t),0,0,7);ctx.stroke();}
@@ -1285,7 +1285,7 @@ b.className='chip'+(skinFilter===f?' sel':'');b.textContent=f;
 b.onclick=()=>{skinFilter=f;renderChars();};box.appendChild(b);}}
 function renderChars(){
 document.getElementById('bankLine').textContent=
-`Banco: ${store.bank} penilongos · ${store.owned.length}/${CHARS.length} sapos`;
+`Banco: ${store.bank} pernilongos · ${store.owned.length}/${CHARS.length} sapos`;
 renderSkinFilters();
 const grid=document.getElementById('charGrid');grid.innerHTML='';
 const owned=store.owned,q=skinQuery.trim().toLowerCase();
@@ -1307,7 +1307,7 @@ const nm=document.createElement('div');nm.className='nm';nm.textContent=ch.nome;
 const tema=document.createElement('div');tema.className='tema';tema.textContent=ch.tema||'';
 const descEl=ch.desc?Object.assign(document.createElement('div'),{className:'desc',textContent:ch.desc}):null;
 const cost=document.createElement('div');cost.className='cost'+(has?' owned':'');
-cost.textContent=has?(store.sel===ch.id?'Selecionado':'Desbloqueado'):`🔒 ${ch.custo} penilongos`;
+cost.textContent=has?(store.sel===ch.id?'Selecionado':'Desbloqueado'):`🔒 ${ch.custo} pernilongos`;
 card.append(c,nm,tema,...(descEl?[descEl]:[]),cost);
 card.onclick=()=>openSkinDetail(ch.id);
 grid.appendChild(card);}}
@@ -1358,13 +1358,13 @@ document.getElementById('detailAbout').textContent=skinAbout(ch);
 document.getElementById('detailCounter').textContent=`${detailIndex+1} / ${detailList.length}`;
 const has=store.owned.includes(ch.id),sel=store.sel===ch.id;
 document.getElementById('detailPrice').textContent=has
-?`Banco: ${store.bank} penilongos · ${sel?'skin em uso':'já é sua'}`
-:`Preço: ${ch.custo} penilongos · Banco: ${store.bank} penilongos`;
+?`Banco: ${store.bank} pernilongos · ${sel?'skin em uso':'já é sua'}`
+:`Preço: ${ch.custo} pernilongos · Banco: ${store.bank} pernilongos`;
 const btn=document.getElementById('detailUseBtn');
 if(sel){btn.textContent='✓ Selecionada';btn.disabled=true;}
 else if(has){btn.textContent='Usar essa';btn.disabled=false;}
 else if(store.bank>=ch.custo){btn.textContent=`Desbloquear por ${ch.custo} e usar`;btn.disabled=false;}
-else{btn.textContent=`Faltam ${ch.custo-store.bank} penilongos`;btn.disabled=false;}}
+else{btn.textContent=`Faltam ${ch.custo-store.bank} pernilongos`;btn.disabled=false;}}
 function stepSkinDetail(dir){
 if(!detailList.length)return;
 detailIndex=(detailIndex+dir+detailList.length)%detailList.length;
@@ -1378,7 +1378,7 @@ flashMsg(ch.nome+' selecionado!');renderSkinDetail();return;}
 if(store.bank>=ch.custo){store.bank=store.bank-ch.custo;
 store.owned=[...store.owned,ch.id];store.sel=ch.id;saveProgress();audio.blip(1174);
 flashMsg(ch.nome+' desbloqueado!');renderSkinDetail();return;}
-audio.blip(220);flashMsg(`Faltam ${ch.custo-store.bank} penilongos`);renderSkinDetail();}
+audio.blip(220);flashMsg(`Faltam ${ch.custo-store.bank} pernilongos`);renderSkinDetail();}
 document.getElementById('detailHomeBtn').onclick=()=>show('menuScreen');
 document.getElementById('detailPrevBtn').onclick=()=>stepSkinDetail(-1);
 document.getElementById('detailNextBtn').onclick=()=>stepSkinDetail(1);
@@ -1399,7 +1399,7 @@ if(e.key==='ArrowRight')stepSkinDetail(1);
 else if(e.key==='ArrowLeft')stepSkinDetail(-1);});
 
 
-/* Pontuações e penilongos continuam salvos no banco (IndexedDB/localStorage), sem tela de ranking. */
+/* Pontuações e pernilongos continuam salvos no banco (IndexedDB/localStorage), sem tela de ranking. */
 
 function renderLevels(){const grid=document.getElementById('levelGrid');grid.innerHTML='';
 LEVELS.forEach((lv,i)=>{const open=i<store.unlocked;
