@@ -183,6 +183,26 @@ for(let i=0;i<30;i++){const p=SKIN_PALETTES[(i*7+4)%12],t=SKIN_THEMES[i];
 GENERATED_SKINS.push({id:'skin-'+(71+i),nome:t[0],custo:skinPrice(56+i),
 corpo:p[1],barriga:p[2],mancha:p[3],acessorio:t[1],padrao:t[2],detalhe:p[3],tema:'Temas'});}
 CHARS.push(...GENERATED_SKINS);
+/* Coleção Orgulho: um sapo para cada bandeira LGBTQIAPN+ (cores oficiais das bandeiras). */
+const PRIDE_SKINS=[
+{id:'orgulho-progresso',nome:'Sapo Arco-Íris Progresso',custo:50,corpo:'#e40303',barriga:'#ffffff',mancha:'#732982',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#e40303','#ff8c00','#ffed00','#008026','#244ee0','#732982'],simbolo:'progresso'},
+{id:'orgulho-trans',nome:'Sapo Trans',custo:60,corpo:'#5bcefa',barriga:'#ffffff',mancha:'#f5a9b8',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#5bcefa','#f5a9b8','#ffffff','#f5a9b8','#5bcefa']},
+{id:'orgulho-bi',nome:'Sapo Bi',custo:70,corpo:'#d60270',barriga:'#ffffff',mancha:'#0038a8',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#d60270','#d60270','#9b4f96','#0038a8','#0038a8']},
+{id:'orgulho-pan',nome:'Sapo Pan',custo:80,corpo:'#ff218c',barriga:'#ffffff',mancha:'#21b1ff',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ff218c','#ffd800','#21b1ff']},
+{id:'orgulho-lesbica',nome:'Sapo Lésbica',custo:90,corpo:'#d52d00',barriga:'#ffffff',mancha:'#a30262',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#d52d00','#ef7627','#ff9a56','#ffffff','#d162a4','#b55690','#a30262']},
+{id:'orgulho-gay',nome:'Sapo Gay',custo:100,corpo:'#078d70',barriga:'#ffffff',mancha:'#3d1a78',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#078d70','#26ceaa','#98e8c1','#ffffff','#7bade2','#5049cc','#3d1a78']},
+{id:'orgulho-nao-binario',nome:'Sapo Não Binário',custo:110,corpo:'#fcf434',barriga:'#ffffff',mancha:'#2c2c2c',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#fcf434','#ffffff','#9c59d1','#2c2c2c']},
+{id:'orgulho-assexual',nome:'Sapo Assexual',custo:120,corpo:'#000000',barriga:'#ffffff',mancha:'#800080',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#000000','#a3a3a3','#ffffff','#800080']},
+{id:'orgulho-arromantico',nome:'Sapo Arromântico',custo:130,corpo:'#3da542',barriga:'#ffffff',mancha:'#000000',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#3da542','#a7d379','#ffffff','#a9a9a9','#000000']},
+{id:'orgulho-intersexo',nome:'Sapo Intersexo',custo:140,corpo:'#ffd800',barriga:'#ffd800',mancha:'#7902aa',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ffd800'],simbolo:'intersexo'},
+{id:'orgulho-agenero',nome:'Sapo Agênero',custo:150,corpo:'#000000',barriga:'#ffffff',mancha:'#b9b9b9',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#000000','#b9b9b9','#ffffff','#b8f483','#ffffff','#b9b9b9','#000000']},
+{id:'orgulho-genero-fluido',nome:'Sapo Gênero Fluido',custo:160,corpo:'#ff76a4',barriga:'#ffffff',mancha:'#303cbe',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ff76a4','#ffffff','#c011d7','#000000','#303cbe']},
+{id:'orgulho-queer',nome:'Sapo Queer',custo:170,corpo:'#b57edc',barriga:'#ffffff',mancha:'#4a8123',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#b57edc','#ffffff','#4a8123']},
+{id:'orgulho-demissexual',nome:'Sapo Demissexual',custo:180,corpo:'#ffffff',barriga:'#ffffff',mancha:'#000000',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#ffffff','#6e0070','#d2d2d2','#000000'],simbolo:'triangulo'},
+{id:'orgulho-polissexual',nome:'Sapo Polissexual',custo:190,corpo:'#f61cb9',barriga:'#ffffff',mancha:'#1c92f6',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#f61cb9','#07d569','#1c92f6']},
+{id:'orgulho-omnissexual',nome:'Sapo Omnissexual',custo:200,corpo:'#fe9ace',barriga:'#ffffff',mancha:'#200044',acessorio:null,tema:'Orgulho',padrao:'bandeira',bandeira:['#fe9ace','#ff53bf','#200044','#675fff','#8ea6ff']}];
+CHARS.push(...PRIDE_SKINS);
+
 const LEVELS=[
 {id:'lago-calmo',nome:'1 · Lago Calmo',ico:'🌿',bpm:112,cenario:'Dia verde e dourado',musica:'Valsa do lago (3/4)',estilo:'valsa',meta:35,cycle:0.02,root:1,mel:0},
 {id:'vitoria-dourada',nome:'2 · Vitória Dourada',ico:'🌼',bpm:124,cenario:'Manhã dourada',musica:'Pagode das flores',estilo:'pagode',meta:45,cycle:0.16,root:1.122,mel:1},
@@ -787,6 +807,22 @@ for(let i=0;i<4;i++)c2.quadraticCurveTo(-w*0.44+(i+0.5)*w*0.22,-h*0.02,-w*0.44+(
 c2.lineTo(w*0.44,h*0.02);c2.lineTo(-w*0.44,h*0.02);c2.closePath();c2.fill();c2.stroke();}
 c2.restore();}
 function drawPattern(c2,w,h,ch){if(!ch.padrao)return;c2.save();clipBody(c2,w,h);
+if(ch.padrao==='bandeira'&&ch.bandeira){const cols=ch.bandeira,top=-h*0.98,hh=h*1.03/cols.length;
+cols.forEach((col,i)=>{c2.fillStyle=col;c2.fillRect(-w*0.56,top+i*hh,w*1.12,hh+1);});
+/* barriga clara por cima das listras, para o sapo continuar fofo e legível */
+c2.fillStyle='rgba(255,255,255,0.30)';
+c2.beginPath();c2.ellipse(w*0.03,-h*0.34,w*0.27,h*0.34,0,0,7);c2.fill();
+if(ch.simbolo==='progresso'){const chev=['#ffffff','#f5a9b8','#5bcefa','#613915','#000000'];
+chev.forEach((col,i)=>{c2.fillStyle=col;c2.beginPath();
+const x=-w*0.56+i*w*0.085;c2.moveTo(x,top);c2.lineTo(x+w*0.24,-h*0.46);
+c2.lineTo(x,h*0.05);c2.lineTo(x+w*0.085,h*0.05);c2.lineTo(x+w*0.24+w*0.085,-h*0.46);
+c2.lineTo(x+w*0.085,top);c2.closePath();c2.fill();});}
+else if(ch.simbolo==='intersexo'){c2.strokeStyle='#7902aa';c2.lineWidth=w*0.075;
+c2.beginPath();c2.arc(0,-h*0.48,w*0.24,0,7);c2.stroke();}
+else if(ch.simbolo==='triangulo'){c2.fillStyle='#000000';c2.beginPath();
+c2.moveTo(-w*0.56,top);c2.lineTo(-w*0.08,-h*0.46);c2.lineTo(-w*0.56,h*0.05);
+c2.closePath();c2.fill();}
+c2.restore();return;}
 c2.fillStyle=ch.detalhe||ch.mancha;c2.globalAlpha=0.35;
 if(ch.padrao==='listras'){for(let i=0;i<4;i++)c2.fillRect(-w*0.55,-h*0.72+i*h*0.19,w*1.1,h*0.07);}
 else if(ch.padrao==='bolinhas'){for(let i=0;i<14;i++){c2.beginPath();
@@ -970,7 +1006,7 @@ ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
 ctx.restore();}
 
 let skinFilter='Todos',skinQuery='';
-const SKIN_FILTERS=['Todos','Clássicos','Cores','Acessórios','Temas','Desbloqueadas','Bloqueadas'];
+const SKIN_FILTERS=['Todos','Orgulho','Clássicos','Cores','Acessórios','Temas','Desbloqueadas','Bloqueadas'];
 function renderSkinFilters(){const box=document.getElementById('skinFilters');box.innerHTML='';
 for(const f of SKIN_FILTERS){const b=document.createElement('button');
 b.className='chip'+(skinFilter===f?' sel':'');b.textContent=f;
