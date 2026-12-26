@@ -1,32 +1,73 @@
-# 🐸👑 Sapo Diva — Corrida no Lago
+# Frog Tiles
 
-Nova versão do jogo, em um único arquivo HTML, feito por Vitor Muniz. Agora é uma **corrida automática** por um lago verde e dourado: a Sapo Diva corre sozinha e a **velocidade aumenta** com a distância. Pule as cobras, coma moscas com a língua, suba nos blocos de musgo e voe na vitória-régia trampolim, enquanto o dia vira noite e a noite vira dia.
+**Frog Tiles** é um jogo de ritmo em HTML, CSS e JavaScript, no modelo Tiles Hop: visão pseudo-3D de trás, o sapo quica para frente de bloco em bloco no lago e o jogador arrasta para os lados para alinhar o próximo bloco. Canvas em alta resolução com supersampling (até 4x o tamanho da tela, suavização em alta qualidade; cards de personagem também em resolução maior), câmera ainda mais longe (sapo menor e mais alto, 17 blocos de caminho visível), vitórias-régias jogáveis separadas e menores ao fundo sem invadir o HUD, gradientes, sombras, reflexo das vitórias na água (sem sombra nem reflexo embaixo do sapo), flores, juncos, brilho e ondulação da água, partículas, textura nas vitórias-régias e no sapo e **folhas caindo com movimento suave** (balanço lateral, rotação e virada, em verdes e dourados) sobre a tela inicial e durante a partida — camada própria que não bloqueia toques, congela junto com a pausa e respeita `prefers-reduced-motion`. HUD, botões e cards em vidro fosco com sombra e brilho.
 
-## ▶️ Jogar
+## Tela de abertura
 
-- **Online (GitHub Pages):** https://vitor-muniz-design.github.io/sapo-diva-platform/
-- **Repositório:** https://github.com/vitor-muniz-design/sapo-diva-platform
-- **Local:** baixe o projeto e abra o arquivo `index.html` no navegador. Não precisa instalar nada.
+Layout próprio, diferente do jogo: exatamente a imagem do lago verde e dourado com vitórias-régias amarelas enviada como referência, embutida otimizada em base64 no próprio HTML (sem arquivo externo), cobrindo a tela inicial. Sem as três colunas/cards: ficam só título, chamada curta e botões por cima da imagem — **Jogar**, **Personagem**, **Níveis**, **Ranking** e, quando há partida salva, **Continuar partida** com os pontos guardados — mais a linha de recorde/banco. Os blocos jogáveis de vitória-régia continuam normalmente dentro da partida.
 
-## ✨ Novidades desta versão
+## Como jogar
 
-- 🏃 **Corrida automática no lago** — ela corre sozinha, sem parar.
-- ⚡ **Velocidade aumenta** conforme a distância (o HUD mostra os km/h).
-- 👅🪰 **Língua come mosca** — lance a língua e ganhe 50 pontos por mosca.
-- 🐍 **Pula cobra** — encostar na cobra tira um coração (são 3).
-- ☀️🌙 **Ciclo dia/noite** — amanhecer, dia dourado, entardecer e noite com estrelas e vaga-lumes.
-- 🟩 **Blocos de musgo em dois andares** — plataformas baixas e altas para correr por cima.
-- 🌸 **Vitória-régia trampolim** — pise nela e voe alto.
-- 💚✨ **Vibe lago verde/dourado** — água verde com brilho dourado, juncos e colinas em parallax.
-- ⭐ Distância, pontos e recorde salvos no navegador.
+- Abra `index.html` no celular ou no computador.
+- **Arraste** para esquerda/direita (ou setas / A e D) para alinhar o sapo com o próximo bloco.
+- O sapo quica sozinho no ritmo da música; a batida é sincronizada com o quique.
+- Blocos: vitória-régia vibrante, bloco de musgo e vitória-régia rosa trampolim (quique mais alto, +15).
+- **Penilongo** sobre o bloco: encoste para coletar (+30). Sem tiro de língua.
+- **Cobra** em bloco vizinho: se cair nela, perde um coração. Cair na água encerra a partida.
+- Acerto no centro do bloco é "Perfeito" (+25).
+- Botão **❚❚ Pausar** no canto da tela (ou tecla P/Esc): congela o jogo e a música e abre a tela de pausa com pontos, penilongos comidos, recorde, nível e sapo. **Continuar** retoma de onde parou; também dá para reiniciar ou voltar ao início.
+- **Salvamento automático**: placar, penilongos comidos, pontos, recorde, banco, nível, sapo (skin), skins desbloqueadas, níveis abertos, bloco atual e corações são gravados no banco local do navegador (**IndexedDB**, com espelho em `localStorage` como fallback) a cada bloco, ao pausar, ao trocar de nível/skin e ao sair ou esconder a aba. O HUD mostra pontos, penilongos, recorde e ritmo, com o selo "Salvo automaticamente ✓". Se fechar no meio da partida, a tela inicial oferece **Continuar partida** restaurando pontos, penilongos, bloco, corações, nível e skin; ao terminar, o placar final fica salvo e os penilongos entram no banco uma única vez.
 
-## 🎮 Como jogar
+## Níveis
 
-- **Pular:** `Espaço`, `↑` ou `W` (aperte de novo no ar para o pulo duplo).
-- **Língua:** `X`, `F` ou `→` para comer a mosca mais próxima.
-- **Pausar:** `P`.
-- **Celular:** botões **⬆️ PULAR** e **👅 LÍNGUA** na tela, ou toque no lado esquerdo/direito do jogo.
+Seis níveis com música, velocidade e cenário próprios. Cumprir a meta de blocos de um nível desbloqueia o próximo (desbloqueio progressivo, salvo no navegador):
 
-## 🛠️ Tecnologia
+| Nível | Cenário | Música | Velocidade | Meta |
+|---|---|---|---|---|
+| 1 · Lago Calmo | Dia verde e dourado | Melodia calma do lago | 96 bpm | 35 blocos |
+| 2 · Vitória Dourada | Manhã dourada | Ritmo alegre de flores | 106 bpm | 45 blocos |
+| 3 · Musgo Verde | Floresta e musgo | Batida saltitante | 114 bpm | 55 blocos |
+| 4 · Entardecer Rosa | Pôr do sol rosa | Groove do entardecer | 122 bpm | 65 blocos |
+| 5 · Noite Vaga-lume | Noite com vaga-lumes | Batida noturna brilhante | 132 bpm | 75 blocos |
+| 6 · Lua Cheia | Lua cheia e estrelas | Final rápido da lua | 142 bpm | 90 blocos |
 
-HTML, CSS e JavaScript puro com Canvas 2D, tudo no arquivo `index.html`.
+Dentro de cada nível a velocidade ainda sobe aos poucos e o cenário atravessa dia, entardecer, noite e amanhecer.
+
+## Personagens (skins)
+
+Na tela **Personagem**, **100 skins** de sapo desenhadas em canvas, em grade rolável com **busca por nome/tema** e **filtros** (Todos, Clássicos, Cores, Acessórios, Temas, Desbloqueadas, Bloqueadas). O Sapo Clássico já vem desbloqueado; os outros abrem com penilongos do banco. As 14 skins originais:
+
+| Sapo | Custo |
+|---|---|
+| Mago (chapéu laranja, capa e cajado) | 15 |
+| Viajante (mochila rosa e lanterna) | 30 |
+| Moletom Sapo (capuz verde) | 45 |
+| Cogumelo (chapéu vermelho) | 60 |
+| Abelha (listras e antenas) | 80 |
+| Abóbora | 100 |
+| Diabinho (chifres e rabo) | 125 |
+| Fantasma | 150 |
+| Múmia | 175 |
+| Berinjela | 200 |
+| Torrada com Ovo | 230 |
+| Pijama Verde | 260 |
+| Jardineira (chapéu de palha e bule) | 300 |
+
+Além delas, **86 skins geradas** por combinação de 12 paletas de cor, padrões (bolinhas, listras, estrelas, corações), 10 acessórios (laço, coroa, óculos de sol, boné, flor, estrela, cachecol, gravata borboleta, fones e máscara) e 30 temas (Pirata, Astronauta, Princesa, DJ do Lago, Unicórnio, Galáxia, Sereia, Ninja e mais), com preços progressivos de **315 a 1.735 penilongos**. IDs estáveis (`skin-15` a `skin-100`) para o progresso salvo nunca quebrar.
+
+## Banco de dados e ranking
+
+- **IndexedDB** (`frog-tiles-db`): perfil (banco de penilongos, skins desbloqueadas/selecionada, recorde, nível, níveis abertos, nome do jogador e partida em andamento), histórico de **partidas** (pontos, penilongos, bloco, perfeitos, combo, nível, skin, ritmo, motivo e data) e fila de sincronização.
+- **Fallback**: tudo é espelhado em `localStorage` (chaves antigas `sapo_*` preservadas e migradas sem perda); se o IndexedDB estiver indisponível, o jogo continua salvando normalmente.
+- **Tela Ranking**: top 10 partidas do aparelho, totais (partidas, pontos, penilongos, melhor bloco), recorde, banco e campo para o nome do jogador.
+- **Backend opcional** em [`backend/`](backend/README.md): API de ranking global em Python (SQLite local ou PostgreSQL em produção, com Dockerfile e guia de deploy). Sem backend, nada muda: o ranking é local e nenhuma conta é necessária.
+
+Banco de penilongos, skins, nível selecionado, níveis desbloqueados, recorde, partidas e a partida em andamento ficam salvos automaticamente no navegador.
+
+## Música
+
+Cada nível tem melodia e tom próprios, gerados com WebAudio: bumbo no quique, chimbal, caixa, baixo e melodia. Botão ♪ liga e desliga.
+
+## English summary
+
+**Frog Tiles** is a rhythm game in the Tiles Hop style: a cute frog bounces forward across lily pads and moss blocks on a lake, seen from behind in pseudo-3D, with a high-resolution canvas, gradients, shadows and water sparkle, with no shadow or reflection under the frog. The opening screen uses exactly the reference lake image (green/gold water, yellow lily pads), embedded optimized as base64 in the HTML, with no three-column cards — just the title and Play/Character/Levels buttons over the image; playable lily-pad tiles remain in the game itself. A pause button (or P/Esc) freezes gameplay and music and shows the current score, crane flies eaten and record; progress (score, flies, record, bank, level, skin, current tile and hearts) auto-saves to IndexedDB (mirrored to localStorage) on every tile, on pause and on leaving, and an unfinished run can be continued from the home screen. Drag sideways to line up the next tile, collect crane flies and avoid the snake pad. Six levels each have their own WebAudio song, tempo and day/night scenery, unlocked progressively; 100 frog skins (14 originals plus 86 generated from color palettes, patterns, accessories and themes, with search and filters) unlock with banked crane flies. Scores, matches, bank, skins and levels persist in IndexedDB with a localStorage fallback, a local top-10 ranking screen, and an optional Python/SQLite/PostgreSQL backend for a global ranking (see `backend/`).
