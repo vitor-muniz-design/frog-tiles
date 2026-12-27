@@ -111,3 +111,4 @@ Alterações anotadas em 26/12/2026:
 - **Login também na v1**: a versão principal cobra login para jogar, com as mesmas seções Entrar e Criar conta, Ranking e código no Gmail. Assim a pessoa já cria a conta e o banco dela na v1 e chega na v2 com tudo pronto, mesma conta e mesmo ranking.
 - **Jogar só logado**: nas duas versões, tocar em Jogar sem conta abre a tela de Entrar/Criar conta.
 - **Duas versões iguais por enquanto**: a versão principal e a v2 estão com o mesmo jogo, mesma conta, mesmo ranking e mesmo banco, até a v2 voltar a receber ajustes próprios.
+- **Supabase próprio**: conta, confirmação por email, código de recuperação e ranking migrados para o projeto Supabase próprio do Frog Tiles (plano gratuito, região São Paulo), porque o banco anterior não liberava cadastro por email para o jogo. As duas versões seguem iguais e ligadas nele.

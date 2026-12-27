@@ -1524,8 +1524,8 @@ $('tabLogin').onclick=()=>setTab(false);$('tabRegister').onclick=()=>setTab(true
 $('forgotBtn').onclick=forgotOnline;$('changePassToggle').onclick=()=>$('changePassBox').classList.toggle('hidden');
 $('changePassBtn').onclick=changePassOnline;
 
-const SB_URL='https://c--fb09545f-c63c-44a4-84ca-f91e802c31fa-prod.lovable.cloud';
-const SB_KEY='sb_publishable_f5lG6OYvGPY-FEq8Pnq5Ag_qs7Pr4v1';
+const SB_URL='https://zxpfhxauvwuufndtnbcm.supabase.co';
+const SB_KEY='sb_publishable_SWQSRGiGD5X6neJuJd6Ypg_AuL_wS0p';
 async function sbAuth(path,body,token){const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+(token||SB_KEY),'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||d.error_description||('HTTP '+r.status));return d;}
 function saveOnlineSession(d,fallbackName){const u=d.user||{};const name=(u.user_metadata&&u.user_metadata.player)||fallbackName||'Jogador';localStorage.setItem('frog_session',name);localStorage.setItem('frog_email',u.email||'');if(d.access_token)localStorage.setItem('frog_token',d.access_token);setPlayer(name);return name;}
 async function registerOnline(){const name=$('loginName').value.trim(),email=$('loginEmail').value.trim(),pass=$('loginPass').value;if(name.length<2)return msg('Escolha um nome com pelo menos 2 letras.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('Coloca um Gmail válido, é para ele que vai o código de alterar a senha.');if(pass.length<6)return msg('A senha precisa de pelo menos 6 caracteres.');if(pass!==$('loginPass2').value)return msg('As senhas não são iguais. Confere aí.');msg('Criando sua conta…');try{const d=await sbAuth('signup',{email,password:pass,data:{player:name}});if(d.access_token){saveOnlineSession(d,name);msg('Conta criada. Bem-vindo ao lago, '+name+'!');}else{msg('Conta criada! Confirma no seu Gmail e depois entra aqui.');setTab(false);}}catch(e){msg('Não deu para criar: '+e.message);}}
