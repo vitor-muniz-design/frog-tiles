@@ -114,3 +114,6 @@ Alterações anotadas em 26/12/2026:
 - **Supabase próprio**: conta, confirmação por email, código de recuperação e ranking migrados para o projeto Supabase próprio do Frog Tiles (plano gratuito, região São Paulo), porque o banco anterior não liberava cadastro por email para o jogo. As duas versões seguem iguais e ligadas nele.
 - **Ranking atualizando**: o envio de pontuação usa o token da conta logada e renova a sessão quando expira, para o ranking online receber as partidas.
 - **Ranking ao vivo**: a tela de Ranking se atualiza sozinha a cada 1 segundo enquanto está aberta, enviando partidas novas antes de recarregar a lista.
+- **Configurações**: área própria no menu para personalizar a sensibilidade do arrastar (40% a 220%) e o volume da música (0% a 100%), salvos no aparelho, com botão para voltar ao padrão.
+- O botão de Configurações leva o símbolo de engrenagem.
+- A engrenagem de Configurações fica fixa no canto superior direito da tela.
