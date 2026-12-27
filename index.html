@@ -1547,7 +1547,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockAudi
 <script>
 (function(){function gate(e){if(!localStorage.getItem('frog_session')){e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById('loginScreen').classList.remove('hidden');var m=document.getElementById('loginMsg');if(m)m.textContent='Cria sua conta ou entra para jogar e aparecer no ranking.';}}
 ['playBtn','continueBtn','selectPlayBtn','levelPlayBtn','againBtn','rankPlayBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',gate,true);});})();
-</script><div id="settingsScreen" class="screen hidden"><h2>⚙ Configurações</h2><p class="rankSub">Ajusta do seu jeito. Fica salvo neste aparelho.</p><div class="loginBox">
+</script><button id="menuSettingsBtn" aria-label="Configurações" title="Configurações" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:60;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(3,26,22,.55);color:#ffe873;font-size:26px;line-height:1;backdrop-filter:blur(6px);cursor:pointer">⚙</button><div id="settingsScreen" class="screen hidden"><h2>⚙ Configurações</h2><p class="rankSub">Ajusta do seu jeito. Fica salvo neste aparelho.</p><div class="loginBox">
 <label style="color:#eaffef;font-weight:700;text-align:left">Sensibilidade do arrastar <span id="sensVal"></span></label>
 <input id="sensRange" type="range" min="40" max="220" step="5" style="width:100%;accent-color:#ffd94d">
 <label style="color:#eaffef;font-weight:700;text-align:left">Volume da música <span id="volVal"></span></label>
@@ -1564,4 +1564,4 @@ $('volRange').oninput=e=>{localStorage.setItem('frog_vol',e.target.value);show()
 $('settingsResetBtn').onclick=()=>{localStorage.setItem('frog_sens','100');localStorage.setItem('frog_vol','100');show();};
 $('settingsBackBtn').onclick=()=>{document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));$('menuScreen').classList.remove('hidden');};
 })();
-</script><button id="menuSettingsBtn" aria-label="Configurações" title="Configurações" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:60;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(3,26,22,.55);color:#ffe873;font-size:26px;line-height:1;backdrop-filter:blur(6px);cursor:pointer">⚙</button></body></html>
+</script></body></html>

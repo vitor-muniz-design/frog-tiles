@@ -117,3 +117,4 @@ Alterações anotadas em 26/12/2026:
 - **Configurações**: área própria no menu para personalizar a sensibilidade do arrastar (40% a 220%) e o volume da música (0% a 100%), salvos no aparelho, com botão para voltar ao padrão.
 - O botão de Configurações leva o símbolo de engrenagem.
 - A engrenagem de Configurações fica fixa no canto superior direito da tela.
+- Correção: a engrenagem entra antes do script das Configurações para o clique abrir a tela.
