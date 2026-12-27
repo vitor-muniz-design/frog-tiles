@@ -112,3 +112,4 @@ Alterações anotadas em 26/12/2026:
 - **Jogar só logado**: nas duas versões, tocar em Jogar sem conta abre a tela de Entrar/Criar conta.
 - **Duas versões iguais por enquanto**: a versão principal e a v2 estão com o mesmo jogo, mesma conta, mesmo ranking e mesmo banco, até a v2 voltar a receber ajustes próprios.
 - **Supabase próprio**: conta, confirmação por email, código de recuperação e ranking migrados para o projeto Supabase próprio do Frog Tiles (plano gratuito, região São Paulo), porque o banco anterior não liberava cadastro por email para o jogo. As duas versões seguem iguais e ligadas nele.
+- **Ranking atualizando**: o envio de pontuação usa o token da conta logada e renova a sessão quando expira, para o ranking online receber as partidas.
