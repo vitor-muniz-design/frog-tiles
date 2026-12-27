@@ -118,3 +118,4 @@ Alterações anotadas em 26/12/2026:
 - O botão de Configurações leva o símbolo de engrenagem.
 - A engrenagem de Configurações fica fixa no canto superior direito da tela.
 - Correção: a engrenagem entra antes do script das Configurações para o clique abrir a tela.
+- O envio de partidas ao ranking também roda a cada 1 segundo, igual à atualização da tela. O ranking mostra a maior pontuação de cada jogador, então placar menor que o recorde não muda a posição.
